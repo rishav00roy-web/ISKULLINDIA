@@ -1,0 +1,7 @@
+node_modules/
+.next/
+out/
+spare-images/
+*.tsbuildinfo
+.env*
+.DS_Store

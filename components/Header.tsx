@@ -1,0 +1,88 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { NAV } from "@/lib/site";
+
+/**
+ * Header: hides when scrolling down and returns on scroll up.
+ * Menu: full-width panel that drops from the top with every page grouped in columns.
+ */
+export default function Header() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const openRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => { setOpen(false); }, [path]);
+
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) > 8) { setHidden(y > last && y > 160); last = y; }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && open) { setOpen(false); openRef.current?.focus(); } };
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+  }, [open]);
+
+  const here = (href: string) => (path === href || path === href.replace(/\/$/, "") ? "page" : undefined);
+
+  return (
+    <>
+      <header className={`site${hidden && !open ? " hide" : ""}`}>
+        <div className="wrap bar">
+          <Link className="logo" href="/" aria-label="ISKUL INDIA home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.webp" alt="ISKUL INDIA: Learn. Grow. Innovate. Empower India." width={720} height={480} />
+          </Link>
+          <div className="bar_r">
+            <Link className="btn sm hide-sm" href="/contact/" aria-current={here("/contact/")}>Contact</Link>
+            <button ref={openRef} className="menu" aria-expanded={open} aria-controls="panel" onClick={() => setOpen(true)}>
+              <span>Menu</span>
+              <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" strokeWidth="2" /></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className={`scrim${open ? " on" : ""}`} onClick={() => setOpen(false)} aria-hidden="true" />
+      <nav id="panel" className={`panel${open ? " open" : ""}`} aria-label="Main" aria-hidden={!open} {...(!open ? { inert: true } : {})}>
+        <div className="wrap">
+          <div className="panel_top">
+            <span className="panel_tag">Learn. Grow. Innovate. Empower India.</span>
+            <button ref={closeRef} className="x" onClick={() => { setOpen(false); openRef.current?.focus(); }}>
+              <span>Close</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15" stroke="currentColor" strokeWidth="2" /></svg>
+            </button>
+          </div>
+          <div className="panel_cols">
+            {NAV.map((g) => (
+              <div key={g.label}>
+                <p className="panel_h">{g.label}</p>
+                <ul>
+                  {g.items.map((i) => (
+                    <li key={i.href}><Link href={i.href} aria-current={here(i.href)}>{i.label}</Link></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="panel_foot">
+            <Link className="btn" href="/contact/">Contact Us</Link>
+            <Link className="btn ghost" href="/">Home</Link>
+          </div>
+        </div>
+      </nav>
+    </>
+  );
+}

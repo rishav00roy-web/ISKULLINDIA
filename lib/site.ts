@@ -1,0 +1,63 @@
+import type { Metadata } from "next";
+
+export const SITE_URL = "https://www.iskulindia.org";
+export const SITE_NAME = "ISKUL INDIA";
+
+export type NavGroup = { label: string; items: { href: string; label: string }[] };
+
+export const NAV: NavGroup[] = [
+  { label: "About", items: [
+    { href: "/about/", label: "About Us" },
+    { href: "/vision-mission/", label: "Vision & Mission" } ] },
+  { label: "Learn", items: [
+    { href: "/academic-programmes/", label: "Academic Programmes" },
+    { href: "/skill-development/", label: "Skill Development" },
+    { href: "/courses/", label: "Courses" },
+    { href: "/scholarship/", label: "Scholarship Programme" },
+    { href: "/learning-centres/", label: "Learning Centres" } ] },
+  { label: "Agri Innovation", items: [
+    { href: "/agri-innovation/", label: "ISKUL Agri Innovation" },
+    { href: "/smart-agriculture/", label: "Smart Agriculture" } ] },
+  { label: "Get Involved", items: [
+    { href: "/teacher-recruitment/", label: "Teacher Recruitment" },
+    { href: "/school-partnership/", label: "School Partnership" },
+    { href: "/innovation-entrepreneurship/", label: "Innovation & Entrepreneurship" } ] },
+  { label: "Updates", items: [
+    { href: "/projects-activities/", label: "Projects & Activities" },
+    { href: "/news-events/", label: "News & Events" },
+    { href: "/gallery/", label: "Gallery" } ] },
+];
+
+export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.map((i) => i.href)), "/contact/"];
+
+/** Share image (app/opengraph-image.jpg, copied to /opengraph-image.jpg). Page-level openGraph replaces the file-based one, so every page sets it. */
+const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "ISKUL INDIA: Learn. Grow. Innovate. Empower India." };
+
+/** Per-page metadata: title, description, canonical, Open Graph and Twitter tags. */
+export function pageMeta(title: string, description: string, path: string): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title: `${title} | ${SITE_NAME}`, description, url: path, siteName: SITE_NAME, type: "website", locale: "en_IN", images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title: `${title} | ${SITE_NAME}`, description, images: [OG_IMAGE.url] },
+  };
+}
+
+export type Slot =
+  | "hero" | "classroom" | "skills-lab" | "agri-farm" | "smart-agri"
+  | "drone-iot" | "teacher" | "partnership" | "learning-centre" | "assam";
+
+/** Alt text for each image slot. partnership and assam are still placeholders. */
+export const IMAGES: Record<Slot, { alt: string; placeholder?: boolean }> = {
+  hero: { alt: "Indian students and a teacher examining a young plant together in a bright classroom, with a greenhouse visible through the window" },
+  classroom: { alt: "Primary school children in navy uniforms raising their hands as a teacher leads a lesson in a bright classroom" },
+  "skills-lab": { alt: "Two students building a small robot car while classmates code on laptops in a school skills lab" },
+  "agri-farm": { alt: "Students and a supervising teacher watering raised vegetable beds on a school learning farm" },
+  "smart-agri": { alt: "A teacher and two students checking a tablet beside a vertical hydroponic rack of leafy greens" },
+  "drone-iot": { alt: "A teacher showing a small drone to students with tablets beside a school vegetable plot" },
+  teacher: { alt: "A smiling teacher standing in front of a whiteboard in her classroom" },
+  "learning-centre": { alt: "Adult learners, including older women and men, practising on laptops at a community learning centre" },
+  partnership: { alt: "Placeholder image: school leaders, farmers and community partners meeting", placeholder: true },
+  assam: { alt: "Placeholder image: Assam pilot region", placeholder: true },
+};
