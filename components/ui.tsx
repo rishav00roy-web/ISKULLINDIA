@@ -1,11 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export function Section({ title, eyebrow, intro, alt, id, children }: { title: string; eyebrow?: string; intro?: string; alt?: boolean; id?: string; children?: ReactNode }) {
+export function Section({ title, intro, alt, id, children }: { title: string; intro?: string; alt?: boolean; id?: string; children?: ReactNode }) {
   return (
     <section className={`sec${alt ? " alt" : ""}`} id={id}>
       <div className="wrap">
-        {eyebrow && <p className="eyebrow-s">{eyebrow}</p>}
         <h2>{title}</h2>
         {intro && <p className="lead">{intro}</p>}
         {children}

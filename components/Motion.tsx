@@ -1,33 +1,17 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-
-/** Fade-and-rise on scroll for section content. Content stays visible if JS is off or motion is reduced. */
-export function RevealInit() {
-  const path = usePathname();
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    const els = Array.from(document.querySelectorAll<HTMLElement>(".sec .wrap > *, .band .wrap > *"));
-    const vh = window.innerHeight;
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-    els.forEach((el) => { if (el.getBoundingClientRect().top < vh) el.classList.add("in"); });
-    document.documentElement.classList.add("js");
-    els.forEach((el) => { el.classList.add("rv"); if (!el.classList.contains("in")) io.observe(el); });
-    return () => io.disconnect();
-  }, [path]);
-  return null;
-}
 
 /** Floating "register interest" chip, shown after scrolling on larger screens. */
 export function EnquireChip() {
-  const [show, setShow] = useState(false);
+  // Visible by default so it still shows if JavaScript fails; once running, it waits until the visitor scrolls.
+  const [show, setShow] = useState(true);
   useEffect(() => {
     const f = () => setShow(window.scrollY > 700);
     f(); window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
-  return <aside aria-label="Quick link"><Link href="/contact/#student" className={`chip${show ? " on" : ""}`} tabIndex={show ? 0 : -1} aria-hidden={!show}><span className="plusg" aria-hidden="true" />Register as Student</Link></aside>;
+  return <aside aria-label="Quick link"><Link href="/contact/#student" className={`chip${show ? "" : " late"}`} tabIndex={show ? 0 : -1} aria-hidden={!show}><span className="plusg" aria-hidden="true" />Register as Student</Link></aside>;
 }
 
 /** Horizontal scroll-snap row with arrow buttons and drag-to-scroll. */
@@ -38,8 +22,8 @@ export function Carousel({ label, children }: { label: string; children: ReactNo
   return (
     <div className="car" role="region" aria-label={label}>
       <div className="car_btns">
-        <button onClick={() => by(-1)} aria-label="Scroll left">&larr;</button>
-        <button onClick={() => by(1)} aria-label="Scroll right">&rarr;</button>
+        <button onClick={() => by(-1)} aria-label="Scroll left"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" strokeWidth="2"/></svg></button>
+        <button onClick={() => by(1)} aria-label="Scroll right"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2"/></svg></button>
       </div>
       <div
         className="car_row" ref={ref} tabIndex={0}

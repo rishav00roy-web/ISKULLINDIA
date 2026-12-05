@@ -19,7 +19,7 @@ export default function Page() {
     </Section>
     <Section title="Where we are today">
       <Split media={<Photo slot="partnership" />}>
-        <p>ISKUL INDIA is in its early stage. This website is for information and showcase. There are no logins, dashboards, learning management system or online payments yet. ISKUL INDIA does not claim government recognition, board affiliation or accreditation.</p>
+        <p>ISKUL INDIA is in its early stage. This website gives information about ISKUL INDIA. Online registration, a learning platform and payments are not available yet. ISKUL INDIA does not claim government recognition, board affiliation or accreditation.</p>
       </Split>
     </Section>
   </>);

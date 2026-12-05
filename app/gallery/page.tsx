@@ -9,7 +9,7 @@ export default function Page() {
     <PageHead title="Gallery" sub="Photos of learning in classrooms, labs and farms." />
     <Section title="Gallery">
       <div className="grid g3">{SLOTS.map((s) => <Photo key={s} slot={s} />)}</div>
-      <p className="small">Illustrative images. Replace with real photographs, with consent, when available.</p>
+      <p className="small">These are AI-generated illustrations of the learning ISKUL INDIA plans to offer.</p>
     </Section>
   </>);
 }

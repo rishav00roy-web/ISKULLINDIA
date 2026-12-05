@@ -11,7 +11,7 @@ export default function Page() {
       </Split>
       <Cards items={[["Organic farming","Soil, crops and natural methods."],["Livestock & dairy","Animal care and dairy basics."],["Poultry","Small-scale poultry learning."],["Aquaculture","Fish and water ecosystems."],["Composting & nursery","Waste to resource, growing saplings."],["Mushrooms & food processing","Value addition from farm to kitchen."]]} />
     </Section>
-    <Section title="School programme" alt>
+    <Section title="Programme for schools and institutions" alt>
       <Ticks items={["Agri clubs","Demonstration farms","Student projects","Farmer-school partnerships","Exhibitions"]} />
       <AgriNote />
     </Section>

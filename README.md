@@ -17,15 +17,24 @@ Open the site through a server (the two commands above). Double-clicking `out/in
 - `lib/site.ts`: navigation, site URL, share-tag helper, image alt text
 - `app/globals.css`: all styling (navy, green, saffron)
 - `public/logo.webp`, `public/images/<slot>-800.webp` and `-1600.webp`
-- `spare-images/`: kept locally only, not in this repository
+- `spare-images/`: two extra photos not used yet (see below)
 
 ## Images
 Replace a slot by saving new WebP files with the same names (800 px and 1600 px wide, 16:9).
-Slots: hero, classroom, skills-lab, agri-farm, smart-agri, drone-iot, teacher, learning-centre, partnership (placeholder), assam (placeholder).
+Slots: hero, classroom, skills-lab, agri-farm, smart-agri, drone-iot, teacher, learning-centre, partnership, assam.
 Update alt text in `lib/site.ts` when a photo changes.
 
 ## Before going live
 - Set the real site address in `lib/site.ts` (SITE_URL) if it is not https://www.iskulindia.org
-- Add real email, phone and address on the Contact page; the form is preview-only and sends nothing
+- Add real email, phone and address on the Contact page. The contact form checks entries but is not connected, so it says "Messages open soon" and never claims a message was sent
 - Replace placeholder news items, course details and impact targets
 - Logo is a cropped screenshot; supply a high-resolution transparent version when available
+
+## Latest changes (polish pass, aligned with the Agri site)
+- Hero is now the primary-classroom photo (`hero-*.webp`); the Agri site keeps its own hero.
+- Calmer design: no small labels above headings, no uppercase letter-spaced labels, no glued arrows, no scroll-triggered fades (only the hero enters once), plain-wording notices without thick side stripes.
+- Forms: error summary with links to each field, honest "Messages open soon" state, 44 px touch targets, focus never hidden under the header, menu keeps keyboard focus inside while open.
+- Light colour scheme forced so text stays readable on devices in dark mode.
+- Wording covers schools and other education institutions; demo and placeholder wording removed (News, Projects, Gallery, About, Contact).
+- GSAP was not added: nothing on this site needs scroll-driven motion.
+- Last pass (impeccable guidance): axe audit (WCAG 2.2 AA plus best practice) clean on all 17 pages at 390 and 1440 px, no skipped heading levels, 15 px minimum small text, 70-character line length, long words wrap inside cards.

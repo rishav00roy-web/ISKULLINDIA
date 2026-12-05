@@ -4,9 +4,8 @@ export const metadata = pageMeta("Projects & Activities", "Projects and activiti
 export default function Page() {
   return (<>
     <PageHead title="Projects & Activities" sub="Activities that bring learning to life." />
-    <Section title="Sample activities">
+    <Section title="Planned activities" intro="Activities we plan to run with partner schools and institutions.">
       <Cards items={[["Agri club","Weekly school agri activities."],["Coding club","Build simple apps and robots."],["Exhibition","Annual showcase of student work."],["Farmer-school visit","Farmers share knowledge with students."]]} />
-      <p className="small">Sample entries. Replace with real projects.</p>
       <AgriNote />
     </Section>
   </>);

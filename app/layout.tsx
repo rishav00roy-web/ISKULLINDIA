@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { RevealInit, EnquireChip } from "@/components/Motion";
+import { EnquireChip } from "@/components/Motion";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -28,12 +28,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <aside className="topbar" aria-label="Site notice"><div className="wrap">Information &amp; showcase site. Programmes shown are planned offerings.</div></aside>
+        <aside className="topbar" aria-label="Site notice"><div className="wrap">Programmes shown are planned offerings. Details will be announced.</div></aside>
         <Header />
         <main id="main">{children}</main>
         <Footer />
         <EnquireChip />
-        <RevealInit />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       </body>
     </html>

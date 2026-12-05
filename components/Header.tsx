@@ -14,6 +14,7 @@ export default function Header() {
   const [hidden, setHidden] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
 
   useEffect(() => { setOpen(false); }, [path]);
 
@@ -30,7 +31,18 @@ export default function Header() {
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     if (open) closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && open) { setOpen(false); openRef.current?.focus(); } };
+    const onKey = (e: KeyboardEvent) => {
+      if (!open) return;
+      if (e.key === "Escape") { setOpen(false); openRef.current?.focus(); return; }
+      if (e.key === "Tab") {
+        // keep keyboard focus inside the open menu
+        const f = Array.from(panelRef.current?.querySelectorAll<HTMLElement>("a[href],button") ?? []);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
     document.addEventListener("keydown", onKey);
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
   }, [open]);
@@ -55,8 +67,8 @@ export default function Header() {
         </div>
       </header>
 
-      <div className={`scrim${open ? " on" : ""}`} onClick={() => setOpen(false)} aria-hidden="true" />
-      <nav id="panel" className={`panel${open ? " open" : ""}`} aria-label="Main" aria-hidden={!open} {...(!open ? { inert: true } : {})}>
+      <div className={`scrim${open ? " on" : ""}`} onClick={() => { setOpen(false); openRef.current?.focus(); }} aria-hidden="true" />
+      <nav id="panel" ref={panelRef} className={`panel${open ? " open" : ""}`} aria-label="Main" aria-hidden={!open} {...(!open ? { inert: true } : {})}>
         <div className="wrap">
           <div className="panel_top">
             <span className="panel_tag">Learn. Grow. Innovate. Empower India.</span>

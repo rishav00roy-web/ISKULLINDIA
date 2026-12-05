@@ -1,8 +1,8 @@
 import { IMAGES, type Slot } from "@/lib/site";
 
 /** Responsive photo from /public/images/<slot>-800.webp and -1600.webp. Replace files by filename. */
-export default function Photo({ slot, priority = false, className = "", caption = true }: { slot: Slot; priority?: boolean; className?: string; caption?: boolean }) {
-  const { alt, placeholder } = IMAGES[slot];
+export default function Photo({ slot, priority = false, className = "", }: { slot: Slot; priority?: boolean; className?: string }) {
+  const { alt } = IMAGES[slot];
   return (
     <figure className={`photo ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -17,7 +17,6 @@ export default function Photo({ slot, priority = false, className = "", caption 
         decoding="async"
         {...(priority ? { fetchPriority: "high" as const } : {})}
       />
-      {placeholder && caption && <figcaption>Placeholder image. Replace images/{slot}-*.webp</figcaption>}
     </figure>
   );
 }

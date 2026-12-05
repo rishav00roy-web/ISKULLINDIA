@@ -48,9 +48,9 @@ export type Slot =
   | "hero" | "classroom" | "skills-lab" | "agri-farm" | "smart-agri"
   | "drone-iot" | "teacher" | "partnership" | "learning-centre" | "assam";
 
-/** Alt text for each image slot. partnership and assam are still placeholders. */
+/** Alt text for each image slot. all ten slots now use real photos. */
 export const IMAGES: Record<Slot, { alt: string; placeholder?: boolean }> = {
-  hero: { alt: "Indian students and a teacher examining a young plant together in a bright classroom, with a greenhouse visible through the window" },
+  hero: { alt: "Primary school children in navy uniforms raising their hands as a teacher leads a lesson in a bright classroom" },
   classroom: { alt: "Primary school children in navy uniforms raising their hands as a teacher leads a lesson in a bright classroom" },
   "skills-lab": { alt: "Two students building a small robot car while classmates code on laptops in a school skills lab" },
   "agri-farm": { alt: "Students and a supervising teacher watering raised vegetable beds on a school learning farm" },
@@ -58,6 +58,6 @@ export const IMAGES: Record<Slot, { alt: string; placeholder?: boolean }> = {
   "drone-iot": { alt: "A teacher showing a small drone to students with tablets beside a school vegetable plot" },
   teacher: { alt: "A smiling teacher standing in front of a whiteboard in her classroom" },
   "learning-centre": { alt: "Adult learners, including older women and men, practising on laptops at a community learning centre" },
-  partnership: { alt: "Placeholder image: school leaders, farmers and community partners meeting", placeholder: true },
-  assam: { alt: "Placeholder image: Assam pilot region", placeholder: true },
+  partnership: { alt: "Farmers and project staff talking beside a vegetable field with drip irrigation in warm evening light" },
+  assam: { alt: "Students in school uniform walking across a school courtyard in morning mist, with green hills behind" },
 };
