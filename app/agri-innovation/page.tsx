@@ -9,7 +9,7 @@ export default function Page() {
       <Split media={<Photo slot="agri-farm" />}>
         <p>Students learn how food is grown, cared for and processed through hands-on, supervised activities at school.</p>
       </Split>
-      <Cards items={[["Organic farming","Soil, crops and natural methods."],["Livestock","Animal care, milk and dairy basics."],["Poultry","Raising poultry on a small scale."],["Aquaculture","Fish and water ecosystems."],["Composting & nursery","Turning waste into compost and growing saplings."],["Mushrooms & food processing","Adding value from farm to kitchen."]]} />
+      <Cards items={[["Organic farming","Soil, crops and natural methods."],["Livestock","Cattle, goats, poultry, ducks and fish: care, milk and dairy basics."],["Composting & nursery","Turning waste into compost and growing saplings."],["Food processing","Adding value from farm to kitchen."]]} />
     </Section>
     <Section title="Programme for schools and other education institutions" alt>
       <Ticks items={["Agri clubs","Demonstration farms","Student projects","Farmer-school partnerships","Exhibitions"]} />
