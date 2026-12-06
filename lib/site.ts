@@ -16,7 +16,7 @@ export const NAV: NavGroup[] = [
     { href: "/scholarship/", label: "Scholarship Programme" },
     { href: "/learning-centres/", label: "Learning Centres" } ] },
   { label: "AGRIKUL", items: [
-    { href: "/agri-innovation/", label: "AGRIKUL" },
+    { href: "/agri-innovation/", label: "About AGRIKUL" },
     { href: "/smart-agriculture/", label: "Smart Agriculture" } ] },
   { label: "Get Involved", items: [
     { href: "/teacher-recruitment/", label: "Teacher Recruitment" },

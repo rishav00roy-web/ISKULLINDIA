@@ -20,7 +20,7 @@ const PROGRAMMES: { href: string; title: string; slot: Slot }[] = [
 const INVOLVED = [
   { href: "/scholarship/", title: "Scholarships", text: "Affordable learning so more students can take part." },
   { href: "/teacher-recruitment/", title: "Join as a Teacher", text: "Register your interest in teaching with us." },
-  { href: "/school-partnership/", title: "Partner with Us", text: "Schools, institutions and organisations are welcome." },
+  { href: "/school-partnership/", title: "Partner with Us", text: "Schools, other education institutions and organisations are welcome." },
   { href: "/news-events/", title: "News & Activities", text: "Updates, events and project stories." },
 ];
 
@@ -77,7 +77,7 @@ export default function Home() {
       <section className="band dark">
         <div className="wrap">
           <h2>Impact we are working towards</h2>
-          <p className="lead">Our first targets, to be updated with real figures.</p>
+          <p className="lead">These are our first targets. We will update them with real figures.</p>
           <div className="stats">
             <div><b>10,000</b><span>Learners</span></div>
             <div><b>100</b><span>Partner institutions</span></div>

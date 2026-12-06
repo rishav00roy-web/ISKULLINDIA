@@ -7,7 +7,7 @@ export default function Page() {
     <PageHead title="Learning Centres" sub="Planned centres for learners and communities." />
     <Section title="Centre types">
       <Split media={<Photo slot="learning-centre" />}><p>A pilot is planned in Assam. Locations will be announced.</p></Split>
-      <Cards items={[["School-based centres","Programmes inside partner schools and institutions."],["Community centres","Adult and skill learning for local people."],["Agri learning farms","On-site farm learning spaces."]]} />
+      <Cards items={[["School-based centres","Programmes inside partner schools and institutions."],["Community centres","Adult education and skills for local people."],["Agri learning farms","On-site farm learning spaces."]]} />
     </Section>
   </>);
 }

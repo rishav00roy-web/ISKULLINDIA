@@ -13,7 +13,7 @@ export default function Page() {
       <Cards items={[["Foundational (5)","Pre-primary and Classes 1–2: play-based, activity-led learning."],["Preparatory (3)","Classes 3–5: language, numeracy and curiosity."],["Middle (3)","Classes 6–8: subject depth, projects and skills."],["Secondary (4)","Classes 9–12: flexibility, careers and practical learning."]]} />
     </Section>
     <Section title="Adult education" alt>
-      <Cards items={[["Literacy","Basic reading, writing and numeracy."],["Digital literacy","Using phones, computers and the internet safely."],["Professional education","Career-focused short programmes."],["Continuing education","Lifelong learning for working adults."]]} />
+      <Cards items={[["Literacy","Basic reading, writing and numeracy."],["Digital literacy","Using phones, computers and the internet safely."],["Professional education","Short, career-focused programmes."],["Continuing education","Lifelong learning for working adults."]]} />
     </Section>
     <Section title="Next step"><Btn href="/courses/">See courses</Btn><Btn href="/scholarship/" tone="dark">Scholarships</Btn></Section>
   </>);

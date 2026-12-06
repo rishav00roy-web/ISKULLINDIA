@@ -67,7 +67,7 @@ export default function ContactForm() {
         <select name="who" value={who} onChange={(e) => setWho(e.target.value)}>
           <option value="student">Student or parent</option>
           <option value="teacher">Teacher</option>
-          <option value="partner">School, institution or partner</option>
+          <option value="partner">Education institution or partner</option>
           <option value="other">Other</option>
         </select>
       </label>
