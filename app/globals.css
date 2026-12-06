@@ -214,3 +214,27 @@ footer li a{display:inline-flex;align-items:center;min-height:44px}
   h2{font-size:21px}h3{font-size:17px}
 }
 .fcontact a{white-space:nowrap}
+
+/* ---------- Full-screen menu (same layout as AGRIKUL, in navy and saffron) ---------- */
+.panel{inset:0;max-height:none}
+.panel_h{margin:0 0 12px;font:700 13px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f6b26b}
+.panel_cols{display:grid;gap:28px;grid-template-columns:1fr 1fr 1.2fr .8fr;align-items:start}
+.pc ul{display:grid;gap:2px}
+.panel .pc li a{display:block;min-height:0;color:#fff;text-decoration:none;font-size:inherit;padding:9px 12px;margin:0 -12px;border-radius:10px;transition:background .2s}
+.pc li a b{display:block;font:600 16px/1.35 system-ui,sans-serif}
+.pc li a span{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:#c3cfe6}
+.panel .pc li a:hover,.panel .pc li a:focus-visible{background:#ffffff14;color:#fff}
+.panel .pc li a[aria-current]{color:#fff;font-weight:inherit}.pc li a[aria-current] b{color:var(--saffron)}
+.panel .pc_sm li a{padding:6px 12px;min-height:44px;display:flex;align-items:center}.pc_sm li a b{font-weight:500;font-size:15px;color:#e3e9f5}
+.pc_side{display:grid;gap:26px}
+.pc_join{background:var(--navy2);border:1px solid #f28c2866;border-radius:20px;padding:20px 22px}
+.panel .pc_join li a{margin:0;background:#ffffff0f;border:1px solid #ffffff1f;padding:12px 40px 12px 14px;position:relative}
+.pc_join li a::after{content:"\2192";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--saffron);transition:transform .2s}
+.panel .pc_join li a:hover{background:#ffffff1f}.pc_join li a:hover::after{transform:translate(3px,-50%)}
+.pc_join ul{gap:8px}
+.panel_sub{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font:600 13px system-ui,sans-serif;color:#cfd9ec}.panel_sub small{font:600 11px system-ui,sans-serif;background:#ffffff1f;border-radius:99px;padding:3px 8px}
+.pj_soon{display:flex!important;flex-wrap:wrap;gap:8px}
+.panel .pj_soon .dis{display:inline-flex;align-items:center;padding:7px 14px;border:1px dashed #ffffff40;border-radius:999px;font:500 14px system-ui,sans-serif;color:#cfd9ec;opacity:.85}
+.panel_foot{margin-top:30px;padding-top:20px;border-top:1px solid #ffffff1f}
+@media(max-width:1000px){.panel_cols{grid-template-columns:repeat(2,minmax(0,1fr))}.pc_join{order:-1;grid-column:1/-1}.pc_side{grid-column:1/-1;grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.panel_cols{grid-template-columns:1fr;gap:22px}.panel_top{margin-bottom:20px}.pc_join{padding:18px}.pc_side{grid-template-columns:1fr}}

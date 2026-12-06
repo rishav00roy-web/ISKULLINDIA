@@ -2,12 +2,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { NAV, ENROL } from "@/lib/site";
+import { NAV, ENROL, type NavGroup } from "@/lib/site";
 import JoinList from "./JoinList";
 
 /**
  * Header: hides when scrolling down and returns on scroll up.
- * Menu: full-width panel that drops from the top with every page grouped in columns.
+ * Menu: full-screen panel. Columns with a short line under each link, a highlighted Join card, and the small groups stacked at the side.
  */
 export default function Header() {
   const path = usePathname();
@@ -61,6 +61,32 @@ export default function Header() {
 
   const here = (href: string) => (path === href || path === href.replace(/\/$/, "") ? "page" : undefined);
 
+  // One menu column. Join gets a highlighted card with the "Join as" options shown as chips.
+  const renderGroup = (g: NavGroup) => {
+    const plain = g.items.filter((i) => !i.group);
+    const group = g.items.filter((i) => i.group);
+    const cls = group.length ? "pc pc_join" : g.items.some((i) => i.desc) ? "pc" : "pc pc_sm";
+    return (
+      <div key={g.label} className={cls}>
+        <p className="panel_h">{g.label}</p>
+        <ul>
+          {plain.map((i) => (
+            <li key={i.href + i.label}>
+              <Link href={i.href} aria-current={here(i.href)}><b>{i.label}</b>{i.desc && <span>{i.desc}</span>}</Link>
+            </li>
+          ))}
+        </ul>
+        {group.length > 0 && <>
+          <p className="panel_sub">{group[0].group} <small>Coming soon</small></p>
+          <ul className="pj_soon">
+            {group.map((i) => <li key={i.href}><span role="link" aria-disabled="true" className="dis">{i.label}</span></li>)}
+          </ul>
+        </>}
+      </div>
+    );
+  };
+  const isBig = (g: NavGroup) => g.items.some((i) => i.desc);
+
   return (
     <>
       <header className={`site${hidden && !open ? " hide" : ""}`}>
@@ -95,22 +121,12 @@ export default function Header() {
             </button>
           </div>
           <div className="panel_cols">
-            {NAV.map((g) => (
-              <div key={g.label}>
-                <p className="panel_h">{g.label}</p>
-                <ul>
-                  {g.items.map((i) => (
-                    <li key={i.href}><Link href={i.href} aria-current={here(i.href)}>{i.label}</Link></li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            {NAV.filter(isBig).map(renderGroup)}
+            {renderGroup({ label: "Join", items: ENROL })}
+            <div className="pc_side">{NAV.filter((g) => !isBig(g)).map(renderGroup)}</div>
           </div>
           <div className="panel_foot">
-            <p className="panel_h">Enrol</p>
-            <JoinList items={ENROL} cls="enrol_ul panel_enrol" />
-            <Link className="btn" href="/contact/">Contact Us</Link>
-            <Link className="btn ghost" href="/">Home</Link>
+            <Link className="btn ghost sm" href="/">Home</Link>
           </div>
         </div>
       </nav>
