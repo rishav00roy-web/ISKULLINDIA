@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT, NAV } from "@/lib/site";
+import { NAV } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -18,7 +18,6 @@ export default function Footer() {
           <p><b>Learn. Grow. Innovate. Empower India.</b></p>
           <p className="small">Owned and managed by <b>LIOS LAB PRIVATE LIMITED</b>. Joint-venture partners: Gousamuh Gramaya Foundation, Lios Agrotech Private Limited, Gramya Sarvodaya Foundation.</p>
         </div>
-        <p className="small fcontact">WhatsApp <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">{CONTACT.phone}</a> · Call <a href={CONTACT.tel}>{CONTACT.phone}</a>{CONTACT.email && <> · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></>}</p>
         <p className="small legal">
           ISKUL INDIA does not currently claim government recognition, board affiliation or accreditation. Final ownership, IP and partner roles follow the signed joint-venture agreements. &copy; 2026 ISKUL INDIA. <Link href="/privacy/">Privacy Policy</Link>
         </p>
