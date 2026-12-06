@@ -19,7 +19,7 @@ export default function Footer() {
           <p className="small">Owned and managed by <b>LIOS LAB PRIVATE LIMITED</b>. Joint-venture partners: Gousamuh Gramaya Foundation, Lios Agrotech Private Limited, Gramya Sarvodaya Foundation.</p>
         </div>
         <p className="small legal">
-          ISKUL INDIA does not currently claim government recognition, board affiliation or accreditation. Final ownership, IP and partner roles follow the signed joint-venture agreements. &copy; 2026 ISKUL INDIA.
+          ISKUL INDIA does not currently claim government recognition, board affiliation or accreditation. Final ownership, IP and partner roles follow the signed joint-venture agreements. &copy; 2026 ISKUL INDIA. <Link href="/privacy/">Privacy Policy</Link>
         </p>
       </div>
     </footer>

@@ -37,7 +37,7 @@ export const ENROL: { href: string; label: string; soon?: boolean; group?: strin
   { href: "/teacher-recruitment/", label: "Trainer", soon: true, group: "Join as" },
 ];
 
-export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.map((i) => i.href)), "/contact/"];
+export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.map((i) => i.href)), "/contact/", "/privacy/"];
 
 /** Share image (app/opengraph-image.jpg, copied to /opengraph-image.jpg). Page-level openGraph replaces the file-based one, so every page sets it. */
 const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "ISKUL INDIA: Learn. Grow. Innovate. Empower India." };

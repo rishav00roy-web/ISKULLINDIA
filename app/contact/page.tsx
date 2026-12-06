@@ -13,7 +13,7 @@ export default function Page() {
         <article className="card" id="partner"><h3>Partner with us</h3><p>Schools and other education institutions, farmers, NGOs and organisations.</p></article>
       </div>
       <Notice title="Students, parents and guardians">Parent or guardian consent is required for every student under 18. Students aged 18 or older give their own consent.</Notice>
-      <p>Email, phone and address will be published here soon.</p>
+      <h3>Contact details</h3><ul><li>Email: to be added</li><li>Phone: to be added</li><li>Address: to be added</li></ul>
     </Section>
   </>);
 }
