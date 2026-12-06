@@ -29,11 +29,12 @@ export const NAV: NavGroup[] = [
 ];
 
 /** The Enrol dropdown. `soon` entries are listed but greyed out and not clickable. */
-export const ENROL: { href: string; label: string; soon?: boolean }[] = [
-  { href: "/contact/#student", label: "Enrol as a Student" },
+export const ENROL: { href: string; label: string; soon?: boolean; group?: string }[] = [
   { href: "/contact/#partner", label: "Register Your Education Institute" },
-  { href: "/teacher-recruitment/", label: "Join as a Teacher", soon: true },
-  { href: "/innovation-entrepreneurship/", label: "Become a Partner", soon: true },
+  { href: "/contact/#student", label: "Enrol as a Student" },
+  { href: "/contact/", label: "Investor", soon: true, group: "Join as" },
+  { href: "/contact/", label: "Farmer", soon: true, group: "Join as" },
+  { href: "/teacher-recruitment/", label: "Trainer", soon: true, group: "Join as" },
 ];
 
 export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.map((i) => i.href)), "/contact/"];

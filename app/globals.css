@@ -145,3 +145,5 @@ footer li a{display:inline-flex;align-items:center;min-height:44px}
 .panel .panel_enrol .dis{color:#cfd9ec;padding:6px 0;font-size:18px;font-weight:400}.panel .dis small{background:#ffffff1f;color:#e3e9f5}
 .panel .panel_enrol a{padding:6px 0;border-radius:0;font-size:18px;font-weight:400}
 .fbrand_low{margin-top:34px;padding-top:24px;border-top:1px solid #ffffff33}
+.enrol_g{display:block;padding:12px 14px 4px;margin-top:4px;border-top:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.panel .enrol_g{color:#8ea2c8;border-top-color:#ffffff2b;padding-left:0}

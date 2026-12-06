@@ -8,8 +8,9 @@ import { NAV, ENROL } from "@/lib/site";
 function EnrolItems({ cls }: { cls: string }) {
   return (
     <ul className={cls}>
-      {ENROL.map((e) => (
+      {ENROL.map((e, i) => (
         <li key={e.label}>
+          {e.group && ENROL[i - 1]?.group !== e.group && <span className="enrol_g">{e.group}</span>}
           {e.soon
             ? <span role="link" aria-disabled="true" className="dis">{e.label} <small>Coming soon</small></span>
             : <Link href={e.href}>{e.label}</Link>}
