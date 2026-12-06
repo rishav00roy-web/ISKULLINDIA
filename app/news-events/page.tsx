@@ -6,7 +6,7 @@ export default function Page() {
   return (<>
     <PageHead title="News & Events" sub="Latest updates and upcoming events." />
     <Section title="Latest">
-      <p>News and events will be posted here as they happen. To hear about them first, use the <Link href="/contact/">Contact page</Link>.</p>
+      <p>News and events will be posted here as they happen. To hear about them early, use the <Link href="/contact/">Contact page</Link>.</p>
     </Section>
   </>);
 }

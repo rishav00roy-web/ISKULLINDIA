@@ -48,7 +48,7 @@ export type Slot =
   | "hero" | "classroom" | "skills-lab" | "agri-farm" | "smart-agri"
   | "drone-iot" | "teacher" | "partnership" | "learning-centre" | "assam";
 
-/** Alt text for each image slot. all ten slots now use real photos. */
+/** Alt text for each image slot. All ten slots now use real photos. */
 export const IMAGES: Record<Slot, { alt: string; placeholder?: boolean }> = {
   hero: { alt: "Primary school children in navy uniforms raising their hands as a teacher leads a lesson in a bright classroom" },
   classroom: { alt: "Primary school children in navy uniforms raising their hands as a teacher leads a lesson in a bright classroom" },

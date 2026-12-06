@@ -35,7 +35,7 @@ export default function Home() {
             <p className="lead">A national learning ecosystem connecting education, technology, agriculture and entrepreneurship.</p>
             <div className="btns">
               <Btn href="/courses/">Explore Courses</Btn>
-              <Btn href="/contact/#student" tone="green">Register as Student</Btn>
+              <Btn href="/contact/#student" tone="green">Register as a Student</Btn>
               <Btn href="/school-partnership/" tone="ghost">Become a Partner</Btn>
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function Home() {
       <section className="sec nopad-b">
         <div className="wrap">
           <h2>Every school a learning farm</h2>
-          <p className="lead">Farming comes into the classroom, from school kitchen gardens to smart agriculture, in schools and other education institutions. Our pilot begins in Assam.</p>
+          <p className="lead">We bring farming into schools and other education institutions, from kitchen gardens to smart agriculture. Our pilot begins in Assam.</p>
           <p className="small">Student participation is voluntary, educational, age-appropriate and supervised, and follows child labour laws.</p>
           <Btn href="/agri-innovation/" tone="green">Explore Agri Innovation</Btn>
           <figure className="photo overlap">

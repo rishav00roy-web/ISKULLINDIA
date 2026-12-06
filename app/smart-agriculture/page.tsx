@@ -7,7 +7,7 @@ export default function Page() {
     <PageHead title="Smart Agriculture" sub="Demonstrating technology that makes farming smarter." />
     <Section title="Technologies we demonstrate">
       <Split media={<Photo slot="smart-agri" />}><p>Students see how technology helps farmers grow more with less water, land and effort.</p></Split>
-      <Cards items={[["Hydroponics","Growing plants in nutrient water."],["Aeroponics","Plants grown in a misted air environment."],["Aquaponics","Fish and plants in one cycle."],["IoT & AI","Sensors and data for better decisions."],["Smart irrigation","Water saved with timed, sensed delivery."],["Greenhouses","Protected cultivation."],["Drones","Field observation and mapping."],["Robotics","Automation in farm tasks."]]} />
+      <Cards items={[["Hydroponics","Growing plants in nutrient water."],["Aeroponics","Growing plants in misted air."],["Aquaponics","Fish and plants in one cycle."],["IoT & AI","Sensors and data for better decisions."],["Smart irrigation","Timed, sensor-based watering that saves water."],["Greenhouses","Protected cultivation."],["Drones","Field observation and mapping."],["Robotics","Automating farm tasks."]]} />
     </Section>
     <Section title="Drones and sensors" alt>
       <Split media={<Photo slot="drone-iot" />}><p>Drone and sensor demonstrations are led by a trained instructor, with students observing safely.</p></Split>
