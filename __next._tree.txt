@@ -1,4 +1,4 @@
 :HL["/_next/static/chunks/21qi-2b8amif8.css","style"]
 :HL["/images/hero-1600.webp","image",{"imageSrcSet":"/images/hero-800.webp 800w, /images/hero-1600.webp 1600w","imageSizes":"(min-width: 900px) 560px, 100vw","fetchPriority":"high"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"8bbDQWSmc2SLrZb6tlqlL","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"DhDrUoNwxnslBwpV88i9D","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
