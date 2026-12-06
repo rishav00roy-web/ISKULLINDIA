@@ -1,0 +1,166 @@
+"use client";
+import Link from "next/link";
+import Combo from "./Combo";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+
+/** Today as YYYY-MM-DD in the visitor's own time zone. */
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+
+/** Choosing this entry in a combo field reveals a box to type the name. */
+export const OTHER = "Other (type the name)";
+
+export type Field =
+  | { kind: "text" | "email" | "tel" | "date" | "number" | "aadhaar"; name: string; label: string; required?: boolean; requiredIf?: [string, string]; full?: boolean; hint?: string }
+  | { kind: "select"; name: string; label: string; options: string[]; required?: boolean; full?: boolean; showIf?: [string, string[]] }
+  /** `by`: the list depends on another field's value (for example institution type). A type with no list asks for the name in a text box. */
+  | { kind: "combo"; name: string; label: string; options: string[]; required?: boolean; full?: boolean; other: string; hint?: string; by?: { field: string; lists: Record<string, string[]>; prompt: string }; showIf?: [string, string[]] }
+  | { kind: "textarea"; name: string; label: string; required?: boolean; full?: boolean }
+  | { kind: "checks"; name: string; label: string; options: string[] }
+  | { kind: "file"; name: string; label: string; hint?: string; required?: boolean; accept?: string; maxMB?: number }
+  | { kind: "consent"; name: string; label: string };
+
+/** Options of a combo field, given the current value of the field it depends on. */
+function comboOptions(f: Extract<Field, { kind: "combo" }>, dep: string): string[] {
+  if (!f.by) return f.options;
+  return [...(f.by.lists[dep] ?? []), OTHER];
+}
+const visible = (f: Field, get: (n: string) => string) => !("showIf" in f && f.showIf) || f.showIf[1].includes(get(f.showIf[0]));
+
+/** Registration form: validates in the browser. Submission is not connected yet, so it never claims that details were received. */
+/** `closed` forms are listed on the site but cannot be filled in yet: a short notice shows instead. */
+export default function RegForm(props: { title: string; fields: Field[]; variant?: "contact"; closed?: boolean }) {
+  if (props.closed) {
+    return (
+      <div className="thanks" role="status">
+        <h2>Registration opens soon</h2>
+        <p>This registration is not open yet. Please check back soon. In the meantime, you can reach the team through the <Link href="/contact/">Contact page</Link>.</p>
+      </div>
+    );
+  }
+  return <RegFormInner {...props} />;
+}
+
+function RegFormInner({ title, fields, variant }: { title: string; fields: Field[]; variant?: "contact" }) {
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [done, setDone] = useState(false);
+  const sumRef = useRef<HTMLDivElement>(null);
+  const [tried, setTried] = useState(0);
+  useEffect(() => { if (tried) sumRef.current?.focus(); }, [tried]);
+  const [shown, setShown] = useState<Record<string, boolean>>({});
+  const [combo, setCombo] = useState<Record<string, string>>({});
+  const [maxDate, setMaxDate] = useState<string | undefined>(undefined);
+  useEffect(() => { setMaxDate(today()); }, []);
+
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const errs: Record<string, string> = {};
+    const get = (n: string) => String(fd.get(n) ?? "");
+    for (const f of fields) {
+      if (!visible(f, get)) continue;
+      if (f.kind === "combo" && f.by && !get(f.by.field)) { if (f.required) errs[f.name] = `Choose the ${f.by.prompt} first.`; continue; }
+      const v = f.kind === "checks" ? fd.getAll(f.name).length : f.kind === "file" ? (fd.get(f.name) as File | null)?.name : String(fd.get(f.name) ?? "").trim();
+      if (f.kind === "consent") { if (!fd.get(f.name)) errs[f.name] = "Please tick this box to continue."; continue; }
+      const need = ("required" in f && f.required) || ("requiredIf" in f && f.requiredIf && String(fd.get(f.requiredIf[0]) ?? "") === f.requiredIf[1]);
+      if (need && !v) { errs[f.name] = "This field is required."; continue; }
+      if (f.kind === "combo" && v && !comboOptions(f, f.by ? get(f.by.field) : "").includes(String(v))) errs[f.name] = "Choose a name from the list, or choose Other.";
+      if (f.kind === "combo" && v === OTHER && !String(fd.get(f.name + "_other") ?? "").trim()) errs[f.name + "_other"] = "Type the name.";
+      if (!v) continue;
+      if (f.kind === "aadhaar") { const d = String(v).replace(/\D/g, ""); if (d.length !== 12 || !/^[2-9]/.test(d)) errs[f.name] = "Enter the 12-digit Aadhaar number."; }
+      if (f.kind === "file") { const file = fd.get(f.name) as File; if (f.maxMB && file.size > f.maxMB * 1048576) errs[f.name] = `The file must be ${f.maxMB} MB or smaller.`; else if (f.accept && !f.accept.split(",").includes(file.type)) errs[f.name] = "This file type is not accepted."; }
+      if (f.kind === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v))) errs[f.name] = "Enter a valid email address.";
+      if (f.kind === "tel") { const d = String(v).replace(/\D/g, ""); if (!/^[+]?[0-9\s-]+$/.test(String(v)) || d.length < 10 || d.length > 12) errs[f.name] = "Enter a valid phone number with 10 to 12 digits."; }
+      if (f.kind === "date" && String(v) > today()) errs[f.name] = "The date cannot be in the future.";
+      if (f.kind === "number" && Number(v) < 0) errs[f.name] = "Enter a number that is zero or more.";
+    }
+    // If the form asks both date of birth and an age group, they must agree, so a minor cannot skip guardian consent.
+    const dob = String(fd.get("dob") ?? ""), age = String(fd.get("age") ?? "");
+    if (dob && age && !errs.dob && !errs.age) {
+      const t = today(), adult = Number(t.slice(0, 4)) - Number(dob.slice(0, 4)) - (t.slice(5) < dob.slice(5) ? 1 : 0) >= 18;
+      if (adult !== (age === "18 or older")) errs.age = "This does not match the date of birth.";
+    }
+    setErrors(errs);
+    if (Object.keys(errs).length) { setTried((n) => n + 1); return; }
+    setDone(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  if (done) {
+    return (
+      <div className="thanks" role="status">
+        <h2>{variant === "contact" ? "Messages open soon" : "Registrations open soon"}</h2>
+        {variant === "contact" ? (
+          <p>This form is not switched on yet, so your message has not been sent. Please check back soon: contact details will be published on this page.</p>
+        ) : (
+          <p>Online registration is not open yet, so your details have not been received or saved. Registrations will open soon. In the meantime, you can reach the team through the <Link href="/contact/">Contact page</Link>.</p>
+        )}
+        <button className="btn dark" onClick={() => { setDone(false); setCombo({}); setErrors({}); }}>Back to the form</button>
+      </div>
+    );
+  }
+
+  const eid = (n: string) => `e_${n}`;
+  return (
+    <form className="form wide" onSubmit={submit} noValidate aria-label={title}>
+      {Object.keys(errors).length > 0 && (
+        <div className="errsum full" role="alert" tabIndex={-1} ref={sumRef} aria-labelledby="errsum_t">
+          <h2 id="errsum_t">There is a problem</h2>
+          <ul>{fields.flatMap((f) => [f.name, f.name + "_other"].filter((k) => errors[k]).map((k) => (
+            <li key={k}><a href={`#f_${k}`} onClick={(ev) => { ev.preventDefault(); document.getElementById(`f_${k}`)?.focus(); }}>{f.kind === "consent" ? "Consent" : k.endsWith("_other") && f.kind === "combo" ? f.other : f.label.replace(/\s*\(.*\)$/, "")}: {errors[k]}</a></li>
+          )))}</ul>
+        </div>
+      )}
+      {fields.map((f) => {
+        if (!visible(f, (n) => combo[n] ?? "")) return null;
+        const err = errors[f.name];
+        const hasHint = "hint" in f && !!f.hint;
+        const desc = [hasHint ? `h_${f.name}` : "", err ? eid(f.name) : ""].filter(Boolean).join(" ") || undefined;
+        const req = ("required" in f && f.required) || ("requiredIf" in f && !!f.requiredIf);
+        const aria = { "aria-invalid": err ? true : undefined, "aria-describedby": desc, "aria-required": req ? true : undefined } as const;
+        const em = err && <p className="err" id={eid(f.name)} >{err}</p>;
+        const full = ("full" in f && f.full) ? " full" : "";
+        switch (f.kind) {
+          case "select":
+            return <label key={f.name} className={full.trim()}>{f.label}{f.required && " *"}
+              <select name={f.name} id={`f_${f.name}`} value={combo[f.name] ?? ""} onChange={(e) => { const v = e.target.value; setCombo((o) => { const n = { ...o, [f.name]: v }; for (const g of fields) if (g.kind === "combo" && g.by?.field === f.name) delete n[g.name]; return n; }); }} {...aria}><option value="" disabled>Select</option>{f.options.map((o) => <option key={o}>{o}</option>)}</select>{em}</label>;
+          case "combo": {
+            const oe = errors[f.name + "_other"];
+            const dep = f.by ? combo[f.by.field] ?? "" : "";
+            const opts = comboOptions(f, dep);
+            if (f.by && !dep) return <div key={f.name} className={`cfield${full}`}><label htmlFor={`f_${f.name}`}>{f.label}{f.required && " *"}</label>
+              <input type="text" id={`f_${f.name}`} disabled placeholder={`Choose the ${f.by.prompt} first`} {...aria} />{em}</div>;
+            if (f.by && opts.length === 1) return <div key={f.name} className={`cfield${full}`}><label htmlFor={`f_${f.name}_other`}>{f.label}{f.required && " *"}</label>
+              <input type="hidden" name={f.name} value={OTHER} />
+              <input type="text" name={`${f.name}_other`} id={`f_${f.name}_other`} aria-required="true" aria-invalid={oe ? true : undefined} aria-describedby={oe ? eid(f.name + "_other") : undefined} />
+              <span className="small">Type the full name of your {dep.toLowerCase()}.</span>{oe && <p className="err" id={eid(f.name + "_other")}>{oe}</p>}</div>;
+            return <div key={f.name} className={`cfield${full}`}><label htmlFor={`f_${f.name}`}>{f.label}{f.required && " *"}</label>
+              <Combo id={`f_${f.name}`} name={f.name} value={combo[f.name] ?? ""} onChange={(v) => setCombo((o) => ({ ...o, [f.name]: v }))} options={opts} other={OTHER} aria={aria} />
+              {f.hint && <span className="small" id={`h_${f.name}`}>{f.hint}</span>}{em}
+              {combo[f.name] === OTHER && <div className="other"><label>{f.other} *<input type="text" name={`${f.name}_other`} id={`f_${f.name}_other`} aria-required="true" aria-invalid={oe ? true : undefined} aria-describedby={oe ? eid(f.name + "_other") : undefined} />{oe && <p className="err" id={eid(f.name + "_other")}>{oe}</p>}</label></div>}</div>;
+          }
+          case "textarea":
+            return <label key={f.name} className="full">{f.label}{f.required && " *"}<textarea name={f.name} id={`f_${f.name}`} rows={3} {...aria} />{em}</label>;
+          case "checks":
+            return <fieldset key={f.name}><legend>{f.label}</legend><div className="opts">{f.options.map((o, k) => <label key={o}><input type="checkbox" name={f.name} id={k === 0 ? `f_${f.name}` : undefined} value={o} />{o}</label>)}</div></fieldset>;
+          case "file":
+            return <label key={f.name} className="full">{f.label}{f.required && " *"}<input type="file" name={f.name} id={`f_${f.name}`} accept={f.accept} {...aria} aria-describedby={[`h_${f.name}`, err ? eid(f.name) : ""].filter(Boolean).join(" ")} />
+              <span className="small" id={`h_${f.name}`}>{f.hint}</span>{em}</label>;
+          case "consent":
+            return <div key={f.name} className="full"><label className="check"><input type="checkbox" name={f.name} id={`f_${f.name}`} {...aria} /><span>{f.label}</span></label>{em}</div>;
+          case "aadhaar":
+            return <label key={f.name} className={full.trim()}>{f.label}{f.required && " *"}
+              <span className="mask"><input type={shown[f.name] ? "text" : "password"} name={f.name} id={`f_${f.name}`} inputMode="numeric" autoComplete="off" spellCheck={false} placeholder="XXXX XXXX XXXX" value={combo[f.name] ?? ""} onChange={(e) => setCombo((o) => ({ ...o, [f.name]: e.target.value.replace(/\D/g, "").slice(0, 12).replace(/(\d{4})(?=\d)/g, "$1 ") }))} {...aria} /><button type="button" className="show" aria-pressed={!!shown[f.name]} onClick={() => setShown((o) => ({ ...o, [f.name]: !o[f.name] }))}>{shown[f.name] ? "Hide" : "Show"}</button></span>
+              {f.hint && <span className="small" id={`h_${f.name}`}>{f.hint}</span>}{em}</label>;
+          default:
+            return <label key={f.name} className={full.trim()}>{f.label}{f.required && " *"}
+              <input type={f.kind} name={f.name} id={`f_${f.name}`} {...aria} {...(f.kind === "email" ? { autoComplete: "email" } : f.kind === "tel" ? { autoComplete: "tel" } : {})} {...(f.kind === "number" ? { min: 0 } : {})} {...(f.kind === "date" && maxDate ? { max: maxDate } : {})} />
+              {f.hint && <span className="small" id={`h_${f.name}`}>{f.hint}</span>}{em}</label>;
+        }
+      })}
+      <div className="full">
+        <button className="btn green" type="submit">Submit</button>
+        <p className="small">Fields marked * are required. Read how we handle your information in our <Link href="/privacy/">Privacy Policy</Link>.</p>
+      </div>
+    </form>
+  );
+}

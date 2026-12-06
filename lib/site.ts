@@ -30,14 +30,14 @@ export const NAV: NavGroup[] = [
 
 /** The Enrol dropdown. `soon` entries are listed but greyed out and not clickable. */
 export const ENROL: { href: string; label: string; soon?: boolean; group?: string }[] = [
-  { href: "/contact/#partner", label: "Register Your Education Institute" },
-  { href: "/contact/#student", label: "Enrol as a Student" },
+  { href: "/register/education-institute/", label: "Register Your Education Institute" },
+  { href: "/register/student/", label: "Enrol as a Student" },
   { href: "/contact/", label: "Investor", soon: true, group: "Join as" },
   { href: "/contact/", label: "Farmer", soon: true, group: "Join as" },
   { href: "/teacher-recruitment/", label: "Trainer", soon: true, group: "Join as" },
 ];
 
-export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.map((i) => i.href)), "/contact/", "/privacy/"];
+export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.map((i) => i.href)), "/contact/", "/privacy/", "/register/student/", "/register/education-institute/"];
 
 /** Share image (app/opengraph-image.jpg, copied to /opengraph-image.jpg). Page-level openGraph replaces the file-based one, so every page sets it. */
 const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "ISKUL INDIA: Learn. Grow. Innovate. Empower India." };
