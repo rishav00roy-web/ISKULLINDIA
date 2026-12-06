@@ -15,17 +15,25 @@ export const NAV: NavGroup[] = [
     { href: "/courses/", label: "Courses" },
     { href: "/scholarship/", label: "Scholarship Programme" },
     { href: "/learning-centres/", label: "Learning Centres" } ] },
-  { label: "Agri Innovation", items: [
-    { href: "/agri-innovation/", label: "ISKUL Agri Innovation" },
+  { label: "AGRIKUL", items: [
+    { href: "/agri-innovation/", label: "AGRIKUL" },
     { href: "/smart-agriculture/", label: "Smart Agriculture" } ] },
   { label: "Get Involved", items: [
     { href: "/teacher-recruitment/", label: "Teacher Recruitment" },
-    { href: "/school-partnership/", label: "School Partnership" },
+    { href: "/school-partnership/", label: "Education Institute Partnership" },
     { href: "/innovation-entrepreneurship/", label: "Innovation & Entrepreneurship" } ] },
   { label: "Updates", items: [
     { href: "/projects-activities/", label: "Projects & Activities" },
     { href: "/news-events/", label: "News & Events" },
     { href: "/gallery/", label: "Gallery" } ] },
+];
+
+/** The Enrol dropdown. `soon` entries are listed but greyed out and not clickable. */
+export const ENROL: { href: string; label: string; soon?: boolean }[] = [
+  { href: "/contact/#student", label: "Enrol as a Student" },
+  { href: "/contact/#partner", label: "Register Your Education Institute" },
+  { href: "/teacher-recruitment/", label: "Join as a Teacher", soon: true },
+  { href: "/innovation-entrepreneurship/", label: "Become a Partner", soon: true },
 ];
 
 export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.map((i) => i.href)), "/contact/"];

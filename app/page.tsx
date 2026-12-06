@@ -10,7 +10,7 @@ metadata.title = { absolute: "ISKUL INDIA | Learn. Grow. Innovate. Empower India
 const PROGRAMMES: { href: string; title: string; slot: Slot }[] = [
   { href: "/academic-programmes/", title: "Education Programmes", slot: "classroom" },
   { href: "/skill-development/", title: "Skill Development", slot: "skills-lab" },
-  { href: "/agri-innovation/", title: "ISKUL Agri Innovation", slot: "agri-farm" },
+  { href: "/agri-innovation/", title: "AGRIKUL", slot: "agri-farm" },
   { href: "/smart-agriculture/", title: "Smart Agriculture", slot: "smart-agri" },
   { href: "/innovation-entrepreneurship/", title: "Innovation & Entrepreneurship", slot: "drone-iot" },
   { href: "/learning-centres/", title: "Learning Centres", slot: "learning-centre" },
@@ -33,11 +33,6 @@ export default function Home() {
             <p className="eyebrow">Learn Today. Innovate Tomorrow. Build India.</p>
             <h1>Education Beyond Classrooms. Innovation Beyond Boundaries.</h1>
             <p className="lead">A national learning ecosystem connecting education, technology, agriculture and entrepreneurship.</p>
-            <div className="btns">
-              <Btn href="/courses/">Explore Courses</Btn>
-              <Btn href="/contact/#student" tone="green">Register as a Student</Btn>
-              <Btn href="/school-partnership/" tone="ghost">Become a Partner</Btn>
-            </div>
           </div>
           <Photo slot="hero" priority className="hero_photo" />
         </div>
@@ -71,7 +66,7 @@ export default function Home() {
           <h2>Every school a learning farm</h2>
           <p className="lead">We bring farming into schools and other education institutions, from kitchen gardens to smart agriculture. Our pilot begins in Assam.</p>
           <p className="small">Student participation is voluntary, educational, age-appropriate and supervised, and follows child labour laws.</p>
-          <Btn href="/agri-innovation/" tone="green">Explore Agri Innovation</Btn>
+          <Btn href="/agri-innovation/" tone="green">Explore AGRIKUL</Btn>
           <figure className="photo overlap">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/smart-agri-1600.webp" srcSet="/images/smart-agri-800.webp 800w, /images/smart-agri-1600.webp 1600w" sizes="(min-width:1200px) 1120px, 100vw" alt={IMAGES["smart-agri"].alt} width={1600} height={900} loading="lazy" />

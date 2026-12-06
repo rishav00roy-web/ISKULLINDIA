@@ -1,15 +1,15 @@
 import { PageHead, Section, Cards, Ticks, AgriNote, Btn, Split } from "@/components/ui";
 import Photo from "@/components/Photo";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("ISKUL Agri Innovation", "ISKUL AGRI INNOVATION: Every School a Learning Farm, Every Student a Future Innovator.", "/agri-innovation/");
+export const metadata = pageMeta("AGRIKUL", "AGRIKUL, an ISKUL INDIA Initiative. Learn. Cultivate. Innovate. Prosper.", "/agri-innovation/");
 export default function Page() {
   return (<>
-    <PageHead title="ISKUL AGRI INNOVATION" sub="Every School – A Learning Farm. Every Student – A Future Innovator." />
+    <PageHead title="AGRIKUL" sub="An ISKUL INDIA Initiative. Learn. Cultivate. Innovate. Prosper." />
     <Section title="Integrated agriculture">
       <Split media={<Photo slot="agri-farm" />}>
         <p>Students learn how food is grown, cared for and processed through hands-on, supervised activities at school.</p>
       </Split>
-      <Cards items={[["Organic farming","Soil, crops and natural methods."],["Livestock & dairy","Animal care and dairy basics."],["Poultry","Small-scale poultry learning."],["Aquaculture","Fish and water ecosystems."],["Composting & nursery","Turning waste into compost and growing saplings."],["Mushrooms & food processing","Value addition from farm to kitchen."]]} />
+      <Cards items={[["Organic farming","Soil, crops and natural methods."],["Livestock","Animal care, milk and dairy basics."],["Poultry","Small-scale poultry learning."],["Aquaculture","Fish and water ecosystems."],["Composting & nursery","Turning waste into compost and growing saplings."],["Mushrooms & food processing","Value addition from farm to kitchen."]]} />
     </Section>
     <Section title="Programme for schools and institutions" alt>
       <Ticks items={["Agri clubs","Demonstration farms","Student projects","Farmer-school partnerships","Exhibitions"]} />
