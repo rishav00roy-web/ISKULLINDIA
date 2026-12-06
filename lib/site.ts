@@ -75,3 +75,6 @@ export const IMAGES: Record<Slot, { alt: string; placeholder?: boolean }> = {
   partnership: { alt: "Farmers and project staff talking beside a vegetable field with drip irrigation in warm evening light" },
   assam: { alt: "Students in school uniform walking across a school courtyard in morning mist, with green hills behind" },
 };
+
+/** Contact details shown on the contact page, privacy page and footer. Email is not set up yet. */
+export const CONTACT = { phone: "+91 91813 30755", tel: "tel:+919181330755", whatsapp: "https://wa.me/919181330755", email: "" };
