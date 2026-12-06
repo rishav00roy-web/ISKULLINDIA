@@ -8,7 +8,8 @@ export default function Page() {
     <PageHead title="Institution Registration" sub="For schools, colleges and universities." />
     <Section title="Institution details">
       <Notice title="For schools, colleges and universities">ISKUL INDIA works with schools, colleges and universities. Terms depend on each institution and are set out in a signed agreement.</Notice>
-      <RegForm title="Institution registration"
+      <Notice title="Demo">This is a demo sign-up. Please use test details. Uploaded files are not saved.</Notice>
+      <RegForm demo="institution" title="Institution registration"
         fields={[
           { kind: "select", name: "cat", label: "Institution type", required: true, options: INSTITUTION_TYPES },
           { kind: "combo", name: "name", label: "Institution name", required: true, other: "Name of your institution", hint: "Click or start typing to search. If your institution is not listed, choose Other and type the name.", options: [OTHER], by: { field: "cat", lists: INSTITUTIONS_BY_TYPE, prompt: "institution type" } },
