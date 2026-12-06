@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/2mrwlw9--nvge.css","style"]
+:HL["/_next/static/chunks/08g0bn4asnstx.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"agri-innovation","h":96,"c":"$Q2"}]]
-0:{"b":"YBpuzNJdX-2cDSXR8oqzv","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"EqgGr43bUiy7iU-lExpOC","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
