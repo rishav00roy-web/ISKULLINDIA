@@ -63,12 +63,12 @@ export default function ContactForm() {
         <input id="f_email" name="email" type="email" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? "e_email" : undefined} />
         {errors.email && <span className="err" id="e_email">{errors.email}</span>}
       </label>
-      <label>I am a
+      <label>I am
         <select name="who" value={who} onChange={(e) => setWho(e.target.value)}>
-          <option value="student">Student or parent</option>
-          <option value="teacher">Teacher</option>
-          <option value="partner">Education institution or partner</option>
-          <option value="other">Other</option>
+          <option value="student">A student or parent</option>
+          <option value="teacher">A teacher</option>
+          <option value="partner">An institution or partner</option>
+          <option value="other">Someone else</option>
         </select>
       </label>
       <label>Message<textarea name="message" rows={4} /></label>

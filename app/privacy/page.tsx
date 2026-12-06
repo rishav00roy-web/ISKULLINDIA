@@ -14,7 +14,7 @@ export default function Page() {
     <Section title="What we will collect" alt>
       <ul>
         <li><b>Contact form:</b> your name, email address, who you are (student, parent, teacher, institution or partner) and your message.</li>
-        <li><b>When registration opens:</b> the details needed to enrol a student or register an education institute, which may include a student&apos;s class, institution, parent or guardian details and identity documents.</li>
+        <li><b>When registration opens:</b> the details needed to enrol a student or register a school, college or university, which may include a student&apos;s class, institution, parent or guardian details and identity documents.</li>
       </ul>
     </Section>
     <Section title="Why we need it">

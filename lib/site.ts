@@ -3,7 +3,12 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://www.iskulindia.org";
 export const SITE_NAME = "ISKUL INDIA";
 
-export type NavGroup = { label: string; items: { href: string; label: string }[] };
+/** `group` puts the item under a dropdown (such as "Join as"). `soon` items are greyed out and not links. */
+export type NavItem = { href: string; label: string; soon?: boolean; group?: string };
+export type NavGroup = { label: string; items: NavItem[] };
+
+/** The AGRIKUL website (assumed subdomain). */
+export const AGRI_SITE = "https://agri.iskulindia.org";
 
 export const NAV: NavGroup[] = [
   { label: "About", items: [
@@ -17,10 +22,10 @@ export const NAV: NavGroup[] = [
     { href: "/learning-centres/", label: "Learning Centres" } ] },
   { label: "AGRIKUL", items: [
     { href: "/agri-innovation/", label: "About AGRIKUL" },
-    { href: "/smart-agriculture/", label: "Smart Agriculture" } ] },
+    { href: "https://agri.iskulindia.org/", label: "AGRIKUL Website" } ] },
   { label: "Get Involved", items: [
     { href: "/teacher-recruitment/", label: "Teacher Recruitment" },
-    { href: "/school-partnership/", label: "Education Institute Partnership" },
+    { href: "/school-partnership/", label: "Institution Partnership" },
     { href: "/innovation-entrepreneurship/", label: "Innovation & Entrepreneurship" } ] },
   { label: "Updates", items: [
     { href: "/projects-activities/", label: "Projects & Activities" },
@@ -28,16 +33,16 @@ export const NAV: NavGroup[] = [
     { href: "/gallery/", label: "Gallery" } ] },
 ];
 
-/** The Enrol dropdown. `soon` entries are listed but greyed out and not clickable. */
-export const ENROL: { href: string; label: string; soon?: boolean; group?: string }[] = [
-  { href: "/register/education-institute/", label: "Register Your Education Institute" },
-  { href: "/register/student/", label: "Enrol as a Student" },
-  { href: "/contact/", label: "Investor", soon: true, group: "Join as" },
-  { href: "/contact/", label: "Farmer", soon: true, group: "Join as" },
-  { href: "/teacher-recruitment/", label: "Trainer", soon: true, group: "Join as" },
+/** The Enrol list: register as an institution or a student, or "Join as" an investor, trainer or farmer (coming soon, in a dropdown). */
+export const ENROL: NavItem[] = [
+  { href: "/register/education-institute/", label: "Register as an Institution" },
+  { href: "/register/student/", label: "Register as a Student" },
+  { href: "/join/investor", label: "Investor", soon: true, group: "Join as" },
+  { href: "/join/trainer", label: "Trainer", soon: true, group: "Join as" },
+  { href: "/join/farmer", label: "Farmer", soon: true, group: "Join as" },
 ];
 
-export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.map((i) => i.href)), "/contact/", "/privacy/", "/register/student/", "/register/education-institute/"];
+export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.filter((i) => i.href.startsWith("/")).map((i) => i.href)), "/contact/", "/privacy/", "/register/student/", "/register/education-institute/"];
 
 /** Share image (app/opengraph-image.jpg, copied to /opengraph-image.jpg). Page-level openGraph replaces the file-based one, so every page sets it. */
 const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "ISKUL INDIA: Learn. Grow. Innovate. Empower India." };

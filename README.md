@@ -1,6 +1,6 @@
 # ISKUL INDIA showcase site (Next.js, static export)
 
-17 pages, information and showcase only. Needs Node 20 or newer.
+Information and showcase site, with student and institution registration forms that are not switched on yet. Needs Node 20 or newer.
 
 ## Run it
     npm install
@@ -38,3 +38,10 @@ Update alt text in `lib/site.ts` when a photo changes.
 - Wording covers schools and other education institutions; demo and placeholder wording removed (News, Projects, Gallery, About, Contact).
 - GSAP was not added: nothing on this site needs scroll-driven motion.
 - Last pass (impeccable guidance): axe audit (WCAG 2.2 AA plus best practice) clean on all 17 pages at 390 and 1440 px, no skipped heading levels, 15 px minimum small text, 70-character line length, long words wrap inside cards.
+
+## Content rules (6 Dec 2026)
+- ISKUL INDIA and AGRIKUL work only with schools, colleges and universities (`INSTITUTION_TYPES` in `lib/assamInstitutions.ts`). No ITIs, polytechnics, coaching centres or other learning centres, and no "affiliated university" field.
+- AGRIKUL has exactly three programmes: Organic and Natural Farming, Livestock Farming, Fishery Farming.
+- Enrol list (header and menu): Register as an Institution, Register as a Student, and a "Join as" dropdown (Investor, Trainer, Farmer, all coming soon). See `components/JoinList.tsx`.
+- The Enrol button stays visible on phones.
+- `/smart-agriculture/` now forwards to `/agri-innovation/`; the AGRIKUL menu links to the AGRIKUL website instead.
