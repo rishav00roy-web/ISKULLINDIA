@@ -7,7 +7,7 @@ export default function Page() {
     <PageHead title="AGRIKUL" sub="An ISKUL INDIA Initiative. Learn. Cultivate. Innovate. Prosper." />
     <Section title="Earn while you learn">
       <Split media={<Photo slot="agri-farm" />}>
-        <p>Students at schools, colleges and universities train in agriculture through hands-on, supervised work. After training, they can grow produce in a kitchen garden at home, and LIOS buys it back. The money helps them pay for their own education.</p>
+        <p>Students at schools, colleges and universities train in agriculture through hands-on, supervised work. After training, they can grow produce in a kitchen garden at home. LIOS buys back the produce and sells it on the market. The money helps them pay for their own education.</p>
         <p><a className="btn green" href={AGRI_SITE}>Visit the AGRIKUL website</a></p>
       </Split>
     </Section>
@@ -16,7 +16,7 @@ export default function Page() {
       <AgriNote />
     </Section>
     <Section title="Why it matters">
-      <Cards items={[["Earn while you learn","Students earn from what they grow and can help pay for their studies."],["Healthier food","Families eat fresh food grown without chemical fertilisers or pesticides."],["Better for nature","Organic methods help protect soil and biodiversity and can lower the carbon footprint of food."]]} />
+      <Cards items={[["Earn while you learn","Students earn from what they grow and pay for their own education."],["Healthier food","Families eat fresh food grown without chemical fertilisers or pesticides."],["Better for nature","Organic methods help protect soil and biodiversity. Growing food at home without chemical fertilisers can also lower its carbon footprint."]]} />
     </Section>
     <Section title="Roadmap" alt>
       <Split media={<Photo slot="assam" />}>

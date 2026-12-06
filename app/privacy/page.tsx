@@ -21,7 +21,7 @@ export default function Page() {
       <ul>
         <li>To answer your questions.</li>
         <li>To enrol students, run courses and issue certificates.</li>
-        <li>To work with teachers, education institutions and partners.</li>
+        <li>To work with teachers, schools, colleges, universities and partners.</li>
       </ul>
       <p>We do not sell personal information, and we do not use it for advertising.</p>
     </Section>
@@ -31,7 +31,7 @@ export default function Page() {
     <Section title="Who can see it">
       <ul>
         <li>The ISKUL INDIA team at LIOS LAB PRIVATE LIMITED, and only the people who need it for their work.</li>
-        <li>A student&apos;s own education institution, for programme records.</li>
+        <li>A student&apos;s own school, college or university, for programme records.</li>
         <li>Service providers that help us run the website, such as hosting.</li>
         <li>Government authorities, only when the law requires it.</li>
       </ul>

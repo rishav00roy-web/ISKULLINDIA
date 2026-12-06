@@ -198,3 +198,18 @@ footer li a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:380px){.menu span{display:none}}
 .panel .panel_enrol .join_btn{padding:6px 0;font-size:18px;font-weight:400;border-radius:0}.panel .panel_enrol .join_sub{padding-left:16px}
 #student,#teacher,#partner{display:block;scroll-margin-top:110px}
+
+/* ---------- Small phones: smaller type so headings and text fit ---------- */
+@media(max-width:480px){
+  body{font-size:16px}
+  .lead{font-size:17px}
+  .hero h1{font-size:clamp(26px,8vw,30px)}
+  .pagehead h1{font-size:clamp(24px,7.5vw,28px)}
+  h2{font-size:clamp(21px,6.5vw,24px)}
+  h3{font-size:18px}
+}
+@media(max-width:360px){
+  body{font-size:15px}
+  .lead{font-size:16px}
+  h2{font-size:21px}h3{font-size:17px}
+}

@@ -63,7 +63,7 @@ export default function Home() {
       <section className="sec nopad-b">
         <div className="wrap">
           <h2>Every school a learning farm</h2>
-          <p className="lead">Through AGRIKUL, students at schools, colleges and universities train in organic and natural farming, livestock farming or fishery farming. After training, they can grow produce at home and earn while they learn. Our pilot begins in Assam.</p>
+          <p className="lead">Through AGRIKUL, students at schools, colleges and universities learn farming and earn while they learn. Our pilot begins in Assam.</p>
           <p className="small">Student participation is voluntary, age-appropriate and supervised.</p>
           <Btn href="/agri-innovation/" tone="green">Explore AGRIKUL</Btn>
           <figure className="photo overlap">
