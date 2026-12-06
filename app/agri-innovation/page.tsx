@@ -1,7 +1,7 @@
 import { PageHead, Section, Cards, Ticks, AgriNote, Btn, Split } from "@/components/ui";
 import Photo from "@/components/Photo";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("AGRIKUL", "AGRIKUL, an ISKUL INDIA Initiative. Learn. Cultivate. Innovate. Prosper.", "/agri-innovation/");
+export const metadata = pageMeta("AGRIKUL", "AGRIKUL · An ISKUL INDIA Initiative. Learn. Cultivate. Innovate. Prosper.", "/agri-innovation/");
 export default function Page() {
   return (<>
     <PageHead title="AGRIKUL" sub="An ISKUL INDIA Initiative. Learn. Cultivate. Innovate. Prosper." />
