@@ -10,7 +10,7 @@ export default function Page() {
     </Section>
     <Section title="Ownership and partner structure" alt>
       <div className="grid">
-        <article className="card feat"><h3>LIOS LAB PRIVATE LIMITED</h3><p>Platform owner and lead technology and management partner. It owns and manages ISKUL INDIA.</p></article>
+        <article className="card feat"><h3>LIOS LAB PRIVATE LIMITED</h3><p>Owns and manages ISKUL INDIA, and leads on technology and management.</p></article>
         <article className="card"><h3>Gousamuh Gramaya Foundation</h3><p>Joint-venture partner.</p></article>
         <article className="card"><h3>Lios Agrotech Private Limited</h3><p>Joint-venture partner.</p></article>
         <article className="card"><h3>Gramya Sarvodaya Foundation</h3><p>Joint-venture partner.</p></article>

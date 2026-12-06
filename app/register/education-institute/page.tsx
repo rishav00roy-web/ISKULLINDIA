@@ -1,18 +1,17 @@
 import { PageHead, Section, Notice } from "@/components/ui";
 import RegForm, { OTHER } from "@/components/RegForm";
-import { INSTITUTION_TYPES, INSTITUTIONS_BY_TYPE, AFFILIATING_UNIVERSITIES } from "@/lib/assamInstitutions";
+import { INSTITUTION_TYPES, INSTITUTIONS_BY_TYPE } from "@/lib/assamInstitutions";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Education Institute Registration", "Register your school, college, university, ITI, coaching centre or learning centre with ISKUL INDIA.", "/register/education-institute/");
+export const metadata = pageMeta("Institution Registration", "Register your school, college or university with ISKUL INDIA.", "/register/education-institute/");
 export default function Page() {
   return (<>
-    <PageHead title="Education Institute Registration" sub="For schools, colleges, universities, ITIs and vocational institutes, coaching centres and other learning centres." />
-    <Section title="Education institute details">
-      <Notice title="For every kind of education institution">ISKUL INDIA partnerships are open to schools, colleges, universities, ITIs and vocational institutes, coaching centres and other learning centres. Terms depend on each institution and are set out in a signed agreement.</Notice>
-      <RegForm title="Education institute registration"
+    <PageHead title="Institution Registration" sub="For schools, colleges and universities." />
+    <Section title="Institution details">
+      <Notice title="For schools, colleges and universities">ISKUL INDIA works with schools, colleges and universities. Terms depend on each institution and are set out in a signed agreement.</Notice>
+      <RegForm title="Institution registration"
         fields={[
           { kind: "select", name: "cat", label: "Institution type", required: true, options: INSTITUTION_TYPES },
           { kind: "combo", name: "name", label: "Institution name (Assam)", required: true, other: "Name of your institution", hint: "Click or start typing to search. If your institution is not listed, choose Other and type the name.", options: [OTHER], by: { field: "cat", lists: INSTITUTIONS_BY_TYPE, prompt: "institution type" } },
-          { kind: "combo", name: "univ", label: "Affiliated university", required: true, other: "Name of the university", hint: "The university your college is affiliated to. If it is not listed, choose Other and type the name.", options: [...AFFILIATING_UNIVERSITIES, OTHER], showIf: ["cat", ["College"]] },
           { kind: "text", name: "reg", label: "Registration number (optional)" },
           { kind: "textarea", name: "address", label: "Institution address", required: true },
           { kind: "text", name: "state", label: "State", required: true },
@@ -21,7 +20,7 @@ export default function Page() {
           { kind: "tel", name: "phone", label: "Contact number", required: true },
           { kind: "email", name: "email", label: "Email address (optional)" },
           { kind: "number", name: "students", label: "Number of students or learners", required: true },
-          { kind: "checks", name: "programmes", label: "Programmes of interest", options: ["Academic and skill programmes","Agri clubs and learning farms","Teacher training","Exhibitions and student projects"] },
+          { kind: "checks", name: "programmes", label: "Programmes of interest", options: ["Academic and skill programmes","AGRIKUL agricultural training","Teacher training","Exhibitions and student projects"] },
           { kind: "textarea", name: "support", label: "Support needed" },
           { kind: "file", name: "photo", label: "Institution photo (optional)", accept: "image/jpeg,image/png", maxMB: 5, hint: "JPG or PNG, up to 5 MB." },
           { kind: "file", name: "regcert", label: "Registration certificate (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },

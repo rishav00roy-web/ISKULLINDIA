@@ -45,7 +45,7 @@ export function Notice({ title, green, children }: { title: string; green?: bool
 
 export const AgriNote = () => (
   <Notice title="Student participation" green>
-    Student participation in agriculture activities is <b>voluntary, educational, age-appropriate and supervised</b>, and follows all applicable child labour laws. Activities are for learning, never for commercial labour.
+    Student participation in agriculture activities is <b>voluntary, age-appropriate and supervised</b>. Training and certificates never depend on producing anything.
   </Notice>
 );
 

@@ -3,22 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV, ENROL } from "@/lib/site";
-
-/** The ways to join. Only items without `soon` are links; the rest are shown greyed out. */
-function EnrolItems({ cls }: { cls: string }) {
-  return (
-    <ul className={cls}>
-      {ENROL.map((e, i) => (
-        <li key={e.label}>
-          {e.group && ENROL[i - 1]?.group !== e.group && <span className="enrol_g">{e.group}</span>}
-          {e.soon
-            ? <span role="link" aria-disabled="true" className="dis">{e.label} <small>Coming soon</small></span>
-            : <Link href={e.href}>{e.label}</Link>}
-        </li>
-      ))}
-    </ul>
-  );
-}
+import JoinList from "./JoinList";
 
 /**
  * Header: hides when scrolling down and returns on scroll up.
@@ -85,13 +70,13 @@ export default function Header() {
             <img src="/logo.webp" alt="ISKUL INDIA: Learn. Grow. Innovate. Empower India." width={720} height={480} />
           </Link>
           <div className="bar_r">
-            <div className="enrol hide-sm" ref={enrolRef} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setEnrol(false); }}>
+            <div className="enrol" ref={enrolRef} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setEnrol(false); }}>
               <button type="button" className="btn sm" aria-expanded={enrol} aria-controls="enrol-list" onClick={() => setEnrol((v) => !v)}>
                 Enrol <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>
               </button>
-              {enrol && <div id="enrol-list" className="enrol_pop"><EnrolItems cls="enrol_ul" /></div>}
+              {enrol && <div id="enrol-list" className="enrol_pop"><JoinList items={ENROL} cls="enrol_ul" /></div>}
             </div>
-            <button ref={openRef} className="menu" aria-expanded={open} aria-controls="panel" onClick={() => setOpen(true)}>
+            <button ref={openRef} className="menu" aria-label="Menu" aria-expanded={open} aria-controls="panel" onClick={() => setOpen(true)}>
               <span>Menu</span>
               <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" strokeWidth="2" /></svg>
             </button>
@@ -123,7 +108,7 @@ export default function Header() {
           </div>
           <div className="panel_foot">
             <p className="panel_h">Enrol</p>
-            <EnrolItems cls="enrol_ul panel_enrol" />
+            <JoinList items={ENROL} cls="enrol_ul panel_enrol" />
             <Link className="btn" href="/contact/">Contact Us</Link>
             <Link className="btn ghost" href="/">Home</Link>
           </div>

@@ -1,23 +1,22 @@
-import { PageHead, Section, Cards, Ticks, AgriNote, Btn, Split } from "@/components/ui";
+import { PageHead, Section, Cards, AgriNote, Split } from "@/components/ui";
 import Photo from "@/components/Photo";
-import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("AGRIKUL", "AGRIKUL · An ISKUL INDIA Initiative. Learn. Cultivate. Innovate. Prosper.", "/agri-innovation/");
+import { pageMeta, AGRI_SITE } from "@/lib/site";
+export const metadata = pageMeta("AGRIKUL", "AGRIKUL · An ISKUL INDIA Initiative. Students train in organic and natural farming, livestock farming or fishery farming, and earn while they learn.", "/agri-innovation/");
 export default function Page() {
   return (<>
     <PageHead title="AGRIKUL" sub="An ISKUL INDIA Initiative. Learn. Cultivate. Innovate. Prosper." />
-    <Section title="Integrated agriculture">
+    <Section title="Earn while you learn">
       <Split media={<Photo slot="agri-farm" />}>
-        <p>Students learn how food is grown, cared for and processed through hands-on, supervised activities at school.</p>
+        <p>Students at schools, colleges and universities train in agriculture through hands-on, supervised work. After training, they can grow produce in a kitchen garden at home, and LIOS buys it back. The money helps them pay for their own education.</p>
+        <p><a className="btn green" href={AGRI_SITE}>Visit the AGRIKUL website</a></p>
       </Split>
-      <Cards items={[["Organic farming","Soil, crops and natural methods."],["Livestock","Cattle, goats, poultry, ducks and fish: care, milk and dairy basics."],["Composting & nursery","Turning waste into compost and growing saplings."],["Food processing","Adding value from farm to kitchen."]]} />
     </Section>
-    <Section title="Programme for schools and other education institutions" alt>
-      <Ticks items={["Agri clubs","Demonstration farms","Student projects","Farmer-school partnerships","Exhibitions"]} />
+    <Section title="Three programmes" alt>
+      <Cards items={[["Organic and natural farming","Soil health, compost, natural inputs, and vegetables and fruit grown without chemicals."],["Livestock farming","Housing, feeding and caring for cattle, goats, poultry and ducks."],["Fishery farming","Ponds and tanks, fish feed, water quality and fish health."]]} />
       <AgriNote />
     </Section>
-    <Section title="Three models">
-      <Cards items={[["Starter School Farm","A small kitchen garden and compost corner."],["Integrated Agriculture Learning Farm","Several farm activities in one learning space."],["Smart Agriculture Innovation Campus","Technology-enabled farming and research."]]} />
-      <p><Btn href="/smart-agriculture/" tone="green">Smart agriculture</Btn></p>
+    <Section title="Why it matters">
+      <Cards items={[["Earn while you learn","Students earn from what they grow and can help pay for their studies."],["Healthier food","Families eat fresh food grown without chemical fertilisers or pesticides."],["Better for nature","Organic methods help protect soil and biodiversity and can lower the carbon footprint of food."]]} />
     </Section>
     <Section title="Roadmap" alt>
       <Split media={<Photo slot="assam" />}>

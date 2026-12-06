@@ -172,3 +172,29 @@ footer li a{display:inline-flex;align-items:center;min-height:44px}
 .combo_list li.more{cursor:default;font-size:13px;color:var(--mut);font-weight:500}
 .form.wide .opts input[type=checkbox],.form.wide .check input[type=checkbox]{width:20px;height:20px;padding:0;min-height:0;flex:0 0 auto}
 .form .small{font-weight:400}
+.form[hidden]{display:none}
+
+/* "Join as" dropdown in the Enrol list and the menu */
+.join_btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;border:0;cursor:pointer;min-height:44px;text-align:left;font-family:inherit}
+.join_btn svg{transition:transform .2s}.join_btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.join_sub{list-style:none;margin:0;padding:0}.join_sub[hidden]{display:none}
+.enrol_ul .join_btn{padding:12px 14px;border-radius:10px;font-weight:600;font-size:15px;color:var(--navy);border-top:1px solid var(--line);margin-top:4px}
+.enrol_ul .join_btn:hover,.enrol_ul .join_btn:focus-visible{background:var(--alt)}
+.enrol_ul .join_sub{padding-left:14px}
+.panel .enrol_ul .join_btn{color:#fff;border-top-color:#ffffff2b}
+.panel .enrol_ul .join_btn:hover{background:#ffffff14}
+
+/* Phones: keep the Enrol button visible next to Menu; its list opens full width under the header. */
+@media(max-width:560px){
+  .logo img{height:52px}
+  .bar{min-height:64px}
+  .bar_r{gap:6px}
+  .enrol .btn.sm{padding:10px 14px}
+  .menu{padding:10px 12px}
+  .bar{position:relative}
+  .enrol{position:static}
+  .enrol_pop{left:8px;right:8px;top:calc(100% + 6px);min-width:0;max-height:calc(100vh - 140px);overflow:auto}
+}
+@media(max-width:380px){.menu span{display:none}}
+.panel .panel_enrol .join_btn{padding:6px 0;font-size:18px;font-weight:400;border-radius:0}.panel .panel_enrol .join_sub{padding-left:16px}
+#student,#teacher,#partner{display:block;scroll-margin-top:110px}

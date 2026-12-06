@@ -8,10 +8,9 @@ export const metadata = pageMeta("Learn. Grow. Innovate. Empower India.", "ISKUL
 metadata.title = { absolute: "ISKUL INDIA | Learn. Grow. Innovate. Empower India." };
 
 const PROGRAMMES: { href: string; title: string; slot: Slot }[] = [
-  { href: "/academic-programmes/", title: "Education Programmes", slot: "classroom" },
+  { href: "/academic-programmes/", title: "Academic Programmes", slot: "classroom" },
   { href: "/skill-development/", title: "Skill Development", slot: "skills-lab" },
   { href: "/agri-innovation/", title: "AGRIKUL", slot: "agri-farm" },
-  { href: "/smart-agriculture/", title: "Smart Agriculture", slot: "smart-agri" },
   { href: "/innovation-entrepreneurship/", title: "Innovation & Entrepreneurship", slot: "drone-iot" },
   { href: "/learning-centres/", title: "Learning Centres", slot: "learning-centre" },
   { href: "/teacher-recruitment/", title: "Join as a Teacher", slot: "teacher" },
@@ -20,7 +19,7 @@ const PROGRAMMES: { href: string; title: string; slot: Slot }[] = [
 const INVOLVED = [
   { href: "/scholarship/", title: "Scholarships", text: "Affordable learning so more students can take part." },
   { href: "/teacher-recruitment/", title: "Join as a Teacher", text: "Register your interest in teaching with us." },
-  { href: "/school-partnership/", title: "Partner with Us", text: "Schools, other education institutions and organisations are welcome." },
+  { href: "/school-partnership/", title: "Partner with us", text: "Schools, colleges, universities and other organisations are welcome." },
   { href: "/news-events/", title: "News & Activities", text: "Updates, events and project stories." },
 ];
 
@@ -64,8 +63,8 @@ export default function Home() {
       <section className="sec nopad-b">
         <div className="wrap">
           <h2>Every school a learning farm</h2>
-          <p className="lead">We bring farming into schools and other education institutions, from kitchen gardens to smart agriculture. Our pilot begins in Assam.</p>
-          <p className="small">Student participation is voluntary, educational, age-appropriate and supervised, and follows child labour laws.</p>
+          <p className="lead">Through AGRIKUL, students at schools, colleges and universities train in organic and natural farming, livestock farming or fishery farming. After training, they can grow produce at home and earn while they learn. Our pilot begins in Assam.</p>
+          <p className="small">Student participation is voluntary, age-appropriate and supervised.</p>
           <Btn href="/agri-innovation/" tone="green">Explore AGRIKUL</Btn>
           <figure className="photo overlap">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -77,14 +76,13 @@ export default function Home() {
       <section className="band dark">
         <div className="wrap">
           <h2>Impact we are working towards</h2>
-          <p className="lead">These are our first targets. We will update them with real figures.</p>
+          <p className="lead">These are planning targets, not achieved results. We will update them with real figures.</p>
           <div className="stats">
             <div><b>10,000</b><span>Learners</span></div>
             <div><b>100</b><span>Partner institutions</span></div>
             <div><b>50</b><span>Learning farms</span></div>
             <div><b>500</b><span>Teachers</span></div>
           </div>
-          <p className="small">These are <b>targets</b> for planning, not achieved results.</p>
         </div>
       </section>
 
