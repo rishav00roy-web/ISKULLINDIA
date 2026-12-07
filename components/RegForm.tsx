@@ -26,7 +26,7 @@ function comboOptions(f: Extract<Field, { kind: "combo" }>, dep: string, lists?:
   return [...((lists ?? f.by.lists)[dep] ?? []), ...(f.noOther ? [] : [OTHER])];
 }
 
-type Demo = "student" | "institution";
+type Demo = "student" | "institution" | "teacher";
 const visible = (f: Field, get: (n: string) => string) => !("showIf" in f && f.showIf) || f.showIf[1].includes(get(f.showIf[0]));
 
 /** Registration form: validates in the browser. Submission is not connected yet, so it never claims that details were received. */
@@ -94,6 +94,8 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
     if (demo) {
       const rec = demo === "institution"
         ? { name: get("name") === OTHER ? get("name_other").trim() : get("name"), type: get("cat") as DemoInstitution["type"], district: get("district"), students: Number(get("students")) || 0, email: get("email") }
+        : demo === "teacher"
+        ? { name: get("name"), subjects: get("subjects"), qualification: get("qualification"), experience: get("experience"), institution: get("institution") === OTHER ? get("institution_other").trim() : get("institution"), district: get("district"), email: get("email") }
         : { name: get("name"), institution: get("institution"), type: get("insttype"), cls: get("class"), programme: get("prog") || (fd.getAll("interests").map(String)[0] ?? "").replace(/^AGRIKUL: /, ""), age: get("age"), aadhaar: maskAadhaar(get("aadhaar")), email: get("email") };
       setSaving(true); setSaveErr("");
       store.add(demo, rec).then((ref) => { setSent({ ref, email: get("email") }); setDone(true); window.scrollTo({ top: 0, behavior: "smooth" }); })
@@ -110,7 +112,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
     {done && demo && (
       <div className="thanks" role="status">
         <h2>Demo sign-up saved</h2>
-        <p>Thank you. Your demo sign-up has been saved. Only the last 4 digits of an Aadhaar number are kept.</p>
+        <p>Thank you. Your demo sign-up has been saved.{fields.some((f) => f.kind === "aadhaar") && " Only the last 4 digits of an Aadhaar number are kept."}</p>
         {sent?.ref && <p>Your reference number is <b>{sent.ref}</b>.{sent.email && " A confirmation email is on its way to the address you gave."}</p>}
         <p><Link className="btn green" href="/register/registered/">See demo sign-ups</Link></p>
       </div>
