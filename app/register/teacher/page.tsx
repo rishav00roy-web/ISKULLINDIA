@@ -22,7 +22,7 @@ export default function Page() {
           { kind: "text", name: "state", label: "State", required: true },
           { kind: "checks", name: "areas", label: "Areas you can teach", required: true, options: ["Academic subjects", "Computers, AI, coding and robotics", "AGRIKUL: agriculture and vocational skills", "Communication and creative writing"] },
           { kind: "file", name: "photo", label: "Photograph", required: true, accept: "image/jpeg,image/png", maxMB: 5, hint: "A recent photo of yourself. JPG or PNG, up to 5 MB." },
-          { kind: "file", name: "cv", label: "CV or résumé", required: true, accept: "application/pdf", maxMB: 5, hint: "PDF, up to 5 MB." },
+          { kind: "file", name: "cv", label: "CV", required: true, accept: "application/pdf", maxMB: 5, hint: "PDF, up to 5 MB." },
           { kind: "file", name: "certificate", label: "Qualification certificate", required: true, accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },
           { kind: "consent", name: "consent", label: "I declare that the information is true, and I consent to ISKUL INDIA contacting me about teaching opportunities. I understand that registration does not guarantee employment." },
         ]} />
