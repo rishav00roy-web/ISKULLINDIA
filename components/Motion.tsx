@@ -1,17 +1,41 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/** Floating "register interest" chip, shown after scrolling on larger screens. */
+/**
+ * Teacher pop-up: a small card that slides up bottom-left once the visitor scrolls.
+ * Not shown on the teacher form itself. Closing it keeps it closed for the rest of the visit (this browser tab).
+ */
 export function EnquireChip() {
-  // Visible by default so it still shows if JavaScript fails; once running, it waits until the visitor scrolls.
-  const [show, setShow] = useState(true);
+  const path = usePathname();
+  const [ready, setReady] = useState(false);
+  const [show, setShow] = useState(false);
+  const [closed, setClosed] = useState(false);
   useEffect(() => {
-    const f = () => setShow(window.scrollY > 700);
+    try { setClosed(sessionStorage.getItem("teacherPop") === "closed"); } catch {}
+    setReady(true);
+    const f = () => setShow(window.scrollY > 600);
     f(); window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
-  return <aside aria-label="Quick link"><Link href="/register/student/" className={`chip${show ? "" : " late"}`} tabIndex={show ? 0 : -1} aria-hidden={!show}><span className="plusg" aria-hidden="true" />Register as a Student</Link></aside>;
+  if (!ready || closed || path?.startsWith("/register/teacher")) return null;
+  const close = () => { setClosed(true); try { sessionStorage.setItem("teacherPop", "closed"); } catch {} };
+  return (
+    <aside aria-label="Teacher registration" className={`tpop${show ? " on" : ""}`} {...(!show ? { inert: true, "aria-hidden": true } : {})}>
+      <button type="button" className="tpop_x" aria-label="Close" onClick={close}>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="2" /></svg>
+      </button>
+      <div className="tpop_c">
+        <p className="tpop_k">For teachers</p>
+        <p className="tpop_h">Teach with <span style={{ whiteSpace: "nowrap" }}>ISKUL INDIA</span></p>
+        <p className="tpop_t">Join our teacher network and reach learners across India.</p>
+      </div>
+      <Link href="/register/teacher/" className="tpop_b" onClick={close}>Register as a Teacher</Link>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="tpop_i" src="/images/teacher-popup.webp" alt="" width={320} height={320} loading="lazy" />
+    </aside>
+  );
 }
 
 /** Horizontal scroll-snap row with arrow buttons and drag-to-scroll. */

@@ -16,7 +16,7 @@ export type Field =
   /** `by`: the list depends on another field's value (for example institution type). A type with no list asks for the name in a text box. */
   | { kind: "combo"; name: string; label: string; options: string[]; required?: boolean; full?: boolean; other: string; hint?: string; by?: { field: string; lists: Record<string, string[]>; prompt: string }; showIf?: [string, string[]]; noOther?: boolean }
   | { kind: "textarea"; name: string; label: string; required?: boolean; full?: boolean }
-  | { kind: "checks"; name: string; label: string; options: string[] }
+  | { kind: "checks"; name: string; label: string; options: string[]; required?: boolean }
   | { kind: "file"; name: string; label: string; hint?: string; required?: boolean; accept?: string; maxMB?: number }
   | { kind: "consent"; name: string; label: string };
 
@@ -72,7 +72,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
       const v = f.kind === "checks" ? fd.getAll(f.name).length : f.kind === "file" ? (fd.get(f.name) as File | null)?.name : String(fd.get(f.name) ?? "").trim();
       if (f.kind === "consent") { if (!fd.get(f.name)) errs[f.name] = "Please tick this box to continue."; continue; }
       const need = ("required" in f && f.required) || ("requiredIf" in f && f.requiredIf && String(fd.get(f.requiredIf[0]) ?? "") === f.requiredIf[1]);
-      if (need && !v) { errs[f.name] = "This field is required."; continue; }
+      if (need && !v) { errs[f.name] = f.kind === "checks" ? "Choose at least one." : f.kind === "file" ? "Choose a file to upload." : "This field is required."; continue; }
       if (f.kind === "combo" && v && !comboOptions(f, f.by ? get(f.by.field) : "", lists).includes(String(v))) errs[f.name] = "Choose a name from the list, or choose Other.";
       if (f.kind === "combo" && v === OTHER && !String(fd.get(f.name + "_other") ?? "").trim()) errs[f.name + "_other"] = "Type the name.";
       if (!v) continue;
@@ -171,7 +171,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
           case "textarea":
             return <label key={f.name} className="full">{f.label}{f.required && " *"}<textarea name={f.name} id={`f_${f.name}`} rows={3} {...aria} />{em}</label>;
           case "checks":
-            return <fieldset key={f.name}><legend>{f.label}</legend><div className="opts">{f.options.map((o, k) => <label key={o}><input type="checkbox" name={f.name} id={k === 0 ? `f_${f.name}` : undefined} value={o} />{o}</label>)}</div></fieldset>;
+            return <fieldset key={f.name} aria-invalid={err ? true : undefined} aria-describedby={err ? eid(f.name) : undefined}><legend>{f.label}{f.required && " *"}</legend><div className="opts">{f.options.map((o, k) => <label key={o}><input type="checkbox" name={f.name} id={k === 0 ? `f_${f.name}` : undefined} value={o} />{o}</label>)}</div>{em}</fieldset>;
           case "file":
             return <label key={f.name} className="full">{f.label}{f.required && " *"}<input type="file" name={f.name} id={`f_${f.name}`} accept={f.accept} {...aria} aria-describedby={[`h_${f.name}`, err ? eid(f.name) : ""].filter(Boolean).join(" ")} />
               <span className="small" id={`h_${f.name}`}>{f.hint}</span>{em}</label>;
