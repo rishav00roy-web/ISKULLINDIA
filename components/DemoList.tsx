@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
-import { store, type DemoInstitution, type DemoStudent } from "@/lib/demo";
+import { store, type DemoInstitution, type DemoStudent, type DemoTeacher } from "@/lib/demo";
 
 /** Live demo data from the storage layer: the seeded records plus new sign-ups. */
 function useDemo() {
-  const [d, setD] = useState<{ inst: DemoInstitution[]; stu: DemoStudent[] } | null>(null);
+  const [d, setD] = useState<{ inst: DemoInstitution[]; stu: DemoStudent[]; tea: DemoTeacher[] } | null>(null);
   const [err, setErr] = useState(false);
   useEffect(() => {
-    const load = () => Promise.all([store.institutions(), store.students()]).then(([inst, stu]) => { setD({ inst, stu }); setErr(false); }).catch(() => setErr(true));
+    const load = () => Promise.all([store.institutions(), store.students(), store.teachers()]).then(([inst, stu, tea]) => { setD({ inst, stu, tea }); setErr(false); }).catch(() => setErr(true));
     load();
     window.addEventListener("demo-signup", load);
     return () => window.removeEventListener("demo-signup", load);
@@ -38,6 +38,19 @@ export function DemoStudents({ institution }: { institution?: string }) {
     <div className="tblw" tabIndex={0} role="region" aria-label="Signed-up students"><table className="tbl">
       <thead><tr><th scope="col">Student</th><th scope="col">Institution</th><th scope="col">Class or year</th><th scope="col">Programme</th><th scope="col">Aadhaar</th><th scope="col">Source</th></tr></thead>
       <tbody>{rows.map((s) => <tr key={s.name + (s.at ?? "")}><td>{s.name}</td><td>{s.institution}</td><td>{s.cls}</td><td>{s.programme}</td><td>{s.aadhaar || "—"}</td><td><Tag demo={s.demo} /></td></tr>)}</tbody>
+    </table></div>
+  );
+}
+
+export function DemoTeachers() {
+  const d = useDemo();
+  if (d === "error") return <p className="small">The demo list could not be loaded right now.</p>;
+  if (!d) return <p className="small">Loading…</p>;
+  if (!d.tea.length) return <p className="small">No teachers have signed up yet.</p>;
+  return (
+    <div className="tblw" tabIndex={0} role="region" aria-label="Signed-up teachers"><table className="tbl">
+      <thead><tr><th scope="col">Teacher</th><th scope="col">Subjects</th><th scope="col">Qualification</th><th scope="col">Experience</th><th scope="col">Institution</th><th scope="col">District</th><th scope="col">Source</th></tr></thead>
+      <tbody>{d.tea.map((t) => <tr key={t.name + (t.at ?? "")}><td>{t.name}</td><td>{t.subjects}</td><td>{t.qualification}</td><td>{t.experience}</td><td>{t.institution || "—"}</td><td>{t.district}</td><td><Tag demo={t.demo} /></td></tr>)}</tbody>
     </table></div>
   );
 }

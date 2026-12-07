@@ -34,16 +34,17 @@ export const NAV: NavGroup[] = [
     { href: "/gallery/", label: "Gallery" } ] },
 ];
 
-/** The Enrol list: register as an institution or a student, or "Join as" an investor, trainer or farmer (coming soon, in a dropdown). */
+/** The Enrol list: register as an institution, a student or a teacher, or "Join as" an investor, trainer or farmer (coming soon, in a dropdown). */
 export const ENROL: NavItem[] = [
   { href: "/register/education-institute/", label: "Register as an Institution", desc: "For schools, colleges and universities" },
   { href: "/register/student/", label: "Register as a Student", desc: "Apply through your institution" },
+  { href: "/register/teacher/", label: "Register as a Teacher", desc: "Teach with ISKUL INDIA" },
   { href: "/join/investor", label: "Investor", soon: true, group: "Join as" },
   { href: "/join/trainer", label: "Trainer", soon: true, group: "Join as" },
   { href: "/join/farmer", label: "Farmer", soon: true, group: "Join as" },
 ];
 
-export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.filter((i) => i.href.startsWith("/")).map((i) => i.href)), "/privacy/", "/register/student/", "/register/education-institute/"];
+export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.filter((i) => i.href.startsWith("/")).map((i) => i.href)), "/privacy/", "/register/student/", "/register/education-institute/", "/register/teacher/"];
 
 /** Share image (app/opengraph-image.jpg, copied to /opengraph-image.jpg). Page-level openGraph replaces the file-based one, so every page sets it. */
 const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "ISKUL INDIA: Learn. Grow. Innovate. Empower India." };

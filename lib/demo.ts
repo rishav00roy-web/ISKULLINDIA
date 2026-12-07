@@ -5,6 +5,8 @@
 export type DemoInstitution = { name: string; type: "School" | "College" | "University"; district: string; students: number; demo?: true; at?: string; email?: string };
 export type DemoStudent = { name: string; institution: string; type: string; cls: string; programme: string; age: string; aadhaar: string; demo?: true; at?: string; email?: string };
 
+export type DemoTeacher = { name: string; subjects: string; qualification: string; experience: string; institution: string; district: string; demo?: true; at?: string; email?: string };
+
 export const DEMO_INSTITUTIONS: DemoInstitution[] = [
   { name: "Brahmaputra Valley Higher Secondary School (Demo)", type: "School", district: "Kamrup Metro", students: 640, demo: true },
   { name: "Majuli Riverside Public School (Demo)", type: "School", district: "Majuli", students: 410, demo: true },
@@ -29,17 +31,18 @@ export const DEMO_STUDENTS: DemoStudent[] = [
  * Storage layer. Pages call only these functions, so the backend can change without touching them.
  * Today it is the AGRIKUL server's /api/demo route, backed by MySQL on Hostinger.
  */
-type Kind = "institution" | "student";
+type Kind = "institution" | "student" | "teacher";
 /** Where the API lives. The main site sets NEXT_PUBLIC_DEMO_API to the AGRIKUL address. */
 const API = `${process.env.NEXT_PUBLIC_DEMO_API ?? ""}/api/demo/`;
-let cache: Promise<{ institutions: DemoInstitution[]; students: DemoStudent[] }> | null = null;
+let cache: Promise<{ institutions: DemoInstitution[]; students: DemoStudent[]; teachers?: DemoTeacher[] }> | null = null;
 const load = () => (cache ??= fetch(API, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).catch((e) => { cache = null; throw e; }));
 
 export const store = {
   async institutions(): Promise<DemoInstitution[]> { return (await load()).institutions; },
   async students(): Promise<DemoStudent[]> { return (await load()).students; },
+  async teachers(): Promise<DemoTeacher[]> { return (await load()).teachers ?? []; },
   /** Returns the reference number. Throws with the server's error code (for example "exists") when the sign-up is not saved. `email` is used only to send the confirmation. */
-  async add(kind: Kind, rec: DemoInstitution | DemoStudent): Promise<string> {
+  async add(kind: Kind, rec: DemoInstitution | DemoStudent | DemoTeacher): Promise<string> {
     const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, rec }) });
     if (!r.ok) throw new Error((await r.json().catch(() => ({})))?.error ?? String(r.status));
     cache = null;
