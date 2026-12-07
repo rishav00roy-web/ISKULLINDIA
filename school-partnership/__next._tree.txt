@@ -1,4 +1,4 @@
 :HL["/_next/static/chunks/36vkzssqqg6ff.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"school-partnership","h":96,"c":"$Q2"}]]
-0:{"b":"szcP07LM2mWExxlMKyviL","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Rmb6AiX-NPSpnxs2YWn2A","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
