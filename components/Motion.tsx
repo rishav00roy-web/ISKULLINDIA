@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/** Floating "register interest" chip, shown after scrolling on larger screens. */
+/** Floating "register" chips (teacher and student), shown after scrolling on larger screens. */
 export function EnquireChip() {
   // Visible by default so it still shows if JavaScript fails; once running, it waits until the visitor scrolls.
   const [show, setShow] = useState(true);
@@ -11,7 +11,13 @@ export function EnquireChip() {
     f(); window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
-  return <aside aria-label="Quick link"><Link href="/register/student/" className={`chip${show ? "" : " late"}`} tabIndex={show ? 0 : -1} aria-hidden={!show}><span className="plusg" aria-hidden="true" />Register as a Student</Link></aside>;
+  const cls = `chip${show ? "" : " late"}`, hide = { tabIndex: show ? 0 : -1, "aria-hidden": !show };
+  return (
+    <aside aria-label="Quick links" className="chips">
+      <Link href="/register/teacher/" className={cls} {...hide}><span className="plusg" aria-hidden="true" />Register as a Teacher</Link>
+      <Link href="/register/student/" className={cls} {...hide}><span className="plusg" aria-hidden="true" />Register as a Student</Link>
+    </aside>
+  );
 }
 
 /** Horizontal scroll-snap row with arrow buttons and drag-to-scroll. */
