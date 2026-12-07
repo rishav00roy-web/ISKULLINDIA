@@ -26,10 +26,14 @@ export function EnquireChip() {
       <button type="button" className="tpop_x" aria-label="Close" onClick={close}>
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="2" /></svg>
       </button>
-      <p className="tpop_k">For teachers</p>
-      <p className="tpop_h">Teach with ISKUL INDIA</p>
-      <p className="tpop_t">Help learners across India grow. Register your interest in a few minutes.</p>
-      <Link href="/register/teacher/" className="btn sm tpop_b" onClick={close}>Register as a Teacher</Link>
+      <div className="tpop_c">
+        <p className="tpop_k">For teachers</p>
+        <p className="tpop_h">Teach with <span style={{ whiteSpace: "nowrap" }}>ISKUL INDIA</span></p>
+        <p className="tpop_t">Join our teacher network and reach learners across India.</p>
+      </div>
+      <Link href="/register/teacher/" className="tpop_b" onClick={close}>Register as a Teacher</Link>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="tpop_i" src="/images/teacher-popup.webp" alt="" width={320} height={320} loading="lazy" />
     </aside>
   );
 }
