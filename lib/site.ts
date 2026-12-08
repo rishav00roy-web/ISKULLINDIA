@@ -18,9 +18,9 @@ export const NAV: NavGroup[] = [
   { label: "Learn", items: [
     { href: "/academic-programmes/", label: "Academic Programmes", desc: "Pre-primary to higher secondary, plus adult education" },
     { href: "/skill-development/", label: "Skill Development", desc: "Computers, AI, coding and life skills" },
-    { href: "/courses/", label: "Courses", desc: "Planned school, skills and farming courses" },
+    { href: "/courses/", label: "Courses", desc: "School, skills and farming courses" },
     { href: "/scholarship/", label: "Scholarship Programme", desc: "Scholarships and affordable learning" },
-    { href: "/learning-centres/", label: "Learning Centres", desc: "Planned community and school locations" } ] },
+    { href: "/learning-centres/", label: "Learning Centres", desc: "Community and school-based centres" } ] },
   { label: "AGRIKUL", items: [
     { href: "/agri-innovation/", label: "About AGRIKUL" },
     { href: "https://agri.iskulindia.org/", label: "AGRIKUL Website" } ] },
@@ -34,14 +34,11 @@ export const NAV: NavGroup[] = [
     { href: "/gallery/", label: "Gallery" } ] },
 ];
 
-/** The Enrol list: register as an institution, a teacher or a student, or "Join as" an investor, trainer or farmer (coming soon, in a dropdown). */
+/** The Enrol list: register as an institution, a teacher or a student. */
 export const ENROL: NavItem[] = [
   { href: "/register/education-institute/", label: "Register as an Institution", desc: "For schools, colleges and universities" },
   { href: "/register/teacher/", label: "Register as a Teacher", desc: "Teach with ISKUL INDIA" },
   { href: "/register/student/", label: "Register as a Student", desc: "Apply through your institution" },
-  { href: "/join/investor", label: "Investor", soon: true, group: "Join as" },
-  { href: "/join/trainer", label: "Trainer", soon: true, group: "Join as" },
-  { href: "/join/farmer", label: "Farmer", soon: true, group: "Join as" },
 ];
 
 export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.filter((i) => i.href.startsWith("/")).map((i) => i.href)), "/privacy/", "/register/student/", "/register/education-institute/", "/register/teacher/"];

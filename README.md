@@ -27,7 +27,6 @@ Update alt text in `lib/site.ts` when a photo changes.
 ## Before going live
 - Set the real site address in `lib/site.ts` (SITE_URL) if it is not https://www.iskulindia.org
 - Add real email, phone and address on the Contact page. The contact form checks entries but is not connected, so it says "Messages open soon" and never claims a message was sent
-- Replace placeholder news items, course details and impact targets
 - Logo is a cropped screenshot; supply a high-resolution transparent version when available
 
 ## Latest changes (polish pass, aligned with the Agri site)
@@ -42,6 +41,9 @@ Update alt text in `lib/site.ts` when a photo changes.
 ## Content rules (6 Dec 2026)
 - ISKUL INDIA and AGRIKUL work only with schools, colleges and universities (`INSTITUTION_TYPES` in `lib/assamInstitutions.ts`). No ITIs, polytechnics, coaching centres or other learning centres, and no "affiliated university" field.
 - AGRIKUL has exactly three programmes: Organic and Natural Farming, Livestock Farming, Fishery Farming.
-- Enrol list (header and menu): Register as an Institution, Register as a Student, and a "Join as" dropdown (Investor, Trainer, Farmer, all coming soon). See `components/JoinList.tsx`.
+- Enrol list (header and menu): Register as an Institution, a Teacher or a Student. See `components/JoinList.tsx`.
 - The Enrol button stays visible on phones.
 - `/smart-agriculture/` now forwards to `/agri-innovation/`; the AGRIKUL menu links to the AGRIKUL website instead.
+
+## Demo data removed (8 Dec 2026)
+Top notice bar, About page ownership section, home impact targets, "Join as" coming-soon items, demo labels on the sign-up forms, seeded demo records and the public sign-ups list page (/register/registered/) were removed.

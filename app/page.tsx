@@ -60,29 +60,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec nopad-b">
+      <section className="sec">
         <div className="wrap">
           <h2>Every school a learning farm</h2>
           <p className="lead">Through AGRIKUL, students at schools, colleges and universities learn farming and earn while they learn. Our pilot begins in Assam.</p>
           <p className="small">Student participation is voluntary, age-appropriate and supervised.</p>
           <Btn href="/agri-innovation/" tone="green">Explore AGRIKUL</Btn>
-          <figure className="photo overlap">
+          <figure className="photo wide">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/smart-agri-1600.webp" srcSet="/images/smart-agri-800.webp 800w, /images/smart-agri-1600.webp 1600w" sizes="(min-width:1200px) 1120px, 100vw" alt={IMAGES["smart-agri"].alt} width={1600} height={900} loading="lazy" />
           </figure>
-        </div>
-      </section>
-
-      <section className="band dark">
-        <div className="wrap">
-          <h2>Impact we are working towards</h2>
-          <p className="lead">These are planning targets, not achieved results. We will update them with real figures.</p>
-          <div className="stats">
-            <div><b>10,000</b><span>Learners</span></div>
-            <div><b>100</b><span>Partner institutions</span></div>
-            <div><b>50</b><span>Learning farms</span></div>
-            <div><b>500</b><span>Teachers</span></div>
-          </div>
         </div>
       </section>
 

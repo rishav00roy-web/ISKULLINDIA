@@ -7,7 +7,7 @@ export default function Page() {
   return (<>
     <PageHead title="Teacher Registration" sub="Register your interest in teaching with ISKUL INDIA." />
     <Section title="Teacher details">
-      <Notice title="Demo">This is a demo sign-up. Please use test details. Uploaded files are not saved. All fields are required.</Notice>
+      <Notice title="Please note">All fields are required. Uploaded files are not saved yet. We will ask for them when we contact you.</Notice>
       <RegForm demo="teacher" title="Teacher registration"
         fields={[
           { kind: "text", name: "name", label: "Full name", required: true },
