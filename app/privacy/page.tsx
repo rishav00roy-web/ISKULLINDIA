@@ -16,6 +16,7 @@ export default function Page() {
       <ul>
         <li><b>Contact form:</b> your name, email address, who you are (student, parent, teacher, institution or partner) and your message.</li>
         <li><b>When registration opens:</b> the details needed to enrol a student or register a school, college or university, which may include a student&apos;s class, institution, parent or guardian details and identity documents.</li>
+        <li><b>Teacher registration:</b> your name, mobile and WhatsApp numbers, email, qualification, experience, subjects, district and state; your Aadhaar number (only the last 4 digits are kept), PAN, photo, Aadhaar and PAN card images and qualification certificate. Identity documents are used only to verify who you are.</li>
       </ul>
     </Section>
     <Section title="Why we need it">
