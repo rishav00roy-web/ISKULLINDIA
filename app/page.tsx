@@ -45,8 +45,7 @@ export default function Home() {
 
       <section className="sec alt">
         <div className="wrap">
-          <h2>Explore ISKUL INDIA</h2>
-          <Carousel label="Programmes">
+          <Carousel title="Explore ISKUL INDIA">
             {PROGRAMMES.map((p) => (
               <Link className="pcard" href={p.href} key={p.href}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
