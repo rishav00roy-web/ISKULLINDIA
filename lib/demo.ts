@@ -30,6 +30,14 @@ export const store = {
   },
 };
 
+/** Teacher sign-up: the whole form (with identity documents) goes to the AGRIKUL server, which encrypts the identity data. */
+export async function addTeacher(fd: FormData): Promise<string> {
+  const r = await fetch(`${process.env.NEXT_PUBLIC_DEMO_API ?? ""}/api/teacher/`, { method: "POST", body: fd });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j?.error ?? String(r.status));
+  return j?.ref ?? "";
+}
+
 /** Institution names grouped by type, for the student form's picker. */
 export const institutionsByType = (list: DemoInstitution[]) =>
   list.reduce<Record<string, string[]>>((m, i) => { (m[i.type] ??= []).push(i.name); return m; }, {});
