@@ -11,6 +11,6 @@ export default function Page() {
         <Notice title="Important">Registration does <b>not</b> guarantee employment.</Notice>
       </Split>
     </Section>
-    <Section title="Register interest" alt><Btn href="/register/teacher/">Register as a teacher</Btn></Section>
+    <Section title="Register interest" alt><Btn href="/register/teacher/">Register as a Teacher</Btn></Section>
   </>);
 }

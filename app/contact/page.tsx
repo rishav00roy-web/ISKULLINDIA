@@ -12,7 +12,7 @@ export default function Page() {
     </Section>
     <Section title="Interest areas" alt>
       <div className="grid">
-        <article className="card"><h3>Register as a student</h3><p>Tell us the class or course you are interested in.</p></article>
+        <article className="card"><h3>Register as a Student</h3><p>Tell us the class or course you are interested in.</p></article>
         <article className="card"><h3>Teacher interest</h3><p>Share the subjects you teach and your experience.</p></article>
         <article className="card"><h3>Partner with us</h3><p>Schools, colleges, universities, farmers, NGOs and organisations.</p></article>
       </div>

@@ -11,7 +11,7 @@ export default function Page() {
     </Section>
     <Section title="Other partners" alt>
       <p>Farmers, NGOs and companies can also partner with us.</p>
-      <Btn href="/register/education-institute/">Register as an institution</Btn> <Btn href="/contact/#partner" tone="dark">Other partners: contact us</Btn>
+      <Btn href="/register/education-institute/">Register as an Institution</Btn> <Btn href="/contact/#partner" tone="dark">Other partners: contact us</Btn>
     </Section>
   </>);
 }
