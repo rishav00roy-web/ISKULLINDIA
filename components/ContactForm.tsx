@@ -73,7 +73,7 @@ export default function ContactForm() {
       </label>
       <label>Message<textarea name="message" rows={4} /></label>
       <button className="btn" type="submit">Send</button>
-      <p className="small">Online messages are not open yet. Read how we handle your information in our <Link href="/privacy/">Privacy Policy</Link>.</p>
+      <p className="small">For a quick reply, call or WhatsApp us using the details on this page. Read how we handle your information in our <Link href="/privacy/">Privacy Policy</Link>.</p>
     </form>
   );
 }

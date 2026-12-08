@@ -39,9 +39,9 @@ export default function Home() {
 
       <section className="sec">
         <div className="wrap tri">
-          <div><h2>Who we are</h2></div>
-          <p>ISKUL INDIA is a learning platform owned and managed by <b>LIOS LAB PRIVATE LIMITED</b>, with three joint-venture partners.</p>
-          <div><p>Our aim is simple: good education that every family in India can afford. We bring school education, practical skills, agriculture and entrepreneurship together in one place.</p><Link className="plus" href="/about/">Read more</Link></div>
+          <div><h2>Why we exist</h2></div>
+          <p>Many children in villages and low-income areas miss out on good education because of cost, distance and too few trained teachers.</p>
+          <div><p>ISKUL INDIA brings affordable, good-quality learning closer to them, with school support, practical skills, digital learning and scholarships.</p><Link className="plus" href="/about/">Read more</Link></div>
         </div>
       </section>
 
