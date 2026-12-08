@@ -13,7 +13,7 @@ export default function Page() {
           { kind: "tel", name: "phone", label: "Mobile number", required: true },
           { kind: "tel", name: "whatsapp", label: "WhatsApp number", required: true },
           { kind: "email", name: "email", label: "Email address", required: true },
-          { kind: "select", name: "qualification", label: "Highest qualification", required: true, options: ["Higher secondary (Class 12)", "Diploma", "Bachelor's degree", "Bachelor's degree with B.Ed.", "Master's degree", "Master's degree with B.Ed. or M.Ed.", "PhD", "Other"] },
+          { kind: "text", name: "qualification", label: "Highest qualification", required: true, hint: "For example: B.Sc. with B.Ed." },
           { kind: "text", name: "subjects", label: "Subjects you can teach", required: true, hint: "For example: Mathematics, Science, Computers." },
           { kind: "select", name: "experience", label: "Teaching experience", required: true, options: ["No experience yet", "Less than 1 year", "1 to 3 years", "3 to 5 years", "5 to 10 years", "More than 10 years"] },
           { kind: "text", name: "district", label: "District", required: true },
