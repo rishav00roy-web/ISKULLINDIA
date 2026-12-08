@@ -8,7 +8,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "ISKUL INDIA | Learn. Grow. Innovate. Empower India.", template: "%s | ISKUL INDIA" },
-  description: "ISKUL INDIA is a national learning ecosystem connecting education, technology, agriculture and entrepreneurship.",
+  description: "ISKUL INDIA brings affordable, good-quality education to learners across India, connecting school, skills, agriculture and entrepreneurship.",
   applicationName: SITE_NAME,
 };
 export const viewport: Viewport = { themeColor: "#13294b", width: "device-width", initialScale: 1 };
@@ -19,7 +19,7 @@ const ld = {
   name: SITE_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/logo.webp`,
-  description: "A national learning ecosystem connecting education, technology, agriculture and entrepreneurship.",
+  description: "Affordable, good-quality education for learners across India.",
   parentOrganization: { "@type": "Organization", name: "LIOS LAB PRIVATE LIMITED" },
 };
 

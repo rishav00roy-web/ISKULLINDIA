@@ -4,7 +4,7 @@ import Photo from "@/components/Photo";
 import { Carousel } from "@/components/Motion";
 import { IMAGES, pageMeta, type Slot } from "@/lib/site";
 
-export const metadata = pageMeta("Learn. Grow. Innovate. Empower India.", "ISKUL INDIA is a national learning ecosystem connecting education, technology, agriculture and entrepreneurship.", "/");
+export const metadata = pageMeta("Learn. Grow. Innovate. Empower India.", "ISKUL INDIA brings affordable, good-quality education to learners across India, connecting school, skills, agriculture and entrepreneurship.", "/");
 metadata.title = { absolute: "ISKUL INDIA | Learn. Grow. Innovate. Empower India." };
 
 const PROGRAMMES: { href: string; title: string; slot: Slot }[] = [
@@ -31,7 +31,7 @@ export default function Home() {
           <div className="hero_t">
             <p className="eyebrow">Learn Today. Innovate Tomorrow. Build India.</p>
             <h1>Education Beyond Classrooms. Innovation Beyond Boundaries.</h1>
-            <p className="lead">A national learning ecosystem connecting education, technology, agriculture and entrepreneurship.</p>
+            <p className="lead">Affordable, good-quality education for every learner across India.</p>
           </div>
           <Photo slot="hero" priority className="hero_photo" />
         </div>
@@ -39,9 +39,9 @@ export default function Home() {
 
       <section className="sec">
         <div className="wrap tri">
-          <div><h2>Who we are</h2></div>
-          <p>ISKUL INDIA is a learning platform owned and managed by <b>LIOS LAB PRIVATE LIMITED</b>, with three joint-venture partners.</p>
-          <div><p>We bring school education, practical skills, agriculture and entrepreneurship together so that every Indian learner has a path to learn, grow and build.</p><Link className="plus" href="/about/">Read more</Link></div>
+          <div><h2>Why we exist</h2></div>
+          <p>Many children in villages and low-income areas miss out on good education because of cost, distance and too few trained teachers.</p>
+          <div><p>ISKUL INDIA brings affordable, good-quality learning closer to them, with school support, practical skills, digital learning and scholarships.</p><Link className="plus" href="/about/">Read more</Link></div>
         </div>
       </section>
 
@@ -63,7 +63,7 @@ export default function Home() {
       <section className="sec">
         <div className="wrap">
           <h2>Every school a learning farm</h2>
-          <p className="lead">Through AGRIKUL, students at schools, colleges and universities learn farming and earn while they learn. Our pilot begins in Assam.</p>
+          <p className="lead">Through AGRIKUL, students at schools, colleges and universities learn farming and earn while they learn.</p>
           <p className="small">Student participation is voluntary, age-appropriate and supervised.</p>
           <Btn href="/agri-innovation/" tone="green">Explore AGRIKUL</Btn>
           <figure className="photo wide">
