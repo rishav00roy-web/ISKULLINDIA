@@ -9,7 +9,7 @@ export default function Page() {
     <PageHead title="Privacy Policy" sub="How we handle the information you give us." />
     <Section title="Before you read">
       <Notice title="Draft">This is a draft policy. It will be reviewed by a lawyer before online registration opens, and the final version will be published on this page.</Notice>
-      <p>ISKUL INDIA is owned and managed by LIOS LAB PRIVATE LIMITED. This policy explains what information we ask for, why we ask for it and how we look after it. We aim to follow India&apos;s Digital Personal Data Protection Act, 2023.</p>
+      <p>ISKUL INDIA is an initiative of LIOS J.V. with Gousamuh Gramaya Foundation, Lios Agrotech Private Limited and Gramya Sarvodaya Foundation. This policy explains what information we ask for, why we ask for it and how we look after it. We aim to follow India&apos;s Digital Personal Data Protection Act, 2023.</p>
       <p><b>The contact form is not switched on yet.</b> When you press Send, your entries are checked in your browser only. Nothing you type is sent to us or saved. This policy describes how we will handle information once messages and registration open.</p>
     </Section>
     <Section title="What we will collect" alt>

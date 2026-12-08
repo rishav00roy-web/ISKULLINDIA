@@ -41,7 +41,7 @@ export const ENROL: NavItem[] = [
   { href: "/register/student/", label: "Register as a Student", desc: "Apply through your institution" },
 ];
 
-export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.filter((i) => i.href.startsWith("/")).map((i) => i.href)), "/privacy/", "/register/student/", "/register/education-institute/", "/register/teacher/"];
+export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.filter((i) => i.href.startsWith("/")).map((i) => i.href)), "/privacy/", "/terms/", "/register/student/", "/register/education-institute/", "/register/teacher/"];
 
 /** Share image (app/opengraph-image.jpg, copied to /opengraph-image.jpg). Page-level openGraph replaces the file-based one, so every page sets it. */
 const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "ISKUL INDIA: Learn. Grow. Innovate. Empower India." };

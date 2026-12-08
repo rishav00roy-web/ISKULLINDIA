@@ -1,4 +1,4 @@
-import { PageHead, Section, Notice } from "@/components/ui";
+import { PageHead, Section } from "@/components/ui";
 import RegForm from "@/components/RegForm";
 import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Teacher Registration", "Register as a teacher with ISKUL INDIA.", "/register/teacher/");
@@ -6,7 +6,6 @@ export default function Page() {
   return (<>
     <PageHead title="Teacher Registration" sub="Register your interest in teaching with ISKUL INDIA." />
     <Section title="Teacher details">
-      <Notice title="Please note">All fields are required. Your Aadhaar number, PAN, phone numbers and documents are encrypted and stored securely. They are used only to verify your identity.</Notice>
       <RegForm demo="teacher" title="Teacher registration"
         fields={[
           { kind: "text", name: "name", label: "Full name", required: true },
@@ -27,7 +26,7 @@ export default function Page() {
           { kind: "file", name: "aadhaarback", label: "Aadhaar card, back side", required: true, accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "A clear photo or scan. JPG, PNG or PDF, up to 5 MB." },
           { kind: "file", name: "pancard", label: "PAN card", required: true, accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "A clear photo or scan. JPG, PNG or PDF, up to 5 MB." },
           { kind: "file", name: "certificate", label: "Highest qualification certificate", required: true, accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },
-          { kind: "consent", name: "consent", label: "I declare that the information is true, and I consent to ISKUL INDIA contacting me about teaching opportunities. I understand that registration does not guarantee employment." },
+          { kind: "consent", name: "consent", label: "I declare that the information is true, and I consent to ISKUL INDIA contacting me about teaching opportunities. I understand that registration does not guarantee employment, and I agree to the Terms and Conditions." },
         ]} />
     </Section>
   </>);
