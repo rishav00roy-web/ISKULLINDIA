@@ -4,9 +4,9 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("About Us", "About ISKUL INDIA: who we are and where we are today.", "/about/");
 export default function Page() {
   return (<>
-    <PageHead title="About Us" sub="A national learning ecosystem built by LIOS LAB PRIVATE LIMITED and its partners." />
+    <PageHead title="About Us" sub="Affordable, good-quality education for learners across India." />
     <Section title="Who we are">
-      <p>ISKUL INDIA connects education, technology, agriculture and entrepreneurship in one learning ecosystem. Our tagline is <b>Learn Today. Innovate Tomorrow. Build India.</b></p>
+      <p>ISKUL INDIA exists to make good-quality education affordable for learners across India. It connects school education, technology, agriculture and entrepreneurship in one place. Our tagline is <b>Learn Today. Innovate Tomorrow. Build India.</b></p>
     </Section>
     <Section title="Where we are today" alt>
       <Split media={<Photo slot="partnership" />}>
