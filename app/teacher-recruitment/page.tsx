@@ -7,7 +7,7 @@ export default function Page() {
     <PageHead title="Teacher Recruitment" sub="Teach with us. Help India's learners grow." />
     <Section title="Who we are looking for">
       <Split media={<Photo slot="teacher" />}>
-        <Ticks items={["School teachers across subjects","Computer, AI, coding and robotics instructors","Agriculture and vocational trainers","Communication and creative writing mentors"]} />
+        <Ticks items={["School teachers across subjects","Computer, AI, coding and robotics instructors","Agriculture and vocational trainers"]} />
         <Notice title="Important">Registration does <b>not</b> guarantee employment.</Notice>
       </Split>
     </Section>

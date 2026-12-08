@@ -44,6 +44,8 @@ header.site.hide{transform:translateY(-100%)}
 h2{color:var(--navy);font-size:clamp(24px,3.5vw,32px);margin:0 0 16px;line-height:1.2}
 h3{color:var(--navy);margin:.2em 0 .4em;font-size:20px}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:18px}
+/* Cards fill each row, so a short last row leaves no gap */
+.cards{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px}.cards>.card{flex:1 1 250px}
 .g3{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:var(--r);padding:20px;text-decoration:none;color:var(--ink);display:block}
 .card p{margin:.2em 0;color:var(--mut)}
