@@ -29,19 +29,18 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero_grid">
           <div className="hero_t">
-            <p className="eyebrow">Learn Today. Innovate Tomorrow. Build India.</p>
-            <h1>Education Beyond Classrooms. Innovation Beyond Boundaries.</h1>
-            <p className="lead">Affordable, good-quality education for every learner across India.</p>
+            <h1>Good education every family in India can afford.</h1>
+            <p className="lead">School support, practical skills and digital learning for children in every village, town and city.</p>
+            <div className="hero_cta"><Btn href="/register/student/">Enrol a student</Btn><Btn href="/school-partnership/" tone="ghost">Partner with us</Btn></div>
           </div>
           <Photo slot="hero" priority className="hero_photo" />
         </div>
       </section>
 
       <section className="sec">
-        <div className="wrap tri">
-          <div><h2>Why we exist</h2></div>
-          <p>Many children in villages and low-income areas miss out on good education because of cost, distance and too few trained teachers.</p>
-          <div><p>ISKUL INDIA brings affordable, good-quality learning closer to them, with school support, practical skills, digital learning and scholarships.</p><Link className="plus" href="/about/">Read more</Link></div>
+        <div className="wrap duo">
+          <h2>Why we exist</h2>
+          <div><p className="lead">Many children in villages and low-income areas miss out on good education because of cost, distance and too few trained teachers. ISKUL INDIA brings affordable, good-quality learning closer to them.</p><Link className="plus" href="/about/">Read more</Link></div>
         </div>
       </section>
 
