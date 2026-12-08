@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/1_s9c1v2v69mb.css","style"]
+:HL["/_next/static/chunks/0z_6c16bfp_31.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"teacher-recruitment","h":96,"c":"$Q2"}]]
-0:{"b":"fhvBZR3_3eR8NLNBCCBZC","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"_E3N39HYqBOIPM8Fha9AQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
