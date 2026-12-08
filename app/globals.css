@@ -137,7 +137,7 @@ footer li a{display:inline-flex;align-items:center;min-height:44px}
 .fbrand_low{margin-top:34px;padding-top:24px;border-top:1px solid #ffffff33}
 /* Registration forms (shared logic with AGRIKUL) */
 .form.wide{max-width:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,4vw,36px);grid-template-columns:minmax(0,1fr);margin-top:20px}
-@media(min-width:760px){.form.wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}.form.wide .full{grid-column:1/-1}}
+@media(min-width:760px){.form.wide{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 22px}.form.wide>*{grid-column:span 3}.form.wide .full,.form.wide>fieldset,.form.wide>.errsum{grid-column:1/-1}.form.wide .third{grid-column:span 2}}
 .form label,.form .cfield{align-content:start;min-width:0}.form .cfield{display:grid;gap:4px}
 .form.wide input,.form.wide select,.form.wide textarea{width:100%;max-width:100%;min-width:0;background:#fff}
 .form select[aria-invalid=true],.form textarea[aria-invalid=true]{border-color:#b3261e;border-width:2px}
