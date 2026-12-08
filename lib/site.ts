@@ -34,11 +34,11 @@ export const NAV: NavGroup[] = [
     { href: "/gallery/", label: "Gallery" } ] },
 ];
 
-/** The Enrol list: register as an institution, a student or a teacher, or "Join as" an investor, trainer or farmer (coming soon, in a dropdown). */
+/** The Enrol list: register as an institution, a teacher or a student, or "Join as" an investor, trainer or farmer (coming soon, in a dropdown). */
 export const ENROL: NavItem[] = [
   { href: "/register/education-institute/", label: "Register as an Institution", desc: "For schools, colleges and universities" },
-  { href: "/register/student/", label: "Register as a Student", desc: "Apply through your institution" },
   { href: "/register/teacher/", label: "Register as a Teacher", desc: "Teach with ISKUL INDIA" },
+  { href: "/register/student/", label: "Register as a Student", desc: "Apply through your institution" },
   { href: "/join/investor", label: "Investor", soon: true, group: "Join as" },
   { href: "/join/trainer", label: "Trainer", soon: true, group: "Join as" },
   { href: "/join/farmer", label: "Farmer", soon: true, group: "Join as" },
