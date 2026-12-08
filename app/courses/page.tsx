@@ -6,7 +6,7 @@ export default function Page() {
     <PageHead title="Courses" sub="School, skills, agriculture and entrepreneurship courses." />
     <Section title="Course categories">
       <Cards items={[["School support","Pre-primary to higher secondary classes."],["Digital and AI skills","Computers, AI, coding and robotics."],["Agriculture (AGRIKUL)","Organic and natural farming, livestock farming and fishery farming."],["Entrepreneurship and finance","Business and money skills."],["Adult education","Literacy, digital literacy and continuing education."]]} />
-      <Btn href="/register/student/">Register as a student</Btn>
+      <Btn href="/register/student/">Register as a Student</Btn>
     </Section>
   </>);
 }

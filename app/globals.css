@@ -15,7 +15,7 @@ header.site.hide{transform:translateY(-100%)}
 .panel{position:fixed;inset:0 0 auto;z-index:60;max-height:100vh;overflow:auto;background:var(--navy);color:#fff;padding:24px 0 40px;transform:translateY(-101%);transition:transform .7s cubic-bezier(.22,.61,.36,1);visibility:hidden}
 .panel.open{transform:none;visibility:visible}
 .panel_top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-.panel_tag{color:#c3cfe6;font-size:14px}
+.panel_tag{color:#c3cfe6;font-size:14px;text-wrap:balance;margin-right:12px}
 .x{background:transparent;color:#fff;border-color:#fff}.x:hover{background:#fff;color:var(--navy)}
 .panel_cols{display:grid;gap:28px 32px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .panel_h{margin:0 0 14px;font-size:clamp(20px,2.2vw,28px);color:#8ea2c8;font-weight:600;line-height:1.1}
