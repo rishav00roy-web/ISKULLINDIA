@@ -34,7 +34,7 @@ header.site.hide{transform:translateY(-100%)}
 @media(min-width:900px){.hero_grid{grid-template-columns:1.1fr 1fr;gap:48px}}
 .hero_t{padding:0}
 .hero h1{font-size:clamp(30px,3.7vw,50px);line-height:1.1;margin:.2em 0 .45em}
-.hero .lead{color:#e6edf8}.hero_cta{margin-top:28px}
+.hero .lead{color:#e6edf8}
 .btns{margin-top:22px}
 .hero_photo img{aspect-ratio:4/3;object-fit:cover;border-radius:20px}
 .hero_photo{margin:0}

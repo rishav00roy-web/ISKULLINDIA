@@ -31,7 +31,6 @@ export default function Home() {
           <div className="hero_t">
             <h1>Good education every family in India can afford.</h1>
             <p className="lead">School support, practical skills and digital learning for children in every village, town and city.</p>
-            <div className="hero_cta"><Btn href="/register/student/">Enrol a student</Btn><Btn href="/school-partnership/" tone="ghost">Partner with us</Btn></div>
           </div>
           <Photo slot="hero" priority className="hero_photo" />
         </div>
