@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Combo from "./Combo";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { institutionsByType, maskAadhaar, store, type DemoInstitution } from "@/lib/demo";
+import { addTeacher, institutionsByType, maskAadhaar, store, type DemoInstitution } from "@/lib/demo";
 
 /** Today as YYYY-MM-DD in the visitor's own time zone. */
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -11,7 +11,7 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(
 export const OTHER = "Other (type the name)";
 
 export type Field =
-  | { kind: "text" | "email" | "tel" | "date" | "number" | "aadhaar"; name: string; label: string; required?: boolean; requiredIf?: [string, string]; full?: boolean; hint?: string }
+  | { kind: "text" | "email" | "tel" | "date" | "number" | "aadhaar" | "pan"; name: string; label: string; required?: boolean; requiredIf?: [string, string]; full?: boolean; hint?: string }
   | { kind: "select"; name: string; label: string; options: string[]; required?: boolean; full?: boolean; showIf?: [string, string[]] }
   /** `by`: the list depends on another field's value (for example institution type). A type with no list asks for the name in a text box. */
   | { kind: "combo"; name: string; label: string; options: string[]; required?: boolean; full?: boolean; other: string; hint?: string; by?: { field: string; lists: Record<string, string[]>; prompt: string }; showIf?: [string, string[]]; noOther?: boolean }
@@ -78,6 +78,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
       if (!v) continue;
       if (f.kind === "aadhaar") { const d = String(v).replace(/\D/g, ""); if (d.length !== 12 || !/^[2-9]/.test(d)) errs[f.name] = "Enter the 12-digit Aadhaar number."; }
       if (f.kind === "file") { const file = fd.get(f.name) as File; if (f.maxMB && file.size > f.maxMB * 1048576) errs[f.name] = `The file must be ${f.maxMB} MB or smaller.`; else if (f.accept && !f.accept.split(",").includes(file.type)) errs[f.name] = "This file type is not accepted."; }
+      if (f.kind === "pan" && !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(String(v).toUpperCase())) errs[f.name] = "Enter the 10-character PAN, for example ABCDE1234F.";
       if (f.kind === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v))) errs[f.name] = "Enter a valid email address.";
       if (f.kind === "tel") { const d = String(v).replace(/\D/g, ""); if (!/^[+]?[0-9\s()-]+$/.test(String(v)) || d.length < 10 || d.length > 12) errs[f.name] = "Enter a valid phone number with 10 to 12 digits."; }
       if (f.kind === "date" && String(v) > today()) errs[f.name] = "The date cannot be in the future.";
@@ -91,11 +92,23 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
     }
     setErrors(errs);
     if (Object.keys(errs).length) { setTried((n) => n + 1); return; }
+    if (demo === "teacher") {
+      setSaving(true); setSaveErr("");
+      const TEACHER_ERR: Record<string, string> = {
+        invalid_aadhaar: "The Aadhaar number does not look right. Please check it.",
+        invalid_pan: "The PAN does not look right. Please check it.",
+        bad_file_type: "One of the files is not a JPG, PNG or PDF.",
+        file_too_large: "One of the files is larger than 5 MB.",
+        rate_limited: "Too many sign-ups from this connection. Please try again later.",
+      };
+      addTeacher(fd).then((ref) => { setSent({ ref, email: get("email") }); setDone(true); window.scrollTo({ top: 0, behavior: "smooth" }); })
+        .catch((err: Error) => setSaveErr(TEACHER_ERR[err.message] ?? "The sign-up could not be saved. Please try again in a moment."))
+        .finally(() => setSaving(false));
+      return;
+    }
     if (demo) {
       const rec = demo === "institution"
         ? { name: get("name") === OTHER ? get("name_other").trim() : get("name"), type: get("cat") as DemoInstitution["type"], district: get("district"), students: Number(get("students")) || 0, email: get("email") }
-        : demo === "teacher"
-        ? { name: get("name"), subjects: get("subjects"), qualification: get("qualification"), experience: get("experience"), institution: "", district: get("district"), email: get("email") }
         : { name: get("name"), institution: get("institution"), type: get("insttype"), cls: get("class"), programme: get("prog") || (fd.getAll("interests").map(String)[0] ?? "").replace(/^AGRIKUL: /, ""), age: get("age"), aadhaar: maskAadhaar(get("aadhaar")), email: get("email") };
       setSaving(true); setSaveErr("");
       store.add(demo, rec).then((ref) => { setSent({ ref, email: get("email") }); setDone(true); window.scrollTo({ top: 0, behavior: "smooth" }); })
@@ -112,7 +125,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
     {done && demo && (
       <div className="thanks" role="status">
         <h2>Registration received</h2>
-        <p>Thank you. Your registration has been saved.{fields.some((f) => f.kind === "aadhaar") && " Only the last 4 digits of an Aadhaar number are kept."}</p>
+        <p>Thank you. Your registration has been saved.{demo === "student" && " Only the last 4 digits of an Aadhaar number are kept."}{demo === "teacher" && " Your identity details are stored securely in encrypted form."}</p>
         {sent?.ref && <p>Your reference number is <b>{sent.ref}</b>.{sent.email && " A confirmation email is on its way to the address you gave."}</p>}
       </div>
     )}
@@ -182,7 +195,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
               {f.hint && <span className="small" id={`h_${f.name}`}>{f.hint}</span>}{em}</label>;
           default:
             return <label key={f.name} className={full.trim()}>{f.label}{f.required && " *"}
-              <input type={f.kind} name={f.name} id={`f_${f.name}`} {...aria} {...(f.kind === "email" ? { autoComplete: "email" } : f.kind === "tel" ? { autoComplete: "tel" } : {})} {...(f.kind === "number" ? { min: 0 } : {})} {...(f.kind === "date" && maxDate ? { max: maxDate } : {})} />
+              <input type={f.kind === "pan" ? "text" : f.kind} name={f.name} id={`f_${f.name}`} {...aria} {...(f.kind === "pan" ? { maxLength: 10, autoComplete: "off", autoCapitalize: "characters", spellCheck: false, style: { textTransform: "uppercase" as const } } : {})} {...(f.kind === "email" ? { autoComplete: "email" } : f.kind === "tel" ? { autoComplete: "tel" } : {})} {...(f.kind === "number" ? { min: 0 } : {})} {...(f.kind === "date" && maxDate ? { max: maxDate } : {})} />
               {f.hint && <span className="small" id={`h_${f.name}`}>{f.hint}</span>}{em}</label>;
         }
       })}

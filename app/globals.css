@@ -29,15 +29,15 @@ header.site.hide{transform:translateY(-100%)}
 .btn.green{background:var(--green);border-color:var(--green);color:#fff}
 .btn.ghost{background:transparent;color:#fff;border-color:#fff}.btn.dark{background:transparent;color:var(--navy);border-color:var(--navy)}
 .btn.sm{padding:8px 16px;font-size:14px;border-bottom-width:3px}
-.hero{background:var(--navy);color:#fff;padding:40px 0 64px}
+.hero{background:var(--navy);color:#fff;padding:72px 0 80px}
 .hero_grid{display:grid;gap:36px;align-items:center}
 @media(min-width:900px){.hero_grid{grid-template-columns:1.1fr 1fr;gap:48px}}
 .hero_t{padding:0}
 .hero h1{font-size:clamp(30px,3.7vw,50px);line-height:1.1;margin:.2em 0 .45em}
-.hero .lead{color:#e6edf8}.eyebrow{color:var(--saffron);font-weight:700;margin:0}
+.hero .lead{color:#e6edf8}
 .btns{margin-top:22px}
-.hero_photo img{aspect-ratio:4/3;object-fit:cover;border-radius:28px 28px 28px 4px;box-shadow:14px 14px 0 var(--saffron)}
-.hero_photo{margin:0 14px 14px 0}
+.hero_photo img{aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.hero_photo{margin:0}
 .pagehead{background:var(--navy);color:#fff;padding:34px 0 40px;border-bottom:5px solid var(--saffron)}
 .pagehead h1{margin:.1em 0;font-size:clamp(28px,4.5vw,42px)}.pagehead .lead{color:#dce5f4;margin:0}
 .crumb{font-size:14px;color:#c3cfe6;margin:0}.crumb a{color:#fff}
@@ -86,8 +86,8 @@ footer .small{color:#dce5f4}
 .plus{display:inline-flex;align-items:center;gap:10px;font:600 16px/1.3 system-ui,sans-serif;color:var(--navy);text-decoration:none;margin-top:8px}
 .plus:before{content:"";width:10px;height:10px;background:linear-gradient(currentColor,currentColor) center/10px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 10px no-repeat;transition:transform .35s}
 
-.tri{display:grid;gap:20px 5vw}
-@media(min-width:900px){.tri{grid-template-columns:1fr 1fr 1fr;align-items:start}}
+.duo{display:grid;gap:12px 5vw}
+@media(min-width:900px){.duo{grid-template-columns:1fr 2fr;align-items:start}.duo h2{margin-top:0}}
 .nopad-b{padding-bottom:0}
 .photo.wide{margin:36px 0 0}.photo.wide img{aspect-ratio:2/1;box-shadow:0 18px 44px #13294b40}
 .slant{clip-path:polygon(0 7%,100% 0,100% 100%,0 100%);padding-top:84px;margin-top:-1px}
