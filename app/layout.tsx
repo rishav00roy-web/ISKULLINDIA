@@ -28,7 +28,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <aside className="topbar" aria-label="Site notice"><div className="wrap">Programmes shown are planned offerings. Details will be announced.</div></aside>
         <Header />
         <main id="main">{children}</main>
         <Footer />
