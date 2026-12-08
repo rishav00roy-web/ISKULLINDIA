@@ -15,7 +15,7 @@ export function Section({ title, intro, alt, id, children }: { title: string; in
 
 export function Cards({ items, small }: { items: [string, string][]; small?: boolean }) {
   return (
-    <div className={`grid${small ? " g3" : ""}`}>
+    <div className={small ? "grid g3" : "cards"}>
       {items.map(([t, d]) => (
         <article className="card" key={t}><h3>{t}</h3><p>{d}</p></article>
       ))}
