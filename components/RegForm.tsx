@@ -95,7 +95,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
       const rec = demo === "institution"
         ? { name: get("name") === OTHER ? get("name_other").trim() : get("name"), type: get("cat") as DemoInstitution["type"], district: get("district"), students: Number(get("students")) || 0, email: get("email") }
         : demo === "teacher"
-        ? { name: get("name"), subjects: get("subjects"), qualification: get("qualification"), experience: get("experience"), institution: get("institution") === OTHER ? get("institution_other").trim() : get("institution"), district: get("district"), email: get("email") }
+        ? { name: get("name"), subjects: get("subjects"), qualification: get("qualification"), experience: get("experience"), institution: "", district: get("district"), email: get("email") }
         : { name: get("name"), institution: get("institution"), type: get("insttype"), cls: get("class"), programme: get("prog") || (fd.getAll("interests").map(String)[0] ?? "").replace(/^AGRIKUL: /, ""), age: get("age"), aadhaar: maskAadhaar(get("aadhaar")), email: get("email") };
       setSaving(true); setSaveErr("");
       store.add(demo, rec).then((ref) => { setSent({ ref, email: get("email") }); setDone(true); window.scrollTo({ top: 0, behavior: "smooth" }); })
