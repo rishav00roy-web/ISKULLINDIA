@@ -25,7 +25,7 @@ export default function Page() {
           { kind: "file", name: "aadhaarfront", label: "Aadhaar card, front side", required: true, accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "A clear photo or scan. JPG, PNG or PDF, up to 5 MB." },
           { kind: "file", name: "aadhaarback", label: "Aadhaar card, back side", required: true, accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "A clear photo or scan. JPG, PNG or PDF, up to 5 MB." },
           { kind: "file", name: "pancard", label: "PAN card", required: true, accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "A clear photo or scan. JPG, PNG or PDF, up to 5 MB." },
-          { kind: "file", name: "certificate", label: "Qualification certificate", required: true, accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },
+          { kind: "file", name: "certificate", label: "Highest qualification certificate", required: true, accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },
           { kind: "consent", name: "consent", label: "I declare that the information is true, and I consent to ISKUL INDIA contacting me about teaching opportunities. I understand that registration does not guarantee employment." },
         ]} />
     </Section>
