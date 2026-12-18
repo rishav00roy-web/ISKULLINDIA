@@ -17,7 +17,7 @@ export default function Page() {
         <li>The information you give must be true and complete.</li>
         <li>For a student under 18, a parent or guardian must fill in the form and give consent. Students aged 18 or older give their own consent.</li>
         <li>Registering does not guarantee a place in a programme or employment.</li>
-        <li>Terms with each school, college or university are set out in a signed agreement.</li>
+        <li>ISKUL INDIA works with schools, colleges and universities. Terms depend on each institution and are set out in a signed agreement.</li>
       </ul>
     </Section>
     <Section title="Your identity details and documents">

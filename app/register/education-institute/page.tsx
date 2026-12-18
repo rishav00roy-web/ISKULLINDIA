@@ -1,4 +1,4 @@
-import { PageHead, Section, Notice } from "@/components/ui";
+import { PageHead, Section } from "@/components/ui";
 import RegForm, { OTHER } from "@/components/RegForm";
 import { INSTITUTION_TYPES, INSTITUTIONS_BY_TYPE } from "@/lib/assamInstitutions";
 import { pageMeta } from "@/lib/site";
@@ -7,7 +7,6 @@ export default function Page() {
   return (<>
     <PageHead title="Institution Registration" sub="For schools, colleges and universities." />
     <Section title="Institution details">
-      <Notice title="For schools, colleges and universities">ISKUL INDIA works with schools, colleges and universities. Terms depend on each institution and are set out in a signed agreement.</Notice>
       <RegForm demo="institution" title="Institution registration"
         fields={[
           { kind: "select", name: "cat", label: "Institution type", required: true, options: INSTITUTION_TYPES },
