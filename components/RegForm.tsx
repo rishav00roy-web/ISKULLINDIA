@@ -27,6 +27,30 @@ function comboOptions(f: Extract<Field, { kind: "combo" }>, dep: string, lists?:
 }
 
 type Demo = "student" | "institution" | "teacher";
+/**
+ * Phone photos are often larger than the 5 MB limit. A JPG or PNG over 1 MB is redrawn at most
+ * 2000 px on its longest side as a JPG, so it uploads quickly and stays under the limit.
+ * If anything fails, the original file is kept and the size check below explains the problem.
+ */
+async function shrinkImage(file: File): Promise<File> {
+  if (!/^image\/(jpeg|png)$/.test(file.type) || file.size <= 1048576) return file;
+  try {
+    const img = await createImageBitmap(file);
+    const scale = Math.min(1, 2000 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+    const ctx = c.getContext("2d");
+    if (!ctx) return file;
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    for (const q of [0.85, 0.7, 0.5]) {
+      const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/jpeg", q));
+      if (blob && blob.size <= 4 * 1048576) return new File([blob], file.name.replace(/\.[^.]*$/, "") + ".jpg", { type: "image/jpeg" });
+    }
+  } catch { /* keep the original */ }
+  return file;
+}
+
 const visible = (f: Field, get: (n: string) => string) => !("showIf" in f && f.showIf) || f.showIf[1].includes(get(f.showIf[0]));
 
 /** Registration form: validates in the browser. Submission is not connected yet, so it never claims that details were received. */
@@ -111,9 +135,24 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
       const rec = demo === "institution"
         ? { name: get("name") === OTHER ? get("name_other").trim() : get("name"), type: get("cat") as DemoInstitution["type"], district: get("district"), students: Number(get("students")) || 0, email: get("email") }
         : { name: get("name"), institution: get("institution"), type: get("insttype"), cls: get("class"), programme: get("prog") || (fd.getAll("interests").map(String)[0] ?? "").replace(/^AGRIKUL: /, ""), age: get("age"), aadhaar: maskAadhaar(get("aadhaar")), email: get("email") };
+      // Every other answer, by its label, and the uploads, so the team gets the whole form. The Aadhaar number never leaves the browser in full.
+      const details: [string, string][] = [];
+      const files: [string, File][] = [];
+      for (const f of fields) {
+        if (!visible(f, get) || f.kind === "consent" || f.kind === "aadhaar") continue;
+        if (f.kind === "file") { const file = fd.get(f.name); if (file instanceof File && file.size) files.push([f.name, file]); continue; }
+        const v = f.kind === "checks" ? fd.getAll(f.name).map(String).join(", ") : f.kind === "combo" && get(f.name) === OTHER ? get(f.name + "_other").trim() : get(f.name).trim();
+        if (v) details.push([f.label.replace(/\s*\((optional|if any|if available|required if under 18)\)$/i, ""), v]);
+      }
       setSaving(true); setSaveErr("");
-      store.add(demo, rec).then((ref) => { setSent({ ref, email: get("email") }); setDone(true); window.scrollTo({ top: 0, behavior: "smooth" }); })
-        .catch((err: Error) => setSaveErr(err.message === "exists" ? "An institution with this name has already signed up." : "The sign-up could not be saved. Please try again in a moment."))
+      store.add(demo, rec, { details, files }).then((ref) => { setSent({ ref, email: get("email") }); setDone(true); window.scrollTo({ top: 0, behavior: "smooth" }); })
+        .catch((err: Error) => setSaveErr(({
+          exists: "An institution with this name has already signed up.",
+          missing_file: "Please add the required documents.",
+          bad_file_type: "One of the files is not a JPG, PNG or PDF.",
+          file_too_large: "One of the files is larger than 5 MB.",
+          rate_limited: "Too many sign-ups from this connection. Please try again later.",
+        } as Record<string, string>)[err.message] ?? "The sign-up could not be saved. Please try again in a moment."))
         .finally(() => setSaving(false));
       return;
     }
@@ -186,7 +225,12 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
           case "checks":
             return <fieldset key={f.name} aria-invalid={err ? true : undefined} aria-describedby={err ? eid(f.name) : undefined}><legend>{f.label}{f.required && " *"}</legend><div className="opts">{f.options.map((o, k) => <label key={o}><input type="checkbox" name={f.name} id={k === 0 ? `f_${f.name}` : undefined} value={o} />{o}</label>)}</div>{em}</fieldset>;
           case "file":
-            return <label key={f.name} className="full">{f.label}{f.required && " *"}<input type="file" name={f.name} id={`f_${f.name}`} accept={f.accept} {...aria} aria-describedby={[`h_${f.name}`, err ? eid(f.name) : ""].filter(Boolean).join(" ")} />
+            return <label key={f.name} className="full">{f.label}{f.required && " *"}<input type="file" name={f.name} id={`f_${f.name}`} accept={f.accept} onChange={async (e) => {
+                const input = e.currentTarget, file = input.files?.[0];
+                if (!file) return;
+                const small = await shrinkImage(file);
+                if (small !== file) { const dt = new DataTransfer(); dt.items.add(small); input.files = dt.files; }
+              }} {...aria} aria-describedby={[`h_${f.name}`, err ? eid(f.name) : ""].filter(Boolean).join(" ")} />
               <span className="small" id={`h_${f.name}`}>{f.hint}</span>{em}</label>;
           case "consent":
             return <div key={f.name} className="full"><label className="check"><input type="checkbox" name={f.name} id={`f_${f.name}`} {...aria} /><span>{f.label}</span></label>{em}</div>;
