@@ -21,7 +21,7 @@ Open the site through a server (the two commands above). Double-clicking `out/in
 
 ## Images
 Replace a slot by saving new WebP files with the same names (800 px and 1600 px wide, 16:9).
-Slots: hero, classroom, skills-lab, agri-farm, smart-agri, drone-iot, teacher, learning-centre, partnership, assam.
+Slots are listed in `lib/site.ts`.
 Update alt text in `lib/site.ts` when a photo changes.
 
 ## Before going live
@@ -50,3 +50,4 @@ Top notice bar, About page ownership section, home impact targets, "Join as" com
 
 ## Gallery photos
 `lib/gallery.ts` lists the real photos on `/gallery/` with their alt text; files are `public/images/gallery/<file>-600.webp` and `-1200.webp` (longest side). Publish photos of students only with permission from the school and parents, and blur ID cards first.
+The `field-*` slots in `lib/site.ts` are the same real photos used on other pages. Give a replaced photo a new name, so browsers do not keep showing the old one.

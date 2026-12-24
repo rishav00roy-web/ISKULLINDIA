@@ -10,7 +10,7 @@ export default function Page() {
       <p>ISKUL INDIA makes good-quality learning affordable and brings it closer to children in villages, small towns and low-income areas. We connect school education, practical skills, technology and agriculture, so that learning leads to real opportunities. Our tagline is <b>Learn Today. Innovate Tomorrow. Build India.</b></p>
     </Section>
     <Section title="What children in poor areas face" alt>
-      <Split media={<Photo slot="assam" />}>
+      <Split media={<Photo slot="field-behind" />}>
         <p>Millions of bright, hard-working children are held back by things they cannot control:</p>
         <Cards small items={[
           ["Cost", "Fees, books and travel are hard for many families to afford."],

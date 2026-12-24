@@ -4,8 +4,8 @@ import Shots from "@/components/Shots";
 import { GALLERY } from "@/lib/gallery";
 import type { Slot } from "@/lib/site";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Gallery", "Photos of students learning to grow vegetables, and illustrations of ISKUL INDIA classrooms, labs and farms.", "/gallery/");
-const SLOTS: Slot[] = ["classroom", "skills-lab", "agri-farm", "smart-agri", "drone-iot", "learning-centre", "teacher", "partnership", "assam"];
+export const metadata = pageMeta("Gallery", "Photos of students learning to grow vegetables, and illustrations of ISKUL INDIA learning centres.", "/gallery/");
+const SLOTS: Slot[] = ["learning-centre", "teacher", "partnership"];
 export default function Page() {
   return (<>
     <PageHead title="Gallery" sub="Learning in classrooms, labs and farms." />
