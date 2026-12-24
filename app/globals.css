@@ -243,3 +243,10 @@ footer li a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:600px){.tpop{left:12px;right:12px;bottom:12px;width:auto;max-width:none;grid-template-areas:"c c" "b i";column-gap:12px;padding:18px 16px 16px 20px}.tpop_k{font-size:12px}.tpop_h{font-size:22px;margin-right:40px!important}.tpop_t{font-size:14px;margin-bottom:12px!important}.tpop_b{align-self:center;font-size:14px;padding:10px 18px}.tpop_i{width:84px;height:84px;border-width:3px}}
 @media(prefers-reduced-motion:reduce){.tpop{transition:none}}
 @media print{.tpop{display:none}}
+
+/* Gallery photo wall: 1, 2 or 3 columns, photos keep their own shape */
+.shots{columns:1;column-gap:18px;margin-top:26px}
+@media(min-width:640px){.shots{columns:2}}@media(min-width:1000px){.shots{columns:3}}
+.shots:has(>:nth-child(4):last-child){columns:2}
+@media(max-width:639px){.shots:has(>:nth-child(4):last-child){columns:1}}
+.shots .photo{margin:0 0 18px;break-inside:avoid}.shots .photo img{aspect-ratio:auto}
