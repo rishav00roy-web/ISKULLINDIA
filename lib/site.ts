@@ -58,21 +58,21 @@ export function pageMeta(title: string, description: string, path: string): Meta
 }
 
 export type Slot =
-  | "hero" | "classroom" | "skills-lab" | "agri-farm" | "smart-agri"
-  | "drone-iot" | "teacher" | "partnership" | "learning-centre" | "assam";
+  | "skills-lab" | "teacher" | "partnership" | "learning-centre" | "field-group-soil" | "field-talk" | "field-bags" | "field-greens" | "field-watering" | "field-behind" | "field-row";
 
-/** Alt text for each image slot. All ten slots now use real photos. */
-export const IMAGES: Record<Slot, { alt: string; placeholder?: boolean }> = {
-  hero: { alt: "Primary school children in navy uniforms raising their hands as a teacher leads a lesson in a bright classroom" },
-  classroom: { alt: "Primary school children in navy uniforms raising their hands as a teacher leads a lesson in a bright classroom" },
+/** Alt text for each image slot. `field-*` slots are real photos; the rest are illustrations. `pos` keeps people in frame when a photo is cropped. */
+export const IMAGES: Record<Slot, { alt: string; pos?: string }> = {
   "skills-lab": { alt: "Two students building a small robot car while classmates code on laptops in a school skills lab" },
-  "agri-farm": { alt: "Students and a supervising teacher watering raised vegetable beds on a school learning farm" },
-  "smart-agri": { alt: "A teacher and two students checking a tablet beside a vertical hydroponic rack of leafy greens" },
-  "drone-iot": { alt: "A teacher showing a small drone to students with tablets beside a school vegetable plot" },
   teacher: { alt: "A smiling teacher standing in front of a whiteboard in her classroom" },
   "learning-centre": { alt: "Adult learners, including older women and men, practising on laptops at a community learning centre" },
   partnership: { alt: "Farmers and project staff talking beside a vegetable field with drip irrigation in warm evening light" },
-  assam: { alt: "Students in school uniform walking across a school courtyard in morning mist, with green hills behind" },
+  "field-group-soil": { alt: "Students filling seedling bags together, two of them smiling at the camera", pos: "50% 60%" },
+  "field-talk": { alt: "A student standing to speak while classmates listen outdoors", pos: "52% 45%" },
+  "field-bags": { alt: "Students sitting around a mound of soil, filling black seedling bags", pos: "45% 60%" },
+  "field-greens": { alt: "Students working along a wide bed of leafy greens while adults look on", pos: "60% 55%" },
+  "field-watering": { alt: "A student with a watering can beside rows of seedling bags", pos: "38% 40%" },
+  "field-behind": { alt: "Students seen from behind, facing a man seated in front of a field", pos: "55% 65%" },
+  "field-row": { alt: "Students seated in a long row, listening to a man speak", pos: "40% 45%" },
 };
 
 /** Contact details. Shown only on the contact page (Rishav, 6 Dec 2026). Email is an alias of the support@iskulindia.org mailbox. */

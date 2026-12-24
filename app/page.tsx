@@ -8,10 +8,10 @@ export const metadata = pageMeta("Learn. Grow. Innovate. Empower India.", "ISKUL
 metadata.title = { absolute: "ISKUL INDIA | Learn. Grow. Innovate. Empower India." };
 
 const PROGRAMMES: { href: string; title: string; slot: Slot }[] = [
-  { href: "/academic-programmes/", title: "Academic Programmes", slot: "classroom" },
+  { href: "/academic-programmes/", title: "Academic Programmes", slot: "field-talk" },
   { href: "/skill-development/", title: "Skill Development", slot: "skills-lab" },
-  { href: "/agri-innovation/", title: "AGRIKUL", slot: "agri-farm" },
-  { href: "/innovation-entrepreneurship/", title: "Innovation & Entrepreneurship", slot: "drone-iot" },
+  { href: "/agri-innovation/", title: "AGRIKUL", slot: "field-bags" },
+  { href: "/innovation-entrepreneurship/", title: "Innovation & Entrepreneurship", slot: "field-watering" },
   { href: "/learning-centres/", title: "Learning Centres", slot: "learning-centre" },
   { href: "/teacher-recruitment/", title: "Join as a Teacher", slot: "teacher" },
 ];
@@ -32,7 +32,7 @@ export default function Home() {
             <h1>Good education every family in India can afford.</h1>
             <p className="lead">School support, practical skills and digital learning for children in every village, town and city.</p>
           </div>
-          <Photo slot="hero" priority className="hero_photo" />
+          <Photo slot="field-group-soil" priority className="hero_photo" />
         </div>
       </section>
 
@@ -49,7 +49,7 @@ export default function Home() {
             {PROGRAMMES.map((p) => (
               <Link className="pcard" href={p.href} key={p.href}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/images/${p.slot}-800.webp`} alt="" width={800} height={450} loading="lazy" />
+                <img src={`/images/${p.slot}-800.webp`} alt="" style={{ objectPosition: IMAGES[p.slot].pos }} width={800} height={450} loading="lazy" />
                 <span className="plus">{p.title}</span>
               </Link>
             ))}
@@ -65,7 +65,7 @@ export default function Home() {
           <Btn href="/agri-innovation/" tone="green">Explore AGRIKUL</Btn>
           <figure className="photo wide">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/smart-agri-1600.webp" srcSet="/images/smart-agri-800.webp 800w, /images/smart-agri-1600.webp 1600w" sizes="(min-width:1200px) 1120px, 100vw" alt={IMAGES["smart-agri"].alt} width={1600} height={900} loading="lazy" />
+            <img src="/images/field-greens-1600.webp" srcSet="/images/field-greens-800.webp 800w, /images/field-greens-1600.webp 1600w" sizes="(min-width:1200px) 1120px, 100vw" alt={IMAGES["field-greens"].alt} style={{ objectPosition: IMAGES["field-greens"].pos }} width={1600} height={900} loading="lazy" />
           </figure>
         </div>
       </section>

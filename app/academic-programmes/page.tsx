@@ -6,7 +6,7 @@ export default function Page() {
   return (<>
     <PageHead title="Academic Programmes" sub="School and adult education designed around NEP 2020." />
     <Section title="School education">
-      <Split media={<Photo slot="classroom" />}>
+      <Split media={<Photo slot="field-talk" />}>
         <p>Pre-primary to higher secondary, aligned with the vision of NEP 2020 and its <b>5+3+3+4</b> structure.</p>
         <p className="small">Alignment with NEP 2020 describes our curriculum approach. It is not a claim of board affiliation or recognition.</p>
       </Split>
