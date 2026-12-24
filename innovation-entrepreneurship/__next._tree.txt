@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/0cig-qxzsixut.css","style"]
+:HL["/_next/static/chunks/0vbxcsp6ku8wk.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"innovation-entrepreneurship","h":96,"c":"$Q2"}]]
-0:{"b":"CJRFSGn9SZap7E7FFHIDq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"ztD8LW1lKum4AIcYgxffy","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
