@@ -47,3 +47,6 @@ Update alt text in `lib/site.ts` when a photo changes.
 
 ## Demo data removed (8 Dec 2026)
 Top notice bar, About page ownership section, home impact targets, "Join as" coming-soon items, demo labels on the sign-up forms, seeded demo records and the public sign-ups list page (/register/registered/) were removed.
+
+## Gallery photos
+`lib/gallery.ts` lists the real photos on `/gallery/` with their alt text; files are `public/images/gallery/<file>-600.webp` and `-1200.webp` (longest side). Publish photos of students only with permission from the school and parents, and blur ID cards first.
