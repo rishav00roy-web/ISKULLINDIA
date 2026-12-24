@@ -1,4 +1,4 @@
 :HL["/_next/static/chunks/0vbxcsp6ku8wk.css","style"]
-:HL["/images/hero-1600.webp","image",{"imageSrcSet":"/images/hero-800.webp 800w, /images/hero-1600.webp 1600w","imageSizes":"(min-width: 900px) 560px, 100vw","fetchPriority":"high"}]
+:HL["/images/field-group-soil-1600.webp","image",{"imageSrcSet":"/images/field-group-soil-800.webp 800w, /images/field-group-soil-1600.webp 1600w","imageSizes":"(min-width: 900px) 560px, 100vw","fetchPriority":"high"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"ztD8LW1lKum4AIcYgxffy","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"YVLsA7ZE0i8GfkLJ6oHi0","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
