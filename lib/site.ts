@@ -57,16 +57,28 @@ export function pageMeta(title: string, description: string, path: string): Meta
 }
 
 export type Slot =
-  | "classroom" | "assam" | "skills-lab" | "teacher" | "learning-centre" | "field-bags" | "field-watering";
+  | "science-class" | "institution" | "livestock" | "fish" | "agri-farm" | "drone-iot" | "smart-agri" | "partnership" | "field-demo" | "classroom" | "assam" | "skills-lab" | "teacher" | "learning-centre" | "field-bags" | "field-watering" | "field-row" | "field-behind" | "field-trainer";
 
-/** field-* are real photos from AGRIKUL sessions: use them for farming, news and the gallery. The others are AI-made study pictures: never describe them as real ISKUL India students or events. `pos` keeps people in frame when a picture is cropped; `card` does the same for the narrow programme cards. */
+/** field-* are real photos from AGRIKUL sessions: mixed with the study pictures across the site, as asked by the owner. The others are AI-made study pictures: never describe them as real ISKUL India students or events. `pos` keeps people in frame when a picture is cropped; `card` does the same for the narrow programme cards. */
 export const IMAGES: Record<Slot, { alt: string; pos?: string; card?: string }> = {
+  "science-class": { alt: "Students and a teacher looking at a young plant around a classroom table", pos: "45% 50%", card: "52% 50%" },
+  institution: { alt: "Students walking towards a modern campus building" },
+  livestock: { alt: "A farmer showing cattle in a shed to a group of students" },
+  fish: { alt: "A guide and students taking notes beside a fish tank" },
+  "agri-farm": { alt: "Students watering and planting raised beds with a trainer" },
+  "drone-iot": { alt: "A trainer showing students a drone beside vegetable beds" },
+  "smart-agri": { alt: "Students with a tablet looking at plants growing in a greenhouse tower" },
+  partnership: { alt: "Farmers and project staff talking beside a vegetable field" },
+  "field-demo": { alt: "A man showing a group of students how to fill a seedling bag with soil", pos: "40% 50%" },
   classroom: { alt: "Pupils raising their hands as a teacher explains a picture on the board", pos: "50% 50%" },
   assam: { alt: "Students in uniform walking across the yard of a school with hills behind", pos: "45% 60%", card: "38% 60%" },
   "skills-lab": { alt: "Two students building a small robot car while classmates code on laptops in a school skills lab", card: "62% 50%" },
   teacher: { alt: "A smiling teacher standing in front of a whiteboard in her classroom" },
   "learning-centre": { alt: "Adult learners, including older women and men, practising on laptops at a community learning centre" },
   "field-bags": { alt: "Students sitting around a mound of soil, filling black seedling bags", pos: "45% 60%", card: "70% 60%" },
+  "field-row": { alt: "Students seated in a long row, listening to a man speak", pos: "40% 45%" },
+  "field-behind": { alt: "Students seen from behind, facing a man seated in front of a field", pos: "55% 65%" },
+  "field-trainer": { alt: "A man speaking to a row of seated students in an open field", pos: "45% 60%" },
   "field-watering": { alt: "A student with a watering can beside rows of seedling bags", pos: "38% 40%" },
 };
 

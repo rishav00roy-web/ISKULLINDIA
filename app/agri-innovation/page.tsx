@@ -1,6 +1,6 @@
 import Shots from "@/components/Shots";
 import Link from "next/link";
-import { AgriNote, PageHead, Rows, Section } from "@/components/ui";
+import { AgriNote, PageHead, Pics, Section } from "@/components/ui";
 import { GALLERY } from "@/lib/gallery";
 import { AGRI_SITE, pageMeta } from "@/lib/site";
 export const metadata = pageMeta("AGRIKUL", "AGRIKUL, an ISKUL India initiative. Students train in organic and natural farming, livestock farming or fishery farming, and earn towards their education.", "/agri-innovation/");
@@ -20,11 +20,11 @@ export default function Page() {
       </ol>
       <p><a className="tl" href={`${AGRI_SITE}/kitchen-garden/`}>See all 10 steps on the AGRIKUL website</a></p>
     </Section>
-    <Section title="Three programmes">
-      <Rows items={[
-        { name: "Organic and Natural Farming", text: "Soil health, compost, natural inputs, and vegetables and fruit grown without chemicals.", href: `${AGRI_SITE}/organic-farming/` },
-        { name: "Livestock Farming", text: "Housing, feeding and caring for cattle, goats, poultry and ducks.", href: `${AGRI_SITE}/livestock-farming/` },
-        { name: "Fishery Farming", text: "Ponds and tanks, fish feed, water quality and fish health.", href: `${AGRI_SITE}/fish-farming/` },
+    <Section title="Three programmes" wide>
+      <Pics items={[
+        { slot: "agri-farm", name: "Organic and Natural Farming", text: "Soil health, compost, natural inputs, and vegetables and fruit grown without chemicals.", href: `${AGRI_SITE}/organic-farming/` },
+        { slot: "livestock", name: "Livestock Farming", text: "Housing, feeding and caring for cattle, goats, poultry and ducks.", href: `${AGRI_SITE}/livestock-farming/` },
+        { slot: "fish", name: "Fishery Farming", text: "Ponds and tanks, fish feed, water quality and fish health.", href: `${AGRI_SITE}/fish-farming/` },
       ]} />
     </Section>
     <Section title="In the field" wide>

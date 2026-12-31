@@ -147,6 +147,9 @@ header.site.hide{transform:translateY(-100%)}header.site.hide:has(:focus-visible
 .rows{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 .rows>div{padding:4px 0 26px}
 .rows dt{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin-bottom:6px}.rows dd{margin:0;color:var(--mut)}
+.pics{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pics .photo{margin-bottom:16px}.pics .photo img{aspect-ratio:3/2}.pics h3{font-size:24px;line-height:1.2;margin-bottom:6px}.pics p{margin:0}
+.sec_c>.photo{margin-bottom:26px}
 .ticks{list-style:none;padding:0;margin:0;max-width:760px}
 .ticks li{padding:12px 0;border-top:1px solid var(--hair);font-size:20px;line-height:1.35}.ticks li:first-child{border-top:0;padding-top:4px}
 .band{background:var(--blue)}.band .wrap{padding-top:clamp(32px,4.4vw,64px);padding-bottom:clamp(36px,4.8vw,70px)}
@@ -278,7 +281,7 @@ footer li a{display:flex;align-items:center;min-height:44px;font-size:16px;color
   .ph.toned .ph_t{margin-top:-40px;padding:62px 20px 32px;position:relative;background:var(--tone);clip-path:polygon(0 40px,100% 0,100% 100%,0 100%)}
   .toned.green .btn{width:100%}
   .ph.toned+.sec .wrap::before{display:none}
-  .choose,.post,.sec .duo,.rows,.contacts{grid-template-columns:1fr}
+  .choose,.post,.sec .duo,.rows,.contacts,.pics{grid-template-columns:1fr}
   .sec .wrap{padding-top:28px;padding-bottom:44px}
   .sec h2{font-size:clamp(25px,7.4vw,30px)}
   .rows>div{padding:14px 0;border-top:1px solid var(--hair)}.rows>div:first-child{border-top:0;padding-top:0}

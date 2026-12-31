@@ -1,3 +1,4 @@
+import Photo from "@/components/Photo";
 import { Btn, PageHead, Rows, Section } from "@/components/ui";
 import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Skill development", "Computers, AI, coding, robotics, entrepreneurship, vocational, financial and life skills.", "/skill-development/");
@@ -22,6 +23,7 @@ export default function Page() {
       <Rows items={[{ name: "Life skills", text: "Teamwork, problem solving and wellbeing." }]} />
     </Section>
     <Section title="From idea to enterprise">
+      <Photo slot="drone-iot" />
       <Rows items={[
         { name: "Idea labs", text: "Turning problems into project ideas." },
         { name: "Student projects", text: "Simple, safe enterprise projects." },

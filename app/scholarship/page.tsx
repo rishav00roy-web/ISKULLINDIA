@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Scholarships", "Scholarships and affordable learning at ISKUL India.", "/scholarship/");
 export default function Page() {
   return (<>
-    <PageHead title="Support for students who need it" sub="Making quality learning affordable for every family." slot="skills-lab" />
+    <PageHead title="Support for students who need it" sub="Making quality learning affordable for every family." slot="field-behind" />
     <Section title="Kinds of support">
       <Rows items={[
         { name: "Need-based", text: "Support for deserving students whose families need help with costs." },

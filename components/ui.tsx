@@ -26,6 +26,15 @@ export function Rows({ items }: { items: { name: string; text: string; href?: st
   );
 }
 
+/** Like Rows, with a picture above each name. */
+export function Pics({ items }: { items: { slot: Slot; name: string; text: string; href?: string }[] }) {
+  return (
+    <ul className="pics">
+      {items.map((i) => <li key={i.name}><Photo slot={i.slot} /><h3>{i.href ? <Link href={i.href}>{i.name}</Link> : i.name}</h3><p>{i.text}</p></li>)}
+    </ul>
+  );
+}
+
 export function Ticks({ items }: { items: ReactNode[] }) {
   return <ul className="ticks">{items.map((x, i) => <li key={i}>{x}</li>)}</ul>;
 }
@@ -62,7 +71,7 @@ export function Btn({ href, children, tone }: { href: string; children: ReactNod
 }
 
 const PROGRAMMES: { href: string; title: string; text: string; slot: Slot; tone: Tone }[] = [
-  { href: "/academic-programmes/", title: "Academic programmes", text: "Pre-primary to higher secondary, plus adult education", slot: "assam", tone: "blue" },
+  { href: "/academic-programmes/", title: "Academic programmes", text: "Pre-primary to higher secondary, plus adult education", slot: "science-class", tone: "blue" },
   { href: "/skill-development/", title: "Skill development", text: "Computers, AI, coding and life skills", slot: "skills-lab", tone: "yellow" },
   { href: "/agri-innovation/", title: "AGRIKUL", text: "Learn agriculture and earn towards education", slot: "field-bags", tone: "green" },
 ];

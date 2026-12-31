@@ -27,7 +27,7 @@ export function Motion() {
         };
         // Programme cards and photos open from one side, like the slanted edges of the design.
         enter("main .pcard", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.out" });
-        enter("main .shots .photo", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.out" });
+        enter("main .shots .photo, main .pics .photo, main .sec_c > .photo", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.out" });
         // Steps arrive in order.
         enter("main .stages li", { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" });
         // The vision statement lights up word by word as it is scrolled past.
