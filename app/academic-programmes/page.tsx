@@ -3,14 +3,14 @@ import { Btn, PageHead, Rows, Section } from "@/components/ui";
 import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Academic programmes", "School education from pre-primary to higher secondary, following the NEP 2020 approach, plus adult education.", "/academic-programmes/");
 const STAGES = [
-  ["Foundational", "Pre-primary and Classes 1 to 2", "Play-based, activity-led learning."],
+  ["Foundational", "Pre-primary and Classes 1 to\u00a02", "Play-based, activity-led learning."],
   ["Preparatory", "Classes 3 to 5", "Language, numeracy and curiosity."],
   ["Middle", "Classes 6 to 8", "Subject depth, projects and skills."],
   ["Secondary", "Classes 9 to 12", "Flexibility, careers and practical learning."],
 ];
 export default function Page() {
   return (<>
-    <PageHead tone="blue" label="Learn" title="From first letters to Class 12, and beyond" sub="School support for every stage, and education for adults." slot="field-talk" />
+    <PageHead tone="blue" title="From first letters to Class 12, and beyond" sub="School support for every stage, and education for adults." slot="field-talk" />
     <Section title="School education" wide>
       <ol className="stages">{STAGES.map(([t, c, d]) => <li key={t}><h3>{t}</h3><p><b>{c}</b></p><p>{d}</p></li>)}</ol>
       <p className="small">Our programmes follow the approach of NEP 2020. This is not a claim of board affiliation or recognition.</p>

@@ -4,7 +4,7 @@ import { CONTACT, pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Contact us", "Contact ISKUL India about programmes, partnerships and teaching.", "/contact/");
 export default function Page() {
   return (<>
-    <PageHead label="About" title="Talk to us" sub="Ask about programmes, scholarships, teaching or partnerships." />
+    <PageHead title="Talk to us" sub="Ask about programmes, scholarships, teaching or partnerships." />
     <Section title="Contact details">
       <ul className="contacts">
         <li><a href={CONTACT.tel}><span>Call</span>{CONTACT.phone}</a></li>

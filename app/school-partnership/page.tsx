@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Institutional partnerships", "Partner your school, college or university with ISKUL India for programmes and AGRIKUL training.", "/school-partnership/");
 export default function Page() {
   return (<>
-    <PageHead label="Get involved" title="Bring ISKUL India to your institution" sub="For schools, colleges and universities." slot="field-row" />
+    <PageHead title="Bring ISKUL India to your institution" sub="For schools, colleges and universities." slot="field-briefing" />
     <Section title="What you get">
       <Rows items={[
         { name: "Academic and skill programmes", text: "School support, digital skills and life skills for your students." },

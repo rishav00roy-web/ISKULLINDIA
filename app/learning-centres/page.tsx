@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Learning centres", "ISKUL India learning centres: inside partner institutions, in the community and on learning farms.", "/learning-centres/");
 export default function Page() {
   return (<>
-    <PageHead label="Learn" title="Learning close to home" sub="Places to learn for students, adults and whole communities." slot="learning-centre" />
+    <PageHead title="Learning close to home" sub="Places to learn for students, adults and whole communities." slot="learning-centre" />
     <Section title="Three kinds of centre">
       <Rows items={[
         { name: "In partner institutions", text: "Programmes inside schools, colleges and universities." },

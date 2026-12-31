@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Student Registration", "Register as a student with ISKUL India through your school, college or university.", "/register/student/");
 export default function Page() {
   return (<>
-    <PageHead label="Enrol" title="Student Registration" sub="Join ISKUL India programmes through your school, college or university." />
+    <PageHead title="Student Registration" sub="Join ISKUL India programmes through your school, college or university." />
     <section className="formsec"><div className="wrap">
       <RegForm demo="student" title="Student registration"
         steps={[

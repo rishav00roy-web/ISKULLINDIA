@@ -15,7 +15,7 @@ export default function Home() {
           <p className="label">Learn. Grow. Innovate. Empower India</p>
           <h1>Good education every family in India can afford</h1>
           <p className="lead">Affordable academic support, practical skills and digital learning through partner institutions and community learning centres.</p>
-          <p><Link className="tl" href="/programmes/">Explore learning programmes</Link></p>
+          <p><Link className="tl hero_go" href="/programmes/">Explore learning programmes</Link></p>
         </div>
       </section>
 

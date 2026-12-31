@@ -5,10 +5,10 @@ import { IMAGES, type Slot } from "@/lib/site";
 
 export type Tone = "blue" | "yellow" | "green";
 
-/** One band of a page: a thin line, the heading on the left and the content on the right. `wide` puts the content under the heading. */
-export function Section({ title, id, wide, children }: { title: string; id?: string; wide?: boolean; children?: ReactNode }) {
+/** One band of a page: a thin line, the heading on the left and the content on the right. `wide` puts the content under the heading. `band` fills the width with colour, for one statement on a page. */
+export function Section({ title, id, wide, band, children }: { title: string; id?: string; wide?: boolean; band?: boolean; children?: ReactNode }) {
   return (
-    <section className="sec" id={id}>
+    <section className={`sec${band ? " band" : ""}`} id={id}>
       <div className={`wrap${wide ? "" : " duo"}`}>
         <h2>{title}</h2>
         <div className="sec_c">{children}</div>
@@ -39,19 +39,16 @@ export const AgriNote = () => (
 );
 
 /** Top of an inner page. With `tone` the text sits on the programme's colour, with a slanted edge against the photo. */
-export function PageHead({ label, title, sub, slot, tone, children }: { label?: string; title: string; sub?: string; slot?: Slot; tone?: Tone; children?: ReactNode }) {
+export function PageHead({ title, sub, slot, tone, children }: { title: string; sub?: string; slot?: Slot; tone?: Tone; children?: ReactNode }) {
   return (
-    <div className="wrap">
       <header className={`ph${slot ? " has_photo" : ""}${tone ? ` toned ${tone}` : ""}`}>
         <div className="ph_t">
-          {label && <p className="label">{label}</p>}
           <h1>{title}</h1>
           {sub && <p className="lead">{sub}</p>}
           {children}
         </div>
         {slot && <Photo slot={slot} priority />}
       </header>
-    </div>
   );
 }
 

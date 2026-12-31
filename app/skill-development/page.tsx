@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Skill development", "Computers, AI, coding, robotics, entrepreneurship, vocational, financial and life skills.", "/skill-development/");
 export default function Page() {
   return (<>
-    <PageHead tone="yellow" label="Learn" title="Skills for study, work and life" sub="Practical skills, learned by making real things." slot="skills-lab" />
+    <PageHead tone="yellow" title="Skills for study, work and life" sub="Practical skills, learned by making real things." slot="skills-lab" />
     <Section title="Digital">
       <Rows items={[
         { name: "Computers", text: "Everyday computing and productivity tools." },

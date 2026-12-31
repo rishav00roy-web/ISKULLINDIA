@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("News and activities", "News, events and regular activities from ISKUL India.", "/news-events/");
 export default function Page() {
   return (<>
-    <PageHead label="Updates" title="What is happening at ISKUL India" />
+    <PageHead title="What is happening at ISKUL India" />
     <Section title="Latest">
       <article className="post">
         <Photo slot="field-watering" />

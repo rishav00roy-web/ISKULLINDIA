@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Teacher recruitment", "Teach with ISKUL India: register your interest.", "/teacher-recruitment/");
 export default function Page() {
   return (<>
-    <PageHead label="Get involved" title="Teach with ISKUL India" sub="Join our teacher network and reach learners across India." slot="teacher" />
+    <PageHead title="Teach with ISKUL India" sub="Join our teacher network and reach learners across India." slot="teacher" />
     <Section title="Who we are looking for">
       <Ticks items={["School teachers across subjects", "Computer, AI, coding and robotics instructors", "Agriculture and vocational trainers"]} />
     </Section>

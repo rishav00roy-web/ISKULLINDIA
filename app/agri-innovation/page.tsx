@@ -8,7 +8,7 @@ const PICKS = ["watering-can", "beds-weeding", "bags-carrying"];
 const SHOTS = GALLERY.flatMap((g) => g.shots).filter((s) => PICKS.includes(s.file));
 export default function Page() {
   return (<>
-    <PageHead tone="green" label="AGRIKUL" title="Learn agriculture. Earn towards your education." sub="An ISKUL India initiative for students at schools, colleges and universities." slot="field-bags">
+    <PageHead tone="green" title="Learn agriculture. Earn towards your education." sub="AGRIKUL is an ISKUL India initiative for students at schools, colleges and universities." slot="field-bags">
       <p><a className="btn" href={`${AGRI_SITE}/`}>Visit the AGRIKUL website</a></p>
     </PageHead>
     <Section title="How it works" wide>

@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("All programmes", "Every ISKUL India programme: academic support, practical skills and agriculture.", "/programmes/");
 export default function Page() {
   return (<>
-    <PageHead label="Learn" title="Find the right programme" sub="Three programmes for children, young people and adults." />
+    <PageHead title="Find the right programme" sub="Three programmes for children, young people and adults." />
     <div className="wrap"><ProgrammeCards level="h2" /></div>
     <Section title="What you can study">
       <Rows items={[

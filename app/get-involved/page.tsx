@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Get involved", "Apply for a scholarship, teach with ISKUL India or partner your institution.", "/get-involved/");
 export default function Page() {
   return (<>
-    <PageHead label="Get involved" title="Help more students learn" sub="Learn with support, teach with us, or bring our programmes to your institution." slot="field-greens" />
+    <PageHead title="Help more students learn" sub="Learn with support, teach with us, or bring our programmes to your institution." slot="field-greens" />
     <Section title="Choose your way">
       <Rows items={[
         { name: "Scholarships", text: "For students who need support with the cost of learning.", href: "/scholarship/" },
