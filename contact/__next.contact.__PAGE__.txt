@@ -1,55 +1,56 @@
 1:"$Sreact.fragment"
-2:"/_next/static/chunks/33w1fkfca5n02.js"
+2:"/_next/static/chunks/3hvb7zvqh932s.js"
 3:I[70119,["$2"],"default"]
 4:I[39756,["$2"],"default"]
 5:I[37457,["$2"],"default"]
 6:"/_next/static/chunks/36ls168j45emz.js"
 7:I[22016,["$2","$6"],""]
 8:I[75118,["$2"],"TeacherPopup"]
-17:"ViewportBoundary"
-18:I[97367,["$2"],"$17"]
-19:"MetadataBoundary"
-1a:I[97367,["$2"],"$19"]
-1b:"$Sreact.suspense"
-:HL["/_next/static/chunks/0m5oxxrutp_ec.css","style"]
-a:X
-d:X
-d:C
-e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","header",null,{"className":"ph","children":[["$","div",null,{"className":"ph_t","children":[["$","h1",null,{"children":"Talk to us"}],["$","p",null,{"className":"lead","children":"Ask about programmes, scholarships, teaching or partnerships."}],"$undefined"]}],"$undefined"]}],["$","section",null,{"className":"sec","children":["$","div",null,{"className":"wrap duo","children":[["$","h2",null,{"children":"Contact details"}],["$","div",null,{"className":"sec_c","children":["$","ul",null,{"className":"contacts","children":["$Lf","$L10","$L11","$L12"]}]}]]}]}],"$L13"],["$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$a"}}]]
-b:[["children",{"s":"contact","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@c","v":"$d","s":"$a"},"c":"$Qe"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0m5oxxrutp_ec.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/33w1fkfca5n02.js","async":true}]],["$","html",null,{"lang":"en","className":"xa27Hq_className","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L3",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","header",null,{"className":"ph","children":[["$","div",null,{"className":"ph_t","children":[["$","h1",null,{"children":"Page not found"}],["$","p",null,{"className":"lead","children":"That page does not exist."}],"$undefined"]}],"$undefined"]}],["$","section",null,{"className":"sec","children":["$","div",null,{"className":"wrap","children":["$","$L7",null,{"className":"btn","href":"/","children":"Back to home"}]}]}]],[]]}]}],["$","footer",null,{"className":"site","children":["$","div",null,{"className":"wrap","children":[["$","div",null,{"className":"fgrid","children":[["$","div","About",{"children":[["$","h2",null,{"children":"About"}],["$","ul",null,{"children":[["$","li","/about/",{"children":["$","$L7",null,{"href":"/about/","children":"About us"}]}],["$","li","/contact/",{"children":["$","$L7",null,{"href":"/contact/","children":"Contact us"}]}]]}]]}],["$","div","Learn",{"children":[["$","h2",null,{"children":"Learn"}],["$","ul",null,{"children":[["$","li","/programmes/",{"children":["$","$L7",null,{"href":"/programmes/","children":"All programmes"}]}],["$","li","/academic-programmes/",{"children":["$","$L7",null,{"href":"/academic-programmes/","children":"Academic programmes"}]}],["$","li","/skill-development/",{"children":["$","$L7",null,{"href":"/skill-development/","children":"Skill development"}]}],["$","li","/learning-centres/",{"children":["$","$L7",null,{"href":"/learning-centres/","children":"Learning centres"}]}]]}]]}],["$","div","AGRIKUL",{"children":[["$","h2",null,{"children":"AGRIKUL"}],["$","ul",null,{"children":[["$","li","/agri-innovation/",{"children":["$","$L7",null,{"href":"/agri-innovation/","children":"About AGRIKUL"}]}],["$","li","https://agri.iskulindia.org/",{"children":["$","$L7",null,{"href":"https://agri.iskulindia.org/","children":"AGRIKUL website"}]}]]}]]}],["$","div","Get involved",{"children":[["$","h2",null,{"children":"Get involved"}],["$","ul",null,{"children":[["$","li","/get-involved/",{"children":["$","$L7",null,{"href":"/get-involved/","children":"Ways to help"}]}],["$","li","/scholarship/",{"children":["$","$L7",null,{"href":"/scholarship/","children":"Scholarships"}]}],["$","li","/teacher-recruitment/",{"children":["$","$L7",null,{"href":"/teacher-recruitment/","children":"Teacher recruitment"}]}],["$","li","/school-partnership/",{"children":["$","$L7",null,{"href":"/school-partnership/","children":"Institutional partnerships"}]}]]}]]}],["$","div","Updates",{"children":[["$","h2",null,{"children":"Updates"}],["$","ul",null,{"children":[["$","li","/news-events/",{"children":["$","$L7",null,{"href":"/news-events/","children":"News and activities"}]}],["$","li","/gallery/",{"children":["$","$L7",null,{"href":"/gallery/","children":"Gallery"}]}]]}]]}]]}],["$","p",null,{"className":"small legal","children":[["$","span",null,{"children":"An initiative of LIOS J.V. with Gousamuh Gramaya Foundation, Lios Agrotech Private Limited and Gramya Sarvodaya Foundation."}],["$","span",null,{"children":["© ISKUL India. ",["$","$L7",null,{"href":"/terms/","children":"Terms and Conditions"}]," ",["$","$L7",null,{"href":"/privacy/","children":"Privacy Policy"}]]}]]}]]}]}],["$","$L8",null,{}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"ISKUL India\",\"url\":\"https://www.iskulindia.org\",\"logo\":\"https://www.iskulindia.org/logo.webp\",\"description\":\"Affordable, good-quality education for learners across India.\",\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"LIOS LAB PRIVATE LIMITED\"}}"}}]]}]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#fcfbf7"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Contact us | ISKUL India"}],["$","meta","1",{"name":"description","content":"Contact ISKUL India about programmes, partnerships and teaching."}],["$","meta","2",{"name":"application-name","content":"ISKUL India"}],["$","link","3",{"rel":"canonical","href":"https://www.iskulindia.org/contact/"}],"$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b"]}]}],null]}],"$L2c"]}],"p":"$@2d","v":null,"s":"$a"}},"u":"$@2e","b":"yW7nJMxqEvYnU6sSIamrJ"}
-2f:I[33128,["$2","$6"],"default"]
-30:I[97367,["$2"],"OutletBoundary"]
-32:I[27201,["$2"],"IconMark"]
-f:["$","li",null,{"children":["$","a",null,{"href":"tel:+919181330755","children":[["$","span",null,{"children":"Call"}],"+91 91813 30755"]}]}]
-10:["$","li",null,{"children":["$","a",null,{"href":"https://wa.me/919181330755","target":"_blank","rel":"noopener noreferrer","children":[["$","span",null,{"children":"WhatsApp"}],"+91 91813 30755"]}]}]
-11:["$","li",null,{"children":["$","a",null,{"href":"mailto:info@iskulindia.org","children":[["$","span",null,{"children":"Email"}],"info@iskulindia.org"]}]}]
-12:["$","li",null,{"children":["$","p",null,{"children":[["$","span",null,{"children":"Address"}],"Lios Lab Private Limited, Jorhat, Assam, India"]}]}]
-13:["$","section",null,{"className":"sec","children":["$","div",null,{"className":"wrap duo","children":[["$","h2",null,{"children":"Send a message"}],["$","div",null,{"className":"sec_c","children":[["$","span",null,{"id":"student"}],["$","span",null,{"id":"teacher"}],["$","span",null,{"id":"partner"}],["$","$L2f",null,{}]]}]]}]}]
-14:["$","script","script-0",{"src":"/_next/static/chunks/36ls168j45emz.js","async":true}]
-15:["$","$L30",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@31"}]}]
-1c:["$","meta","4",{"property":"og:title","content":"Contact us | ISKUL India"}]
-1d:["$","meta","5",{"property":"og:description","content":"Contact ISKUL India about programmes, partnerships and teaching."}]
-1e:["$","meta","6",{"property":"og:url","content":"https://www.iskulindia.org/contact/"}]
-1f:["$","meta","7",{"property":"og:site_name","content":"ISKUL India"}]
-20:["$","meta","8",{"property":"og:locale","content":"en_IN"}]
-21:["$","meta","9",{"property":"og:image","content":"https://www.iskulindia.org/opengraph-image.jpg"}]
-22:["$","meta","10",{"property":"og:image:width","content":"1200"}]
-23:["$","meta","11",{"property":"og:image:height","content":"630"}]
-24:["$","meta","12",{"property":"og:image:alt","content":"ISKUL India: Learn. Grow. Innovate. Empower India."}]
-25:["$","meta","13",{"property":"og:type","content":"website"}]
-26:["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}]
-27:["$","meta","15",{"name":"twitter:title","content":"Contact us | ISKUL India"}]
-28:["$","meta","16",{"name":"twitter:description","content":"Contact ISKUL India about programmes, partnerships and teaching."}]
-29:["$","meta","17",{"name":"twitter:image","content":"https://www.iskulindia.org/opengraph-image.jpg"}]
-2a:["$","link","18",{"rel":"icon","href":"/icon.png?icon.2cn3e151-7a-g.png","sizes":"512x512","type":"image/png"}]
-2b:["$","$L32","19",{}]
-2c:["$","meta",null,{"name":"next-size-adjust","content":""}]
-a:300
-31:null
-2e:true
-a:C
-c:"$undefined"
-9:"$undefined"
-2d:"$undefined"
-16:"$undefined"
+9:I[24100,["$2"],"Motion"]
+18:"ViewportBoundary"
+19:I[97367,["$2"],"$18"]
+1a:"MetadataBoundary"
+1b:I[97367,["$2"],"$1a"]
+1c:"$Sreact.suspense"
+:HL["/_next/static/chunks/0w_v-dm8tsrwt.css","style"]
+b:X
+e:X
+e:C
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","header",null,{"className":"ph","children":[["$","div",null,{"className":"ph_t","children":[["$","h1",null,{"children":"Talk to us"}],["$","p",null,{"className":"lead","children":"Ask about programmes, scholarships, teaching or partnerships."}],"$undefined"]}],"$undefined"]}],["$","section",null,{"className":"sec","children":["$","div",null,{"className":"wrap duo","children":[["$","h2",null,{"children":"Contact details"}],["$","div",null,{"className":"sec_c","children":["$","ul",null,{"className":"contacts","children":["$L10","$L11","$L12","$L13"]}]}]]}]}],"$L14"],["$L15"],"$L16"]}],"p":"$@17","v":null,"s":"$b"}}]]
+c:[["children",{"s":"contact","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@d","v":"$e","s":"$b"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0w_v-dm8tsrwt.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3hvb7zvqh932s.js","async":true}]],["$","html",null,{"lang":"en","className":"xa27Hq_className","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L3",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","header",null,{"className":"ph","children":[["$","div",null,{"className":"ph_t","children":[["$","h1",null,{"children":"Page not found"}],["$","p",null,{"className":"lead","children":"That page does not exist."}],"$undefined"]}],"$undefined"]}],["$","section",null,{"className":"sec","children":["$","div",null,{"className":"wrap","children":["$","$L7",null,{"className":"btn","href":"/","children":"Back to home"}]}]}]],[]]}]}],["$","footer",null,{"className":"site","children":["$","div",null,{"className":"wrap","children":[["$","div",null,{"className":"fgrid","children":[["$","div","About",{"children":[["$","h2",null,{"children":"About"}],["$","ul",null,{"children":[["$","li","/about/",{"children":["$","$L7",null,{"href":"/about/","children":"About us"}]}],["$","li","/contact/",{"children":["$","$L7",null,{"href":"/contact/","children":"Contact us"}]}]]}]]}],["$","div","Learn",{"children":[["$","h2",null,{"children":"Learn"}],["$","ul",null,{"children":[["$","li","/programmes/",{"children":["$","$L7",null,{"href":"/programmes/","children":"All programmes"}]}],["$","li","/academic-programmes/",{"children":["$","$L7",null,{"href":"/academic-programmes/","children":"Academic programmes"}]}],["$","li","/skill-development/",{"children":["$","$L7",null,{"href":"/skill-development/","children":"Skill development"}]}],["$","li","/learning-centres/",{"children":["$","$L7",null,{"href":"/learning-centres/","children":"Learning centres"}]}]]}]]}],["$","div","AGRIKUL",{"children":[["$","h2",null,{"children":"AGRIKUL"}],["$","ul",null,{"children":[["$","li","/agri-innovation/",{"children":["$","$L7",null,{"href":"/agri-innovation/","children":"About AGRIKUL"}]}],["$","li","https://agri.iskulindia.org/",{"children":["$","$L7",null,{"href":"https://agri.iskulindia.org/","children":"AGRIKUL website"}]}]]}]]}],["$","div","Get involved",{"children":[["$","h2",null,{"children":"Get involved"}],["$","ul",null,{"children":[["$","li","/get-involved/",{"children":["$","$L7",null,{"href":"/get-involved/","children":"Ways to help"}]}],["$","li","/scholarship/",{"children":["$","$L7",null,{"href":"/scholarship/","children":"Scholarships"}]}],["$","li","/teacher-recruitment/",{"children":["$","$L7",null,{"href":"/teacher-recruitment/","children":"Teacher recruitment"}]}],["$","li","/school-partnership/",{"children":["$","$L7",null,{"href":"/school-partnership/","children":"Institutional partnerships"}]}]]}]]}],["$","div","Updates",{"children":[["$","h2",null,{"children":"Updates"}],["$","ul",null,{"children":[["$","li","/news-events/",{"children":["$","$L7",null,{"href":"/news-events/","children":"News and activities"}]}],["$","li","/gallery/",{"children":["$","$L7",null,{"href":"/gallery/","children":"Gallery"}]}]]}]]}]]}],["$","p",null,{"className":"small legal","children":[["$","span",null,{"children":"An initiative of LIOS J.V. with Gousamuh Gramaya Foundation, Lios Agrotech Private Limited and Gramya Sarvodaya Foundation."}],["$","span",null,{"children":["© ISKUL India. ",["$","$L7",null,{"href":"/terms/","children":"Terms and Conditions"}]," ",["$","$L7",null,{"href":"/privacy/","children":"Privacy Policy"}]]}]]}]]}]}],["$","$L8",null,{}],["$","$L9",null,{}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"ISKUL India\",\"url\":\"https://www.iskulindia.org\",\"logo\":\"https://www.iskulindia.org/logo.webp\",\"description\":\"Affordable, good-quality education for learners across India.\",\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"LIOS LAB PRIVATE LIMITED\"}}"}}]]}]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#fcfbf7"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Contact us | ISKUL India"}],["$","meta","1",{"name":"description","content":"Contact ISKUL India about programmes, partnerships and teaching."}],["$","meta","2",{"name":"application-name","content":"ISKUL India"}],["$","link","3",{"rel":"canonical","href":"https://www.iskulindia.org/contact/"}],"$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c"]}]}],null]}],"$L2d"]}],"p":"$@2e","v":null,"s":"$b"}},"u":"$@2f","b":"H3jFDZQ4L_n-FfF4GVv9Q"}
+30:I[33128,["$2","$6"],"default"]
+31:I[97367,["$2"],"OutletBoundary"]
+33:I[27201,["$2"],"IconMark"]
+10:["$","li",null,{"children":["$","a",null,{"href":"tel:+919181330755","children":[["$","span",null,{"children":"Call"}],"+91 91813 30755"]}]}]
+11:["$","li",null,{"children":["$","a",null,{"href":"https://wa.me/919181330755","target":"_blank","rel":"noopener noreferrer","children":[["$","span",null,{"children":"WhatsApp"}],"+91 91813 30755"]}]}]
+12:["$","li",null,{"children":["$","a",null,{"href":"mailto:info@iskulindia.org","children":[["$","span",null,{"children":"Email"}],"info@iskulindia.org"]}]}]
+13:["$","li",null,{"children":["$","p",null,{"children":[["$","span",null,{"children":"Address"}],"Lios Lab Private Limited, Jorhat, Assam, India"]}]}]
+14:["$","section",null,{"className":"sec","children":["$","div",null,{"className":"wrap duo","children":[["$","h2",null,{"children":"Send a message"}],["$","div",null,{"className":"sec_c","children":[["$","span",null,{"id":"student"}],["$","span",null,{"id":"teacher"}],["$","span",null,{"id":"partner"}],["$","$L30",null,{}]]}]]}]}]
+15:["$","script","script-0",{"src":"/_next/static/chunks/36ls168j45emz.js","async":true}]
+16:["$","$L31",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@32"}]}]
+1d:["$","meta","4",{"property":"og:title","content":"Contact us | ISKUL India"}]
+1e:["$","meta","5",{"property":"og:description","content":"Contact ISKUL India about programmes, partnerships and teaching."}]
+1f:["$","meta","6",{"property":"og:url","content":"https://www.iskulindia.org/contact/"}]
+20:["$","meta","7",{"property":"og:site_name","content":"ISKUL India"}]
+21:["$","meta","8",{"property":"og:locale","content":"en_IN"}]
+22:["$","meta","9",{"property":"og:image","content":"https://www.iskulindia.org/opengraph-image.jpg"}]
+23:["$","meta","10",{"property":"og:image:width","content":"1200"}]
+24:["$","meta","11",{"property":"og:image:height","content":"630"}]
+25:["$","meta","12",{"property":"og:image:alt","content":"ISKUL India: Learn. Grow. Innovate. Empower India."}]
+26:["$","meta","13",{"property":"og:type","content":"website"}]
+27:["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}]
+28:["$","meta","15",{"name":"twitter:title","content":"Contact us | ISKUL India"}]
+29:["$","meta","16",{"name":"twitter:description","content":"Contact ISKUL India about programmes, partnerships and teaching."}]
+2a:["$","meta","17",{"name":"twitter:image","content":"https://www.iskulindia.org/opengraph-image.jpg"}]
+2b:["$","link","18",{"rel":"icon","href":"/icon.png?icon.2cn3e151-7a-g.png","sizes":"512x512","type":"image/png"}]
+2c:["$","$L33","19",{}]
+2d:["$","meta",null,{"name":"next-size-adjust","content":""}]
+b:300
+32:null
+2f:true
+b:C
+d:"$undefined"
+a:"$undefined"
+2e:"$undefined"
+17:"$undefined"
