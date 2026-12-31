@@ -1,13 +1,18 @@
-import { PageHead, Section } from "@/components/ui";
+import { PageHead } from "@/components/ui";
 import RegForm from "@/components/RegForm";
 import { INSTITUTION_TYPES } from "@/lib/assamInstitutions";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Student Registration", "Register as a student with ISKUL INDIA through your school, college or university.", "/register/student/");
+export const metadata = pageMeta("Student Registration", "Register as a student with ISKUL India through your school, college or university.", "/register/student/");
 export default function Page() {
   return (<>
-    <PageHead title="Student Registration" sub="Join ISKUL INDIA programmes through your school, college or university." />
-    <Section title="Student details">
+    <PageHead label="Enrol" title="Student Registration" sub="Join ISKUL India programmes through your school, college or university." />
+    <section className="formsec"><div className="wrap">
       <RegForm demo="student" title="Student registration"
+        steps={[
+          { title: "Student details", names: ["name", "dob", "age", "insttype", "institution", "class", "sid", "aadhaar"] },
+          { title: "Contact details", names: ["guardian", "gphone", "email", "address", "district", "state"] },
+          { title: "Documents and consent", names: ["interests", "photo", "schoolid", "aadhaarcopy", "consent"] },
+        ]}
         fields={[
           { kind: "text", name: "name", label: "Student full name", required: true },
           { kind: "date", name: "dob", label: "Date of birth", required: true },
@@ -29,6 +34,6 @@ export default function Page() {
           { kind: "file", name: "aadhaarcopy", label: "Aadhaar card, masked copy (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "Upload a masked copy, with the first 8 digits hidden. JPG, PNG or PDF, up to 5 MB." },
           { kind: "consent", name: "consent", label: "Consent. If the student is under 18, I am the parent or guardian and I consent to the student taking part. If the student is 18 or older, I am the student and I give my own consent." },
         ]} />
-    </Section>
+    </div></section>
   </>);
 }

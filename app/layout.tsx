@@ -1,17 +1,20 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { TeacherPopup } from "@/components/Motion";
+import { TeacherPopup } from "@/components/TeacherPopup";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+
+const dmSans = localFont({ src: "./fonts/dm-sans-latin-wght-normal.woff2", weight: "100 1000", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "ISKUL INDIA | Learn. Grow. Innovate. Empower India.", template: "%s | ISKUL INDIA" },
-  description: "ISKUL INDIA brings affordable, good-quality education to learners across India, connecting school, skills, agriculture and entrepreneurship.",
+  title: { default: "ISKUL India | Learn. Grow. Innovate. Empower India.", template: "%s | ISKUL India" },
+  description: "ISKUL India brings affordable, good-quality education to learners across India, connecting school, skills, agriculture and entrepreneurship.",
   applicationName: SITE_NAME,
 };
-export const viewport: Viewport = { themeColor: "#13294b", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#fcfbf7", width: "device-width", initialScale: 1 };
 
 const ld = {
   "@context": "https://schema.org",
@@ -25,7 +28,7 @@ const ld = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={dmSans.className}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Header />

@@ -1,85 +1,38 @@
 import Link from "next/link";
-import { Btn, Section, Teasers } from "@/components/ui";
 import Photo from "@/components/Photo";
-import { Carousel } from "@/components/Motion";
-import { IMAGES, pageMeta, type Slot } from "@/lib/site";
+import { ProgrammeCards } from "@/components/ui";
+import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("Learn. Grow. Innovate. Empower India.", "ISKUL INDIA brings affordable, good-quality education to learners across India, connecting school, skills, agriculture and entrepreneurship.", "/");
-metadata.title = { absolute: "ISKUL INDIA | Learn. Grow. Innovate. Empower India." };
-
-const PROGRAMMES: { href: string; title: string; slot: Slot }[] = [
-  { href: "/academic-programmes/", title: "Academic Programmes", slot: "field-talk" },
-  { href: "/skill-development/", title: "Skill Development", slot: "skills-lab" },
-  { href: "/agri-innovation/", title: "AGRIKUL", slot: "field-bags" },
-  { href: "/innovation-entrepreneurship/", title: "Innovation & Entrepreneurship", slot: "field-watering" },
-  { href: "/learning-centres/", title: "Learning Centres", slot: "learning-centre" },
-  { href: "/teacher-recruitment/", title: "Join as a Teacher", slot: "teacher" },
-];
-
-const INVOLVED = [
-  { href: "/scholarship/", title: "Scholarships", text: "Affordable learning so more students can take part." },
-  { href: "/teacher-recruitment/", title: "Join as a Teacher", text: "Register your interest in teaching with us." },
-  { href: "/school-partnership/", title: "Partner with us", text: "Schools, colleges, universities and other organisations are welcome." },
-  { href: "/news-events/", title: "News & Activities", text: "Updates, events and project stories." },
-];
+export const metadata = pageMeta("Learn. Grow. Innovate. Empower India.", "Good education every family in India can afford: academic support, practical skills and digital learning through partner institutions and community learning centres.", "/");
+metadata.title = { absolute: "ISKUL India | Learn. Grow. Innovate. Empower India." };
 
 export default function Home() {
   return (
-    <>
+    <div className="wrap home">
       <section className="hero">
-        <div className="wrap hero_grid">
-          <div className="hero_t">
-            <h1>Good education every family in India can afford.</h1>
-            <p className="lead">School support, practical skills and digital learning for children in every village, town and city.</p>
-          </div>
-          <Photo slot="field-group-soil" priority className="hero_photo" />
+        <Photo slot="field-group-soil" priority />
+        <div className="hero_t">
+          <p className="label">Learn. Grow. Innovate. Empower India</p>
+          <h1>Good education every family in India can afford</h1>
+          <p className="lead">Affordable academic support, practical skills and digital learning through partner institutions and community learning centres.</p>
+          <p><Link className="tl" href="/programmes/">Explore learning programmes</Link></p>
         </div>
       </section>
 
-      <section className="sec">
-        <div className="wrap duo">
-          <h2>Why we exist</h2>
-          <div><p className="lead">Many children in villages and low-income areas miss out on good education because of cost, distance and too few trained teachers. ISKUL INDIA brings affordable, good-quality learning closer to them.</p><Link className="plus" href="/about/">Read more</Link></div>
+      <section className="explore">
+        <div className="explore_h">
+          <h2>Explore ISKUL India</h2>
+          <Link className="tl" href="/programmes/">All programmes</Link>
         </div>
+        <ProgrammeCards level="h3" />
       </section>
 
-      <section className="sec alt">
-        <div className="wrap">
-          <Carousel title="Explore ISKUL INDIA">
-            {PROGRAMMES.map((p) => (
-              <Link className="pcard" href={p.href} key={p.href}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/images/${p.slot}-800.webp`} alt="" style={{ objectPosition: IMAGES[p.slot].pos }} width={800} height={450} loading="lazy" />
-                <span className="plus">{p.title}</span>
-              </Link>
-            ))}
-          </Carousel>
-        </div>
+      <section className="strip">
+        <h2>Get involved</h2>
+        <Link className="tl" href="/scholarship/">Scholarships</Link>
+        <Link className="tl" href="/teacher-recruitment/">Teacher recruitment</Link>
+        <Link className="tl" href="/school-partnership/">Institutional partnerships</Link>
       </section>
-
-      <section className="sec">
-        <div className="wrap">
-          <h2>Every school a learning farm</h2>
-          <p className="lead">Through AGRIKUL, students at schools, colleges and universities learn farming and earn while they learn.</p>
-          <p className="small">Student participation is voluntary, age-appropriate and supervised.</p>
-          <Btn href="/agri-innovation/" tone="green">Explore AGRIKUL</Btn>
-          <figure className="photo wide">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/field-greens-1600.webp" srcSet="/images/field-greens-800.webp 800w, /images/field-greens-1600.webp 1600w" sizes="(min-width:1200px) 1120px, 100vw" alt={IMAGES["field-greens"].alt} style={{ objectPosition: IMAGES["field-greens"].pos }} width={1600} height={900} loading="lazy" />
-          </figure>
-        </div>
-      </section>
-
-      <Section title="Learn with us, teach with us, partner with us">
-        <Teasers items={INVOLVED} />
-      </Section>
-
-      <section className="sec alt slant">
-        <div className="wrap">
-          <h2>Questions about courses, partnerships or teaching?</h2>
-          <Btn href="/contact/">Contact Us</Btn>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

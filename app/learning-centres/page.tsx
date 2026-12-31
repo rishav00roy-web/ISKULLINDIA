@@ -1,13 +1,17 @@
-import { PageHead, Section, Cards, Split } from "@/components/ui";
-import Photo from "@/components/Photo";
+import Link from "next/link";
+import { PageHead, Rows, Section } from "@/components/ui";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Learning Centres", "ISKUL INDIA learning centres: community and school-based locations.", "/learning-centres/");
+export const metadata = pageMeta("Learning centres", "ISKUL India learning centres: inside partner institutions, in the community and on learning farms.", "/learning-centres/");
 export default function Page() {
   return (<>
-    <PageHead title="Learning Centres" sub="Centres for learners and communities." />
-    <Section title="Centre types">
-      <Split media={<Photo slot="learning-centre" />}><p>Learning centres for communities and partner institutions across India.</p></Split>
-      <Cards items={[["School-based centres","Programmes inside partner schools and institutions."],["Community centres","Adult education and skills for local people."],["Agri learning farms","On-site farm learning spaces."]]} />
+    <PageHead label="Learn" title="Learning close to home" sub="Places to learn for students, adults and whole communities." slot="learning-centre" />
+    <Section title="Three kinds of centre">
+      <Rows items={[
+        { name: "In partner institutions", text: "Programmes inside schools, colleges and universities." },
+        { name: "In the community", text: "Adult education and skills for local people." },
+        { name: "On learning farms", text: "Farm spaces where students learn by doing." },
+      ]} />
+      <p><Link className="tl" href="/school-partnership/">Host a centre at your institution</Link></p>
     </Section>
   </>);
 }

@@ -1,15 +1,34 @@
-import { PageHead, Section, Cards, Split } from "@/components/ui";
-import Photo from "@/components/Photo";
+import { Btn, PageHead, Rows, Section } from "@/components/ui";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Skill Development", "Computers, AI, coding, robotics, entrepreneurship, vocational, financial and life skills.", "/skill-development/");
+export const metadata = pageMeta("Skill development", "Computers, AI, coding, robotics, entrepreneurship, vocational, financial and life skills.", "/skill-development/");
 export default function Page() {
   return (<>
-    <PageHead title="Skill Development" sub="Practical skills for study, work and enterprise." />
-    <Section title="Skill areas">
-      <Cards items={[["Computers","Everyday computing and productivity tools."],["AI","Understanding and using AI responsibly."],["Coding and robotics","Block and text coding, electronics and robot building."],["Entrepreneurship","Ideas, planning and small business basics."],["Vocational skills","Hands-on trades and livelihoods."],["Financial skills","Managing money, saving and using digital payments safely."],["Life skills","Teamwork, problem solving and wellbeing."]]} />
+    <PageHead tone="yellow" label="Learn" title="Skills for study, work and life" sub="Practical skills, learned by making real things." slot="skills-lab" />
+    <Section title="Digital">
+      <Rows items={[
+        { name: "Computers", text: "Everyday computing and productivity tools." },
+        { name: "AI", text: "Understanding and using AI responsibly." },
+        { name: "Coding and robotics", text: "Block and text coding, electronics and robot building." },
+      ]} />
     </Section>
-    <Section title="Learning by making" alt>
-      <Split media={<Photo slot="skills-lab" />}><p>Students will build, code and test real projects in skills labs, from simple circuits to small robots.</p></Split>
+    <Section title="Work and money">
+      <Rows items={[
+        { name: "Entrepreneurship", text: "Ideas, planning and small business basics." },
+        { name: "Vocational skills", text: "Hands-on trades and livelihoods." },
+        { name: "Financial skills", text: "Managing money, saving and using digital payments safely." },
+      ]} />
+    </Section>
+    <Section title="Life">
+      <Rows items={[{ name: "Life skills", text: "Teamwork, problem solving and wellbeing." }]} />
+    </Section>
+    <Section title="From idea to enterprise">
+      <Rows items={[
+        { name: "Idea labs", text: "Turning problems into project ideas." },
+        { name: "Student projects", text: "Simple, safe enterprise projects." },
+        { name: "Mentoring", text: "Guidance from teachers and partners." },
+        { name: "Showcases", text: "Exhibitions of student innovation." },
+      ]} />
+      <p><Btn href="/register/student/">Enrol as a student</Btn></p>
     </Section>
   </>);
 }

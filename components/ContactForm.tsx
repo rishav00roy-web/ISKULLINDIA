@@ -5,12 +5,17 @@ import Link from "next/link";
 const MAP: Record<string, string> = { "#student": "student", "#teacher": "teacher", "#partner": "partner" };
 type Errors = Record<string, string>;
 
-/** Contact form: checks entries in the browser. It is not connected yet, so it never claims a message was sent or received. */
+/** Values the server accepts for "I am" (AGRIKUL repo, app/api/contact/route.ts). */
+const WHO: Record<string, string> = { student: "A student or parent", teacher: "A trainer or expert", partner: "An institution", other: "Someone else" };
+
+/** Contact form: the AGRIKUL server emails the message to the support mailbox. Success shows only after the server confirms. */
 export default function ContactForm() {
   const [who, setWho] = useState("student");
   const [errors, setErrors] = useState<Errors>({});
   const [done, setDone] = useState(false);
   const [tried, setTried] = useState(0);
+  const [sending, setSending] = useState(false);
+  const [sendErr, setSendErr] = useState("");
   const sum = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,22 +34,28 @@ export default function ContactForm() {
     const email = String(fd.get("email") ?? "").trim();
     if (!email) errs.email = "Enter your email address.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.email = "Enter a valid email address.";
+    const message = String(fd.get("message") ?? "").trim();
+    if (!message) errs.message = "Write your message.";
     setErrors(errs);
     if (Object.keys(errs).length) { setTried((n) => n + 1); return; }
-    setDone(true);
+    setSending(true); setSendErr("");
+    fetch(`${process.env.NEXT_PUBLIC_DEMO_API ?? ""}/api/contact/`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: String(fd.get("name")).trim(), email, who: WHO[who], message: who === "teacher" ? `[Teacher] ${message}` : message }) })
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); setDone(true); })
+      .catch(() => setSendErr("Your message could not be sent. Please try again in a moment, or call or WhatsApp us."))
+      .finally(() => setSending(false));
   }
 
   if (done) {
     return (
       <div className="thanks" role="status">
-        <h3>Messages open soon</h3>
-        <p>This form is not switched on yet, so your message has not been sent. Please check back soon: contact details will be published on this page.</p>
-        <button className="btn dark" type="button" onClick={() => setDone(false)}>Back to the form</button>
+        <h3>Message sent</h3>
+        <p>Thank you. Our team will reply to the email address you gave.</p>
+        <button className="btn ghost" type="button" onClick={() => setDone(false)}>Send another message</button>
       </div>
     );
   }
 
-  const labels: Record<string, string> = { name: "Name", email: "Email" };
+  const labels: Record<string, string> = { name: "Name", email: "Email", message: "Message" };
   return (
     <form className="form" onSubmit={submit} noValidate aria-label="Contact form">
       {Object.keys(errors).length > 0 && (
@@ -71,8 +82,12 @@ export default function ContactForm() {
           <option value="other">Someone else</option>
         </select>
       </label>
-      <label>Message<textarea name="message" rows={4} /></label>
-      <button className="btn" type="submit">Send</button>
+      <label>Message
+        <textarea id="f_message" name="message" rows={5} aria-invalid={!!errors.message} aria-describedby={errors.message ? "e_message" : undefined} />
+        {errors.message && <span className="err" id="e_message">{errors.message}</span>}
+      </label>
+      {sendErr && <p className="err" role="alert">{sendErr}</p>}
+      <div><button className="btn" type="submit" disabled={sending}>{sending ? "Sending…" : "Send"}</button></div>
       <p className="small">For a quick reply, call or WhatsApp us using the details on this page. Read how we handle your information in our <Link href="/privacy/">Privacy Policy</Link>.</p>
     </form>
   );

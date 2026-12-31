@@ -1,6 +1,6 @@
 # ISKUL INDIA showcase site (Next.js, static export)
 
-Information and showcase site, with student and institution registration forms that are not switched on yet. Needs Node 20 or newer.
+Information and showcase site, with student, institution and teacher registration forms that save to the AGRIKUL server. Needs Node 20 or newer.
 
 ## Run it
     npm install
@@ -13,11 +13,10 @@ Open the site through a server (the two commands above). Double-clicking `out/in
 
 ## Where things are
 - `app/<page>/page.tsx`: one file per page (content and page title/description)
-- `components/`: header and menu panel, footer, photo, carousel, scroll reveal, contact form
+- `components/`: header and menu, footer, photo, shared page parts (`ui.tsx`), forms, teacher pop-up
 - `lib/site.ts`: navigation, site URL, share-tag helper, image alt text
-- `app/globals.css`: all styling (navy, green, saffron)
+- `app/globals.css`: all styling (off-white, navy, light blue, yellow, green)
 - `public/logo.webp`, `public/images/<slot>-800.webp` and `-1600.webp`
-- `spare-images/`: two extra photos not used yet (see below)
 
 ## Images
 Replace a slot by saving new WebP files with the same names (800 px and 1600 px wide, 16:9).
@@ -26,22 +25,19 @@ Update alt text in `lib/site.ts` when a photo changes.
 
 ## Before going live
 - Set the real site address in `lib/site.ts` (SITE_URL) if it is not https://www.iskulindia.org
-- Add real email, phone and address on the Contact page. The contact form checks entries but is not connected, so it says "Messages open soon" and never claims a message was sent
 - Logo is a cropped screenshot; supply a high-resolution transparent version when available
 
-## Latest changes (polish pass, aligned with the Agri site)
-- Hero is now the primary-classroom photo (`hero-*.webp`); the Agri site keeps its own hero.
-- Calmer design: no small labels above headings, no uppercase letter-spaced labels, no glued arrows, no scroll-triggered fades (only the hero enters once), plain-wording notices without thick side stripes.
-- Forms: error summary with links to each field, honest "Messages open soon" state, 44 px touch targets, focus never hidden under the header, menu keeps keyboard focus inside while open.
-- Light colour scheme forced so text stays readable on devices in dark mode.
-- Wording covers schools and other education institutions; demo and placeholder wording removed (News, Projects, Gallery, About, Contact).
-- GSAP was not added: nothing on this site needs scroll-driven motion.
-- Last pass (impeccable guidance): axe audit (WCAG 2.2 AA plus best practice) clean on all 17 pages at 390 and 1440 px, no skipped heading levels, 15 px minimum small text, 70-character line length, long words wrap inside cards.
+## Redesign (31 Dec 2026)
+- 20 pages. Vision & Mission, Courses, Innovation & Entrepreneurship and Projects & Activities merged into other pages; their old addresses forward (`components/Moved.tsx`).
+- `NAV` in `lib/site.ts` drives the menu and footer; `ENROL` drives `/register/`.
+- Long forms are split with the `steps` prop of `RegForm`. All steps stay in the page, so the server receives the same fields as before. Every field must be in exactly one step.
+- The contact form posts to the AGRIKUL server (`/api/contact/`), which emails the support mailbox.
+- **Testing:** `NEXT_PUBLIC_DEMO_API` in `next.config.mjs` is the live server. Block or mock it before submitting a form locally.
+- DM Sans is self-hosted in `app/fonts` (SIL Open Font License).
 
 ## Content rules (6 Dec 2026)
 - ISKUL INDIA and AGRIKUL work only with schools, colleges and universities (`INSTITUTION_TYPES` in `lib/assamInstitutions.ts`). No ITIs, polytechnics, coaching centres or other learning centres, and no "affiliated university" field.
 - AGRIKUL has exactly three programmes: Organic and Natural Farming, Livestock Farming, Fishery Farming.
-- Enrol list (header and menu): Register as an Institution, a Teacher or a Student. See `components/JoinList.tsx`.
 - The Enrol button stays visible on phones.
 - `/smart-agriculture/` now forwards to `/agri-innovation/`; the AGRIKUL menu links to the AGRIKUL website instead.
 

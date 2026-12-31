@@ -13,13 +13,9 @@ export default function Footer() {
             </div>
           ))}
         </div>
-        <div className="fbrand fbrand_low">
-          <span className="logotile">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/logo.webp" alt="ISKUL INDIA" width={720} height={480} loading="lazy" /></span>
-          <p><b>Learn. Grow. Innovate. Empower India.</b></p>
-          <p className="small">An initiative of <b>LIOS J.V.</b> with Gousamuh Gramaya Foundation, Lios Agrotech Private Limited and Gramya Sarvodaya Foundation.</p>
-        </div>
         <p className="small legal">
-          &copy; 2026 ISKUL INDIA. <Link href="/terms/">Terms and Conditions</Link> · <Link href="/privacy/">Privacy Policy</Link>
+          <span>An initiative of LIOS J.V. with Gousamuh Gramaya Foundation, Lios Agrotech Private Limited and Gramya Sarvodaya Foundation.</span>
+          <span>&copy; ISKUL India. <Link href="/terms/">Terms and Conditions</Link> <Link href="/privacy/">Privacy Policy</Link></span>
         </p>
       </div>
     </footer>

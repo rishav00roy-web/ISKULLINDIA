@@ -26,6 +26,9 @@ function comboOptions(f: Extract<Field, { kind: "combo" }>, dep: string, lists?:
   return [...((lists ?? f.by.lists)[dep] ?? []), ...(f.noOther ? [] : [OTHER])];
 }
 
+/** One screen of a long form. `names` lists its fields in the order shown. Every field must appear in exactly one step. */
+export type Step = { title: string; names: string[] };
+
 type Demo = "student" | "institution" | "teacher";
 /**
  * Phone photos are often larger than the 5 MB limit. A JPG or PNG over 1 MB is redrawn at most
@@ -56,7 +59,7 @@ const visible = (f: Field, get: (n: string) => string) => !("showIf" in f && f.s
 /** Registration form: validates in the browser. Submission is not connected yet, so it never claims that details were received. */
 /** `closed` forms are listed on the site but cannot be filled in yet: a short notice shows instead. */
 /** `demo` forms save the sign-up in this browser only (see lib/demo.ts) and show it on the demo pages. */
-export default function RegForm(props: { title: string; fields: Field[]; variant?: "contact"; closed?: boolean; demo?: Demo }) {
+export default function RegForm(props: { title: string; fields: Field[]; variant?: "contact"; closed?: boolean; demo?: Demo; steps?: Step[] }) {
   if (props.closed) {
     return (
       <div className="thanks" role="status">
@@ -68,7 +71,14 @@ export default function RegForm(props: { title: string; fields: Field[]; variant
   return <RegFormInner {...props} />;
 }
 
-function RegFormInner({ title, fields, variant, demo }: { title: string; fields: Field[]; variant?: "contact"; demo?: Demo }) {
+function RegFormInner({ title, fields, variant, demo, steps }: { title: string; fields: Field[]; variant?: "contact"; demo?: Demo; steps?: Step[] }) {
+  const parts: Step[] = steps ?? [{ title, names: fields.map((f) => f.name) }];
+  const [step, setStep] = useState(0);
+  const lastStep = step === parts.length - 1;
+  const stepOf = (key: string) => Math.max(0, parts.findIndex((p) => p.names.includes(key.replace(/_other$/, ""))));
+  const headRef = useRef<HTMLHeadingElement>(null);
+  /** Moves to another step and puts the reader at its heading. */
+  const go = (n: number) => { setErrors({}); setStep(n); window.setTimeout(() => { headRef.current?.focus({ preventScroll: true }); headRef.current?.scrollIntoView({ block: "start" }); }, 0); };
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
   const sumRef = useRef<HTMLDivElement>(null);
@@ -115,8 +125,11 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
       const t = today(), adult = Number(t.slice(0, 4)) - Number(dob.slice(0, 4)) - (t.slice(5) < dob.slice(5) ? 1 : 0) >= 18;
       if (adult !== (age === "18 or older")) errs.age = "This does not match the date of birth.";
     }
+    // "Continue" checks only the step on screen. "Submit" checks everything and opens the first step with a problem.
+    if (!lastStep) for (const k of Object.keys(errs)) if (stepOf(k) !== step) delete errs[k];
     setErrors(errs);
-    if (Object.keys(errs).length) { setTried((n) => n + 1); return; }
+    if (Object.keys(errs).length) { if (lastStep) setStep(Math.min(...Object.keys(errs).map(stepOf))); setTried((n) => n + 1); return; }
+    if (!lastStep) { go(step + 1); return; }
     if (demo === "teacher") {
       setSaving(true); setSaveErr("");
       const TEACHER_ERR: Record<string, string> = {
@@ -126,7 +139,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
         file_too_large: "One of the files is larger than 5 MB.",
         rate_limited: "Too many sign-ups from this connection. Please try again later.",
       };
-      addTeacher(fd).then((ref) => { setSent({ ref, email: get("email") }); setDone(true); window.scrollTo({ top: 0, behavior: "smooth" }); })
+      addTeacher(fd).then((ref) => { setSent({ ref, email: get("email") }); setDone(true); window.scrollTo({ top: 0 }); })
         .catch((err: Error) => setSaveErr(TEACHER_ERR[err.message] ?? "The sign-up could not be saved. Please try again in a moment."))
         .finally(() => setSaving(false));
       return;
@@ -145,7 +158,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
         if (v) details.push([f.label.replace(/\s*\((optional|if any|if available|required if under 18)\)$/i, ""), v]);
       }
       setSaving(true); setSaveErr("");
-      store.add(demo, rec, { details, files }).then((ref) => { setSent({ ref, email: get("email") }); setDone(true); window.scrollTo({ top: 0, behavior: "smooth" }); })
+      store.add(demo, rec, { details, files }).then((ref) => { setSent({ ref, email: get("email") }); setDone(true); window.scrollTo({ top: 0 }); })
         .catch((err: Error) => setSaveErr(({
           exists: "An institution with this name has already signed up.",
           missing_file: "Please add the required documents.",
@@ -157,7 +170,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
       return;
     }
     setDone(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0 });
   }
 
   const eid = (n: string) => `e_${n}`;
@@ -178,7 +191,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
           <p>Online registration is not open yet, so your details have not been received or saved. Registrations will open soon. In the meantime, you can reach the team through the <Link href="/contact/">Contact page</Link>.</p>
         )}
         {/* The form stays on the page (hidden), so going back keeps everything the visitor typed. */}
-        <button type="button" className="btn dark" onClick={() => setDone(false)}>Back to the form</button>
+        <button type="button" className="btn ghost" onClick={() => setDone(false)}>Back to the form</button>
       </div>
     )}
     <form className="form wide" onSubmit={submit} noValidate aria-label={title} hidden={done}>
@@ -190,7 +203,15 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
           )))}</ul>
         </div>
       )}
-      {fields.map((f) => {
+      {parts.length > 1 && (
+        <div className="full steps">
+          <p className="steps_n">Step {step + 1} of {parts.length}</p>
+          <h2 ref={headRef} tabIndex={-1}>{parts[step].title}</h2>
+          <ol aria-hidden="true">{parts.map((p, i) => <li key={p.title} className={i <= step ? "on" : ""} />)}</ol>
+        </div>
+      )}
+      {/* Every step stays in the page, so answers and chosen files are kept when moving back and forth. */}
+      {parts.map((p, pi) => <div className="step full" key={p.title} hidden={pi !== step}>{p.names.map((n) => fields.find((f) => f.name === n)!).map((f) => {
         if (!visible(f, (n) => combo[n] ?? "")) return null;
         const err = errors[f.name];
         const hasHint = "hint" in f && !!f.hint;
@@ -243,10 +264,11 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
               <input type={f.kind === "pan" || f.kind === "pin" ? "text" : f.kind} name={f.name} id={`f_${f.name}`} {...aria} {...(f.kind === "pin" ? { inputMode: "numeric" as const, maxLength: 6, autoComplete: "postal-code", pattern: "[0-9]*" } : {})} {...(f.kind === "pan" ? { maxLength: 10, autoComplete: "off", autoCapitalize: "characters", spellCheck: false, style: { textTransform: "uppercase" as const } } : {})} {...(f.kind === "email" ? { autoComplete: "email" } : f.kind === "tel" ? { autoComplete: "tel" } : {})} {...(f.kind === "number" ? { min: 0 } : {})} {...(f.kind === "date" && maxDate ? { max: maxDate } : {})} />
               {f.hint && <span className="small" id={`h_${f.name}`}>{f.hint}</span>}{em}</label>;
         }
-      })}
-      <div className="full">
+      })}</div>)}
+      <div className="full formfoot">
         {saveErr && <p className="err" role="alert">{saveErr}</p>}
-        <button className="btn green" type="submit" disabled={saving}>{saving ? "Saving…" : "Submit"}</button>
+        {step > 0 && <button className="btn ghost" type="button" disabled={saving} onClick={() => go(step - 1)}>Back</button>}
+        <button className="btn" type="submit" disabled={saving}>{saving ? "Saving…" : lastStep ? "Submit" : "Continue"}</button>
         <p className="small">Fields marked * are required. By submitting, you agree to our <Link href="/terms/">Terms and Conditions</Link>. Read how we handle your information in our <Link href="/privacy/">Privacy Policy</Link>.</p>
       </div>
     </form>

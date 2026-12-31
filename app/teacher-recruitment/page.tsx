@@ -1,16 +1,16 @@
-import { PageHead, Section, Ticks, Notice, Btn, Split } from "@/components/ui";
-import Photo from "@/components/Photo";
+import { Btn, PageHead, Section, Ticks } from "@/components/ui";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Teacher Recruitment", "Join ISKUL INDIA as a teacher: register your interest.", "/teacher-recruitment/");
+export const metadata = pageMeta("Teacher recruitment", "Teach with ISKUL India: register your interest.", "/teacher-recruitment/");
 export default function Page() {
   return (<>
-    <PageHead title="Teacher Recruitment" sub="Teach with us. Help India's learners grow." />
+    <PageHead label="Get involved" title="Teach with ISKUL India" sub="Join our teacher network and reach learners across India." slot="teacher" />
     <Section title="Who we are looking for">
-      <Split media={<Photo slot="teacher" />}>
-        <Ticks items={["School teachers across subjects","Computer, AI, coding and robotics instructors","Agriculture and vocational trainers"]} />
-        <Notice title="Important">Registration does <b>not</b> guarantee employment.</Notice>
-      </Split>
+      <Ticks items={["School teachers across subjects", "Computer, AI, coding and robotics instructors", "Agriculture and vocational trainers"]} />
     </Section>
-    <Section title="Register interest" alt><Btn href="/register/teacher/">Register as a Teacher</Btn></Section>
+    <Section title="Keep ready">
+      <Ticks items={["Aadhaar card, front and back", "PAN card", "A recent photo of yourself", "Your highest qualification certificate"]} />
+      <p><Btn href="/register/teacher/">Register as a teacher</Btn></p>
+      <p className="small">Registration does not guarantee employment.</p>
+    </Section>
   </>);
 }
