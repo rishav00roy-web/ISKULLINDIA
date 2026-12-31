@@ -303,9 +303,10 @@ footer li a{display:flex;align-items:center;min-height:44px;font-size:16px;color
   .formfoot{display:grid;grid-template-columns:auto 1fr;gap:10px}
   .formfoot .btn{min-width:0;min-height:54px;margin:0;width:auto}.formfoot .btn:only-of-type{grid-column:1/-1}
   .formfoot .small,.formfoot .err{grid-column:1/-1}
-  /* teacher pop-up: a slim bar, so the page stays readable */
-  .tpop{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));width:auto;grid-template-columns:1fr;grid-template-areas:"c" "b"}
-  .tpop_k,.tpop_t,.tpop_i{display:none}.tpop_c{padding:12px 0 6px 16px}.tpop_b{margin:0 0 14px 16px}.tpop_h{font-size:20px;margin:0!important}
+  /* teacher pop-up: a compact card that keeps the teacher picture and the short line */
+  .tpop{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));width:auto;grid-template-columns:1fr 104px;grid-template-areas:"c i" "b i"}
+  .tpop_k{display:none}.tpop_c{padding:12px 0 6px 16px}.tpop_b{margin:0 0 14px 16px;font-size:15px}.tpop_h{font-size:20px;margin:0 0 4px!important;padding-right:8px}
+  .tpop_t{font-size:14px;line-height:1.35;padding-right:8px}.tpop_i{width:104px}
 }
 @media(max-width:374px){.pcard h2,.pcard h3{font-size:19px}.pcard p{font-size:15px}.pcard_t{padding:16px 15% 16px 14px;width:66%}.pcard img{width:50%}
   .bar{gap:6px}.logo img{height:54px}.enrol .btn{padding:8px 12px}.menu{padding:8px 11px}}
