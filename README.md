@@ -47,3 +47,8 @@ Top notice bar, About page ownership section, home impact targets, "Join as" com
 ## Gallery photos
 `lib/gallery.ts` lists the real photos on `/gallery/` with their alt text; files are `public/images/gallery/<file>-600.webp` and `-1200.webp` (longest side). Publish photos of students only with permission from the school and parents, and blur ID cards first.
 The `field-*` slots in `lib/site.ts` are the same real photos used on other pages. Give a replaced photo a new name, so browsers do not keep showing the old one.
+
+## Motion
+- `components/Motion.tsx`: scroll animations with GSAP and ScrollTrigger, loaded after the page is readable. Cards and photos open from one side, steps arrive in order, the vision statement on About lights up word by word. First-screen entrances are plain CSS.
+- Only items below the screen are animated. Visitors who ask for less motion get none.
+- GSAP is free under its Standard No Charge licence (https://gsap.com/standard-license).

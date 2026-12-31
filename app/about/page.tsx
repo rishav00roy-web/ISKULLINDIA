@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PageHead, Rows, Section, Ticks } from "@/components/ui";
+import { PageHead, Rows, Section, Ticks, Words } from "@/components/ui";
 import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("About us", "Why ISKUL India exists: affordable, good-quality education for every child in India, wherever they live.", "/about/");
 export default function Page() {
@@ -19,7 +19,7 @@ export default function Page() {
       ]} />
     </Section>
     <Section title="Our vision" band>
-      <blockquote>Affordable, quality education, practical skills and innovation for every Indian.</blockquote>
+      <Words text="Affordable, quality education, practical skills and innovation for every Indian." />
     </Section>
     <Section title="Our mission">
       <Ticks items={["Offer school and adult education that is practical and inclusive.", "Build skills in technology, communication, enterprise and life.", "Connect learning with agriculture and real-world projects.", "Make learning affordable through scholarships and community partnerships.", "Support teachers, schools, colleges, universities and local innovators."]} />

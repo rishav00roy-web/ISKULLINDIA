@@ -95,7 +95,10 @@ header.site.hide{transform:translateY(-100%)}header.site.hide:has(:focus-visible
 .hero{display:grid;grid-template-columns:1.19fr 1fr;gap:32px;align-items:stretch}
 .hero .photo img{height:100%;aspect-ratio:3/2;clip-path:polygon(0 0,90% 0,100% 19%,100% 78%,85% 100%,0 100%)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
-@media(prefers-reduced-motion:no-preference){.hero_t>*{animation:rise .7s cubic-bezier(.16,1,.3,1) backwards}.hero_t>:nth-child(2){animation-delay:.06s}.hero_t>:nth-child(3){animation-delay:.12s}.hero_t>:nth-child(4){animation-delay:.18s}}
+@keyframes open{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:no-preference) and (min-width:960px){.pcard{animation:wipe .9s .25s cubic-bezier(.16,1,.3,1) backwards}.pcard:nth-child(2){animation-delay:.37s}.pcard:nth-child(3){animation-delay:.49s}}
+@media(prefers-reduced-motion:no-preference){.hero .photo,.ph .photo{animation:open .9s cubic-bezier(.16,1,.3,1) backwards}.hero_t>*,.ph_t>*{animation:rise .7s cubic-bezier(.16,1,.3,1) backwards}.hero_t>:nth-child(2),.ph_t>:nth-child(2){animation-delay:.06s}.hero_t>:nth-child(3),.ph_t>:nth-child(3){animation-delay:.12s}.hero_t>:nth-child(4){animation-delay:.18s}}
 .hero_t{padding:20px 0;display:flex;flex-direction:column;justify-content:center}
 .hero h1{margin:.5em 0 .42em}
 .hero .lead{max-width:34em;margin-bottom:10px}

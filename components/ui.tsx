@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Photo from "@/components/Photo";
 import { IMAGES, type Slot } from "@/lib/site";
 
@@ -28,6 +28,11 @@ export function Rows({ items }: { items: { name: string; text: string; href?: st
 
 export function Ticks({ items }: { items: ReactNode[] }) {
   return <ul className="ticks">{items.map((x, i) => <li key={i}>{x}</li>)}</ul>;
+}
+
+/** A statement whose words light up one by one while scrolling (see Motion.tsx). */
+export function Words({ text }: { text: string }) {
+  return <blockquote className="words">{text.split(" ").map((w, i) => <Fragment key={i}><span>{w}</span>{" "}</Fragment>)}</blockquote>;
 }
 
 export function Notice({ title, children }: { title: string; children: ReactNode }) {
