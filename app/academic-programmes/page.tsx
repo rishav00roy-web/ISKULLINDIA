@@ -10,7 +10,7 @@ const STAGES = [
 ];
 export default function Page() {
   return (<>
-    <PageHead tone="blue" title="From first letters to Class 12, and beyond" sub="School support for every stage, and education for adults." slot="field-talk" />
+    <PageHead tone="blue" title="From first letters to Class 12, and beyond" sub="School support for every stage, and education for adults." slot="classroom" />
     <Section title="School education" wide>
       <ol className="stages">{STAGES.map(([t, c, d]) => <li key={t}><h3>{t}</h3><p><b>{c}</b></p><p>{d}</p></li>)}</ol>
       <p className="small">Our programmes follow the approach of NEP 2020. This is not a claim of board affiliation or recognition.</p>

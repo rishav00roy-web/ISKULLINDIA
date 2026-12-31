@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <div className="wrap home">
       <section className="hero">
-        <Photo slot="field-group-soil" priority />
+        <Photo slot="classroom" priority />
         <div className="hero_t">
           <p className="label">Learn. Grow. Innovate. Empower India</p>
           <h1>Good education every family in India can afford</h1>

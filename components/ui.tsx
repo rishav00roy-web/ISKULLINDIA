@@ -62,7 +62,7 @@ export function Btn({ href, children, tone }: { href: string; children: ReactNod
 }
 
 const PROGRAMMES: { href: string; title: string; text: string; slot: Slot; tone: Tone }[] = [
-  { href: "/academic-programmes/", title: "Academic programmes", text: "Pre-primary to higher secondary, plus adult education", slot: "field-talk", tone: "blue" },
+  { href: "/academic-programmes/", title: "Academic programmes", text: "Pre-primary to higher secondary, plus adult education", slot: "assam", tone: "blue" },
   { href: "/skill-development/", title: "Skill development", text: "Computers, AI, coding and life skills", slot: "skills-lab", tone: "yellow" },
   { href: "/agri-innovation/", title: "AGRIKUL", text: "Learn agriculture and earn towards education", slot: "field-bags", tone: "green" },
 ];
