@@ -3,4 +3,4 @@
 :HL["/images/teacher-1600.webp","image",{"imageSrcSet":"/images/teacher-800.webp 800w, /images/teacher-1600.webp 1600w","imageSizes":"(min-width: 900px) 560px, 100vw","fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"teacher-recruitment","h":96,"c":"$Q2"}]]
-0:{"b":"H3jFDZQ4L_n-FfF4GVv9Q","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"bul406cBkzjCIX5lW28yK","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
