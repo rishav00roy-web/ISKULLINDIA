@@ -1,5 +1,6 @@
-:HL["/_next/static/chunks/0vbxcsp6ku8wk.css","style"]
+:HL["/_next/static/chunks/29wdna414-_-f.css","style"]
+:HL["/_next/static/media/dm_sans_latin_wght_normal-s.p.3ayrqpe9yne8p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"student","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"register","h":96,"c":"$Q2"}]]
-0:{"b":"YVLsA7ZE0i8GfkLJ6oHi0","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"qSxem6oJnRNhD_CDqrsVl","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
